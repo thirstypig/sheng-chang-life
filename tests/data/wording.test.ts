@@ -1,5 +1,49 @@
 import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { confirmedFacts } from '../../src/data/facts'
+import { archive, archiveCategoryLabels } from '../../src/data/archive'
+import { figures } from '../../src/data/figures'
+import { videos } from '../../src/data/videos'
+import { mediaAccounts } from '../../src/data/media'
+import { timeline } from '../../src/data/timeline'
+import { ui } from '../../src/i18n/ui'
+
+/** Every string a page can render, from every source: facts, the Story, UI
+ *  labels, archive captions and labels, figures, videos, media and timeline
+ *  overrides. `source` and `note` are skipped because no page renders them. */
+function renderedStrings(): { where: string; text: string }[] {
+  const out: { where: string; text: string }[] = []
+  const walk = (v: unknown, where: string) => {
+    if (typeof v === 'string') out.push({ where, text: v })
+    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${where}[${i}]`))
+    else if (v && typeof v === 'object') {
+      for (const [k, x] of Object.entries(v)) {
+        if (k === 'source' || k === 'note') continue
+        walk(x, `${where}.${k}`)
+      }
+    }
+  }
+  walk(confirmedFacts, 'facts')
+  walk(archive, 'archive')
+  walk(archiveCategoryLabels, 'archiveCategoryLabels')
+  walk(figures, 'figures')
+  walk(videos, 'videos')
+  walk(mediaAccounts, 'media')
+  walk(timeline, 'timeline')
+  walk(ui, 'ui')
+  for (const locale of ['en', 'zh-hant']) {
+    walk(readFileSync(`src/content/story/${locale}.md`, 'utf8'), `story/${locale}`)
+  }
+  return out
+}
+
+// A "first … Asian(-)American" or 首位／第一位 … 亞裔 claim. The word alone is
+// legitimate: a recognition caption quotes a clipping about "Arcadia's Asian
+// community" / 「Arcadia 亞裔社區」.
+const FIRST_ASIAN_EN = /\bfirst\b[^.;\n]{0,60}\bAsian\b/i
+const FIRST_ASIAN_ZH = /(首位|第一位)[^。，；\n]{0,12}亞裔|亞裔[^。，；\n]{0,12}(首位|第一位)/
+const PHD_EN = /Ph\.?\s?D/i
+const PHD_ZH = /博士學位|哲學博士/
 
 // Fixed wordings for the life site (global constraints, Task 3). Each of these
 // is a decision already made elsewhere, so a fact that drifts from it is a
@@ -32,12 +76,20 @@ describe('fixed wordings', () => {
   // The archive item newspaper31226 says "first Asian-American mayor". That
   // wording is deliberately not used; the approved one is "first
   // Chinese-American", which both Arcadia Weekly records support.
-  it('never renders "Asian American" or 亞裔', () => {
-    expect(confirmedFacts.length).toBeGreaterThan(0)
-    for (const f of confirmedFacts) {
-      expect(f.en, f.id).not.toMatch(/Asian[- ]American/i)
-      expect(f.zhHant, f.id).not.toMatch(/亞裔/)
-    }
+  it('the "first Asian American" patterns catch the claim, not the word', () => {
+    expect(FIRST_ASIAN_EN.test("Arcadia's first Asian-American mayor")).toBe(true)
+    expect(FIRST_ASIAN_ZH.test('Arcadia 首位亞裔市長')).toBe(true)
+    expect(FIRST_ASIAN_EN.test("on Dr. Chang's influence in Arcadia's Asian community")).toBe(false)
+    expect(FIRST_ASIAN_ZH.test('報導張醫師對 Arcadia 亞裔社區的影響')).toBe(false)
+  })
+
+  it('no rendered string claims a "first Asian American" or 首位亞裔', () => {
+    const all = renderedStrings()
+    expect(all.length).toBeGreaterThan(100)
+    const hits = all
+      .filter(({ text }) => FIRST_ASIAN_EN.test(text) || FIRST_ASIAN_ZH.test(text))
+      .map(({ where }) => where)
+    expect(hits).toEqual([])
   })
 
   // Spec: both sites keep their own copy of the facts they share, and each
@@ -64,11 +116,15 @@ describe('fixed wordings', () => {
     expect(fact('chinese-name')?.zhHant).toBe('張勝雄')
   })
 
-  it('omits the Ph.D.', () => {
-    for (const f of confirmedFacts) {
-      expect(f.en, f.id).not.toMatch(/Ph\.?\s?D/i)
-      expect(f.zhHant, f.id).not.toMatch(/博士學位|哲學博士/)
-    }
+  it('no rendered string claims a Ph.D.', () => {
+    expect(PHD_EN.test('M.D., Ph.D.')).toBe(true)
+    expect(PHD_ZH.test('哲學博士')).toBe(true)
+    // The award's name carries 博士 (Dr. Dan S. Louie Jr.); that is not a degree claim.
+    expect(PHD_ZH.test('呂國芳博士終身成就獎')).toBe(false)
+    const hits = renderedStrings()
+      .filter(({ text }) => PHD_EN.test(text) || PHD_ZH.test(text))
+      .map(({ where }) => where)
+    expect(hits).toEqual([])
   })
 
   // shengchangmd publishes the license number and the year 1979, and keeps the
