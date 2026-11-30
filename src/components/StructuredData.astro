@@ -21,7 +21,8 @@ const person: Record<string, unknown> = {
   name: getTranslation('en', 'siteName'),
   alternateName: [getTranslation('zh-hant', 'siteName')],
   url: site,
-  knowsLanguage: ['en', 'zh-Hant'],
+  // No knowsLanguage: the practice site confirms English and Mandarin, but no
+  // fact here records it, and 'zh-Hant' names a script, not a language.
 }
 
 const webPage = {

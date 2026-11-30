@@ -19,3 +19,5 @@ One line per decision: date, the decision, and why. Read this before changing th
 - **2026-11-23 — `src/styles/global.css` stays unlayered (inherited).** It overrides Tailwind v4 utilities whatever their specificity.
 - **2026-11-23 — Photo share links go to `/photo/<id>/` pages (inherited).** Messaging apps drop `#…`. Here they are gated behind `FAMILY_PUBLIC` for family photos (Task 7).
 - **2026-11-30 — Browser behavior is tested with Playwright in CI, in Chromium and WebKit (inherited).** Specs run against the built site (`astro preview`).
+- **2026-11-30 — "Arcadia" and "Arcadia Chinese Association" stay in English inside Chinese facts.** shengchangmd's zh-hant copy does this; minmeychang writes 亞凱迪亞華人協會 while the association's own site prints 阿卡迪亚華人协会, so there is no settled Chinese name to copy.
+- **2026-11-30 — No `knowsLanguage` in the structured data.** It was unsourced, and 'zh-Hant' names a script, not a language. Re-add only from a fact.

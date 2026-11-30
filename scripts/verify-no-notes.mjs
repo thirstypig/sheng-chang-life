@@ -122,7 +122,10 @@ const pages = findHtml(DIST).map((path) => ({ path, text: normalize(decode(readF
 // and announced as vacuous below. The moment any fact exists, this script
 // refuses to pass until CONTROL_FACT_ID names one whose English is rendered on
 // a page: a clean result with no working reader would mean nothing.
-const CONTROL_FACT_ID = null // set in Task 3 to the id of a fact a page renders
+// 'chinese-name' (en "Sheng Chang") is on every page. Weak but real: it proves
+// the reader decodes and searches the built HTML. Move this to a sentence-length
+// fact once Task 4 renders one, so the control also exercises a full sentence.
+const CONTROL_FACT_ID = 'chinese-name'
 let controlFound = false
 if (facts.length > 0) {
   const control = CONTROL_FACT_ID && facts.find((f) => f.id === CONTROL_FACT_ID)

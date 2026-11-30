@@ -1,0 +1,80 @@
+import { describe, expect, it } from 'vitest'
+import { confirmedFacts } from '../../src/data/facts'
+
+// Fixed wordings for the life site (global constraints, Task 3). Each of these
+// is a decision already made elsewhere, so a fact that drifts from it is a
+// regression, not a style choice.
+
+/** The ids Task 4 builds pages from. An interface: renaming one breaks pages. */
+const REQUIRED_IDS = [
+  'chinese-name',
+  'ntu-md',
+  'alabama-residency',
+  'license-1979',
+  'aca-founded-1982',
+  'council-terms',
+  'first-chinese-american-council',
+  'first-chinese-american-mayor',
+  'mayor-2003',
+  'library-groundbreaking-1995',
+  'historymakers-2026',
+] as const
+
+const fact = (id: string) => confirmedFacts.find((f) => f.id === id)
+
+describe('fixed wordings', () => {
+  it('every fact id the pages depend on exists', () => {
+    const missing = REQUIRED_IDS.filter((id) => !fact(id))
+    expect(missing, `missing fact ids: ${missing.join(', ')}`).toEqual([])
+  })
+
+  // The archive item newspaper31226 says "first Asian-American mayor". That
+  // wording is deliberately not used; the approved one is "first
+  // Chinese-American", which both Arcadia Weekly records support.
+  it('never renders "Asian American" or 亞裔', () => {
+    expect(confirmedFacts.length).toBeGreaterThan(0)
+    for (const f of confirmedFacts) {
+      expect(f.en, f.id).not.toMatch(/Asian[- ]American/i)
+      expect(f.zhHant, f.id).not.toMatch(/亞裔/)
+    }
+  })
+
+  // Spec: both sites keep their own copy of the facts they share, and each
+  // copy names the other.
+  it('shared facts name the other site', () => {
+    for (const id of ['aca-founded-1982', 'council-terms', 'mayor-2003', 'historymakers-2026']) {
+      expect(fact(id)?.source, id).toMatch(/minmeychang\.com/)
+    }
+  })
+
+  it('council terms read 1994–98 and 2000–04', () => {
+    const en = fact('council-terms')?.en ?? ''
+    expect(en).toContain('1994–98')
+    expect(en).toContain('2000–04')
+  })
+
+  it('the mayoralty is April–July 2003', () => {
+    expect(fact('mayor-2003')?.en).toMatch(/April to July 2003/)
+  })
+
+  // Confirmed by the shengchangmd owner 2026-07-29. shengchangmd's first
+  // scaffold shipped an invented Chinese name for him; this pins the real one.
+  it('the Chinese name is 張勝雄', () => {
+    expect(fact('chinese-name')?.zhHant).toBe('張勝雄')
+  })
+
+  it('omits the Ph.D.', () => {
+    for (const f of confirmedFacts) {
+      expect(f.en, f.id).not.toMatch(/Ph\.?\s?D/i)
+      expect(f.zhHant, f.id).not.toMatch(/博士學位|哲學博士/)
+    }
+  })
+
+  // The civic facts must not lean on the practice site's About page: Phase E
+  // removes that content, which would leave the citation pointing at nothing.
+  it('no source cites the shengchangmd.com About page', () => {
+    for (const f of confirmedFacts) {
+      expect(f.source ?? '', f.id).not.toMatch(/shengchangmd\.com About/i)
+    }
+  })
+})

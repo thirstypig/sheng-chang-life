@@ -78,5 +78,5 @@ describe('fact provenance', () => {
     }
   })
 
-  // Task 3 adds the confirmed Chinese name (張勝雄) and a test pinning it.
+  // The confirmed Chinese name (張勝雄) is pinned in tests/data/wording.test.ts.
 })

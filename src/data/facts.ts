@@ -35,9 +35,126 @@ export type Fact = {
   note?: string
 }
 
-/** Verified claims. Safe to render, safe to publish. Empty until the life
- *  site's first confirmed fact is entered; every entry needs a `source`. */
-export const confirmedFacts: Fact[] = []
+/** Verified claims. Safe to render, safe to publish. Every entry needs a
+ *  `source`, and a 'confirmed' source leads with a document.
+ *
+ *  The ids are an interface: pages and timeline entries (Task 4) look facts up
+ *  by id, and tests/data/wording.test.ts pins the list.
+ *
+ *  Four facts are shared with minmeychang.com (aca-founded-1982, council-terms,
+ *  mayor-2003, historymakers-2026). Both sites keep their own copy, and each
+ *  copy's `source` names the other. Neither cites shengchangmd.com's About page:
+ *  that content is due to leave the practice site, so the sources below name
+ *  the underlying documents instead.
+ *
+ *  Chinese wording comes from existing zh-Hant copy (shengchangmd's zh-hant
+ *  About page and locales.ts, minmeychang's facts) wherever one exists. "Arcadia"
+ *  and "Arcadia Chinese Association" stay in English inside Chinese sentences,
+ *  as on shengchangmd: the association's own site prints its Chinese name as
+ *  阿卡迪亚華人协会 (mixed script, checked 2026-11-30) while minmeychang uses
+ *  亞凱迪亞華人協會, so there is no single settled rendering to copy. */
+export const confirmedFacts: Fact[] = [
+  {
+    id: 'chinese-name',
+    en: 'Sheng Chang',
+    zhHant: '張勝雄',
+    status: 'confirmed',
+    source:
+      'World Journal 世界日報, 2026-09-16: "本屆「呂國芳博士終身成就獎」由醫師張勝雄與妻子張馬敏妹獲得" — https://www.worldjournal.com/wj/story/121359/9757656 | Sing Tao Daily 星島日報, 2026-09-12: "張勝雄醫生與夫人張馬敏妹獲頒「呂國芳博士終身成就獎」" — https://www.singtaousa.com/2026/09/12/news/usa/chinese-american-museum-honors/ | The rendering 張勝雄 was confirmed as acceptable by the shengchangmd site owner, 2026-07-29 (shengchangmd CLAUDE.md, "Doctor\'s Chinese name").',
+    note: 'The two newspaper quotations are copied from minmeychang\'s facts.ts (historymakers-lifetime-achievement); they were not re-fetched in this session. shengchangmd\'s first scaffold shipped an invented Chinese name for him, which is why tests/data/wording.test.ts pins this one.',
+  },
+  {
+    id: 'ntu-md',
+    en: 'Graduated from National Taiwan University College of Medicine in 1967.',
+    zhHant: '1967 年畢業於國立臺灣大學醫學院。',
+    status: 'confirmed',
+    source:
+      'Dr. Chang\'s Doximity profile, https://www.doximity.com/pub/sheng-chang-md, cited by shengchangmd src/data/practice.ts (education: M.D., National Taiwan University College of Medicine, 1967). The National Taiwan University medical degree is also in the owner\'s written credentials list of 2026-08-06 (shengchangmd CLAUDE.md). Wording from shengchangmd src/pages/about.astro; the Chinese is shengchangmd src/pages/zh-hant/about.astro, with 國立臺灣大學醫學院, the institution\'s own name, from src/i18n/locales.ts.',
+  },
+  {
+    id: 'alabama-residency',
+    en: 'Residency in Anatomic and Clinical Pathology, University of Alabama Medical Center, 1970–1973.',
+    zhHant:
+      '1970 至 1973 年於 University of Alabama Medical Center 接受解剖病理學與臨床病理學住院醫師訓練。',
+    status: 'confirmed',
+    source:
+      'Dr. Chang\'s Doximity profile, https://www.doximity.com/pub/sheng-chang-md, which puts his pathology residency at 1970–1973, as recorded in shengchangmd src/data/practice.ts (education.postgraduateTraining). The Alabama pathology residency is also in the owner\'s written credentials list of 2026-08-06 (shengchangmd CLAUDE.md).',
+    note: 'The English is practice.ts\'s string verbatim. shengchangmd renders it in English on its Chinese pages, so the Chinese sentence frame here is new; 解剖病理學與臨床病理學 is the specialty rendering from shengchangmd locales.ts, and the institution stays in English because it has no supplied Chinese name. Flagged for Dr. Chang\'s read.',
+  },
+  {
+    id: 'license-1979',
+    en: 'California medical license A 33409, issued February 13, 1979.',
+    zhHant: '加州醫師執照 A 33409，1979 年 2 月 13 日核發。',
+    status: 'confirmed',
+    source:
+      'Medical Board of California license A 33409, issue date February 13, 1979, as recorded in shengchangmd src/data/practice.ts (medicalLicenseNumber; licenseIssuedDate is preserved in the comment block above the practice object). Not re-checked against the Board\'s lookup in this session.',
+    note: 'shengchangmd deliberately does NOT publish the issue date: practice.ts keeps it "unpublished but preserved", as the evidence for when he began practicing in California (it is why that site says 1979, not the 1997 in his own bio text). The life-site plan names this fact with the date. The heading 加州醫師執照 is shengchangmd\'s; 核發 is new and flagged for Dr. Chang\'s read.',
+  },
+  {
+    id: 'aca-founded-1982',
+    en: 'Co-founded the Arcadia Chinese Association with his wife, Min Mey Chang, in 1982.',
+    zhHant: '1982 年與夫人張馬敏妹共同創辦 Arcadia Chinese Association。',
+    status: 'confirmed',
+    source:
+      'The association\'s own 40th-anniversary yearbook (2022) gives 1982 ("回想四十年前是1982年") and names both founders: "由張勝雄醫師及夫人張馬敏妹女士在 Baldwin Stocker 小學，由放演一些……中國影片開始" — https://arcadiachineseassociation.org/wp-content/uploads/2022/10/ACA_2022_final_LR.pdf#page=28 | Also recorded on minmeychang.com (fact aca-founded), which keeps its own copy.',
+    note: 'Yearbook quotations copied from minmeychang\'s facts.ts; the PDF was not re-read in this session. minmeychang notes a "38th Annual Gala" in Feb 2021 that would imply 1983, and goes with 1982; so does this site. Her Chinese name 張馬敏妹 is from minmeychang (family-confirmed) and the yearbook; 夫人 follows shengchangmd\'s zh-hant About page. The owner\'s bio also says he was founding president 1982–1990; that is not part of this fact.',
+  },
+  {
+    id: 'council-terms',
+    en: 'Served two terms on the Arcadia City Council, 1994–98 and 2000–04.',
+    zhHant: '曾任兩屆 Arcadia 市議員（1994 至 1998 年、2000 至 2004 年）。',
+    status: 'confirmed',
+    source:
+      'Two Arcadia Chamber of Commerce plaques, photographed: "Dr. Sheng Chang … In Appreciation For 4 Years of Outstanding and Dedicated Service To The Citizens of The City of Arcadia, 1994–1998", and "Dr. Sheng Chang, 2000–2004 … during your term as a Council Member" (shengchangmd public/images/recognition/chamber-commerce-council-1998.jpg and chamber-commerce-council-2004.jpg, read 2026-11-30). The terms also match the owner\'s bio as supplied (shengchangmd CLAUDE.md, "Two details normalised from the owner\'s bio text") | Also recorded on minmeychang.com (fact sheng-chang-mayor), which keeps its own copy.',
+    note: 'English wording follows minmeychang\'s sheng-chang-mayor fact. The Chinese follows the same fact, with Arcadia kept in English as on shengchangmd.',
+  },
+  {
+    id: 'first-chinese-american-council',
+    en: 'In 1994, became the first Chinese-American to serve on the Arcadia City Council.',
+    zhHant: '1994 年成為 Arcadia 市議會首位華裔議員。',
+    status: 'confirmed',
+    source:
+      'https://arcadiahistory.andornot.net/en/permalink/newspaper31226 — Arcadia Weekly, as indexed by the Arcadia Public Library\'s Arcadia History Collection.',
+    note: 'Link this permalink only, never the collection\'s search results (shengchangmd CLAUDE.md, "The Arcadia History Collection"). The record was read in a browser by a shengchangmd session on 2026-08-05; it was not re-read here, because the site returns 403 to scripted fetches. One of the two Arcadia Weekly records uses a broader ethnic term for the mayoralty, which is deliberately not used; shengchangmd\'s CLAUDE.md attributes it to newspaper31226 and its session memory to newspaper31744. Wording from shengchangmd\'s About page in both languages.',
+  },
+  {
+    id: 'first-chinese-american-mayor',
+    en: "In 2003, honored as Arcadia's first Chinese-American mayor.",
+    zhHant: '2003 年經記載為 Arcadia 首位華裔市長。',
+    status: 'confirmed',
+    source:
+      'https://arcadiahistory.andornot.net/en/permalink/newspaper31744 — Arcadia Weekly, as indexed by the Arcadia Public Library\'s Arcadia History Collection.',
+    note: 'Same caveats as first-chinese-american-council: permalink only; read 2026-08-05 by a shengchangmd session, not re-read here. English follows shengchangmd\'s "was honored as the city\'s first Chinese-American mayor"; the Chinese follows its zh-hant "經記載為該市首位華裔市長". The two differ slightly (honored / recorded as) on shengchangmd too; flagged for Dr. Chang\'s read.',
+  },
+  {
+    id: 'mayor-2003',
+    en: "Served as rotating mayor from April to July 2003, Arcadia's centennial year.",
+    zhHant: '2003 年 4 月至 7 月，於 Arcadia 建市百週年之際擔任輪值市長。',
+    status: 'confirmed',
+    source:
+      'Gavel plaque, photographed: "Presented to Sheng Chang, M.D. / Centennial Year / April–July, 2003 / In recognition and appreciation of your dedicated service as mayor to the residents of Arcadia", listing the mayor pro tem, three council members and the city manager (shengchangmd public/images/recognition/mayor-gavel-plaque-2003.jpg, read 2026-11-30) | Arcadia Chamber of Commerce plaque: "Sheng Chang, Mayor … during the Centennial Year 2003" (chamber-commerce-mayor-2003.jpg) | Arcadia Weekly via the Arcadia History Collection — https://arcadiahistory.andornot.net/en/permalink/newspaper31744 | Also recorded on minmeychang.com (fact sheng-chang-mayor), which keeps its own copy.',
+    note: 'Wording from shengchangmd\'s About page in both languages. A four-month rotating mayoralty is unusually short; the gavel plaque states it in writing.',
+  },
+  {
+    id: 'library-groundbreaking-1995',
+    en: 'The sign at the 1995 groundbreaking for the Arcadia Public Library renovation and addition lists Dr. Sheng Chang as a City Council member.',
+    zhHant: '1995 年 Arcadia 公共圖書館整修擴建動土典禮的看板上，列出張醫師為市議員之一。',
+    status: 'confirmed',
+    source:
+      'https://arcadiahistory.andornot.net/en/permalink/photographs1491 — Arcadia History Collection photograph of the groundbreaking. The sign reads "City of Arcadia / Library Renovation & Addition … Dr. Sheng Chang, Council Member" (read from the image, shengchangmd public/images/recognition/library-groundbreaking.jpg, 2026-11-30).',
+    note: 'The year 1995 is not on the sign; it comes from the collection\'s record as read by a shengchangmd session on 2026-08-05 (commit e858493), not re-read here. Wording follows the photo caption communityPhotos.photo10 in shengchangmd locales.ts. The caption\'s zh-hant says 擴建 only; 整修 is added from shengchangmd\'s zh-hant About page so the Chinese matches "renovation and addition". Flagged for Dr. Chang\'s read. The photo may be used only with the credit in the global constraints.',
+  },
+  {
+    id: 'historymakers-2026',
+    en: 'With his wife, Min Mey Chang, received the Dr. Dan S. Louie Jr. Lifetime Achievement Award from the Chinese American Museum in Los Angeles, at its 30th Annual Historymakers Awards Gala in 2026.',
+    zhHant:
+      '2026 年與夫人張馬敏妹共同獲頒洛杉磯華美博物館「呂國芳博士終身成就獎」，於該館第 30 屆歷史締造者頒獎典禮受獎。',
+    status: 'confirmed',
+    source:
+      'Sing Tao Daily 星島日報, 2026-09-12: "張勝雄醫生與夫人張馬敏妹獲頒「呂國芳博士終身成就獎」" — https://www.singtaousa.com/2026/09/12/news/usa/chinese-american-museum-honors/ | World Journal 世界日報, 2026-09-16: "本屆「呂國芳博士終身成就獎」由醫師張勝雄與妻子張馬敏妹獲得" — https://www.worldjournal.com/wj/story/121359/9757656 | Date, venue and theme from the museum\'s own event page: Saturday, September 26, 2026, The Westin Bonaventure Hotel and Suites — https://camla.org/30th-annual-historymakers-awards-gala/ | Also recorded on minmeychang.com (fact historymakers-lifetime-achievement), which keeps its own copy.',
+    note: 'Wording adapted from minmeychang\'s fact (夫婿張勝雄醫師 becomes 夫人張馬敏妹). Sources copied from that fact, not re-fetched here.',
+  },
+]
 
 // Loaded via import.meta.glob rather than a static import: the file is
 // gitignored and legitimately absent in a fresh clone, and a static import
