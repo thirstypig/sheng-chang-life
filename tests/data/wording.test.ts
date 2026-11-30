@@ -11,6 +11,7 @@ const REQUIRED_IDS = [
   'ntu-md',
   'alabama-residency',
   'license-1979',
+  'family-physician',
   'aca-founded-1982',
   'council-terms',
   'first-chinese-american-council',

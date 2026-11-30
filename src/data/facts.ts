@@ -91,6 +91,15 @@ export const confirmedFacts: Fact[] = [
     note: 'Year only, by controller ruling 2026-11-30: shengchangmd keeps the issue day unpublished on purpose (practice.ts, licenseIssuedDate), and publishes the number and the year. The 1979 date is why that site says 1979, not the 1997 in his own bio text. tests/data/wording.test.ts keeps the day out of every field. The heading 加州醫師執照 is shengchangmd\'s; 取得 and 執照號碼 are new and flagged for Dr. Chang\'s read.',
   },
   {
+    id: 'family-physician',
+    en: 'Practices family medicine in San Gabriel, California, and is board-certified by the American Board of Family Medicine.',
+    zhHant: '於加州聖蓋博從事家庭醫學診療，並通過美國家庭醫學專科醫師認證。',
+    status: 'confirmed',
+    source:
+      'shengchangmd src/data/practice.ts: boardCertifications[0].board "American Board of Family Medicine", practiceAreas.primary ["Family Medicine"], addressParts.locality "San Gabriel". The ABFM certification is also in the owner\'s written credentials list of 2026-08-06 (shengchangmd CLAUDE.md), and Dr. Chang supplied its most recent recertification year on 2026-11-12. English wording from shengchangmd src/pages/about.astro ("practiced as a family physician", "board-certified by the American Board of Family Medicine"); Chinese from shengchangmd src/pages/zh-hant/about.astro (「從事家庭醫學診療」「他通過美國家庭醫學專科醫師認證」) and locales.ts (tagline 「加州聖蓋博　家庭醫學專科醫師」).',
+    note: 'No year on purpose. practice.ts gives firstCertified 1978 and currentStatus "Certified", but both date from shengchangmd\'s initial scaffold (441f55e) and no owner record re-supplies them; that scaffold also invented the 2026 recertification year (shengchangmd docs/solutions/logic-errors/invalid-schema-vocabulary-hid-invented-dates.md). The recertification year is not published here either. The Chinese sentence frame (於…，並…) is new; flagged for Dr. Chang\'s read.',
+  },
+  {
     id: 'aca-founded-1982',
     en: 'Co-founded the Arcadia Chinese Association with his wife, Min Mey Chang, in 1982.',
     zhHant: '1982 年與夫人張馬敏妹共同創辦 Arcadia Chinese Association。',

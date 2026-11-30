@@ -5,7 +5,7 @@ locale: zh-hant
 
 張勝雄醫師 1967 年畢業於國立臺灣大學醫學院。1970 至 1973 年，他於 University of Alabama Medical Center 接受解剖病理學與臨床病理學住院醫師訓練。
 
-1979 年，他取得加州醫師執照。
+1979 年，他取得加州醫師執照。他於加州聖蓋博從事家庭醫學診療，並通過美國家庭醫學專科醫師認證。
 
 1982 年，他與夫人[張馬敏妹](https://minmeychang.com/zh-hant/)共同創辦 Arcadia Chinese Association。
 

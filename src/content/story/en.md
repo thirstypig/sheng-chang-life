@@ -9,6 +9,8 @@ resident in anatomic and clinical pathology at the University of Alabama
 Medical Center.
 
 He was licensed to practice medicine in California in 1979.
+He practices family medicine in San Gabriel, California, and is board-certified
+by the American Board of Family Medicine.
 
 In 1982 he and his wife, [Min Mey Chang](https://minmeychang.com/), co-founded the Arcadia Chinese
 Association.
