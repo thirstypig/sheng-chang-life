@@ -83,12 +83,12 @@ export const confirmedFacts: Fact[] = [
   },
   {
     id: 'license-1979',
-    en: 'California medical license A 33409, issued February 13, 1979.',
-    zhHant: '加州醫師執照 A 33409，1979 年 2 月 13 日核發。',
+    en: 'Licensed to practice medicine in California in 1979, license A 33409.',
+    zhHant: '1979 年取得加州醫師執照，執照號碼 A 33409。',
     status: 'confirmed',
     source:
-      'Medical Board of California license A 33409, issue date February 13, 1979, as recorded in shengchangmd src/data/practice.ts (medicalLicenseNumber; licenseIssuedDate is preserved in the comment block above the practice object). Not re-checked against the Board\'s lookup in this session.',
-    note: 'shengchangmd deliberately does NOT publish the issue date: practice.ts keeps it "unpublished but preserved", as the evidence for when he began practicing in California (it is why that site says 1979, not the 1997 in his own bio text). The life-site plan names this fact with the date. The heading 加州醫師執照 is shengchangmd\'s; 核發 is new and flagged for Dr. Chang\'s read.',
+      'Medical Board of California license A 33409, issued in 1979, as recorded in shengchangmd src/data/practice.ts (medicalLicenseNumber, and the issue date preserved in the comment block above the practice object). shengchangmd renders the number on its About page in both locales. Not re-checked against the Board\'s lookup in this session.',
+    note: 'Year only, by controller ruling 2026-11-30: shengchangmd keeps the issue day unpublished on purpose (practice.ts, licenseIssuedDate), and publishes the number and the year. The 1979 date is why that site says 1979, not the 1997 in his own bio text. tests/data/wording.test.ts keeps the day out of every field. The heading 加州醫師執照 is shengchangmd\'s; 取得 and 執照號碼 are new and flagged for Dr. Chang\'s read.',
   },
   {
     id: 'aca-founded-1982',

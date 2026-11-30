@@ -70,6 +70,18 @@ describe('fixed wordings', () => {
     }
   })
 
+  // shengchangmd publishes the license number and the year 1979, and keeps the
+  // issue day unpublished on purpose (practice.ts, licenseIssuedDate). The life
+  // site matches it: no fact field may carry the day, rendered or not.
+  it('never states the license issue day', () => {
+    for (const f of confirmedFacts) {
+      for (const text of [f.en, f.zhHant, f.source ?? '', f.note ?? '']) {
+        expect(text, f.id).not.toMatch(/February\s+13/i)
+        expect(text, f.id).not.toMatch(/2\s*月\s*13\s*日|二月十三日/)
+      }
+    }
+  })
+
   // The civic facts must not lean on the practice site's About page: Phase E
   // removes that content, which would leave the citation pointing at nothing.
   it('no source cites the shengchangmd.com About page', () => {
