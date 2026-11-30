@@ -4,24 +4,14 @@ import { type Locale, type UiKey } from './ui'
 // navigation, the previous/next links, and tests/i18n/route-coverage.test.ts.
 //
 // Structure follows senior-UX guidance (NN/g): several short pages with plain,
-// persistent navigation beat one long scroll for readers in their seventies
-// and eighties, who are this site's actual audience. Deliberately FLAT — no
+// persistent navigation beat one long scroll for older readers,
+// who are this site's actual audience. Deliberately FLAT — no
 // sublevels, one function per link, home reachable from everywhere.
 //
-// The cost is 12 bilingual routes instead of 4, which is exactly the surface
+// The cost is twice as many bilingual routes as one page, which is exactly the surface
 // where English silently leaks onto a Chinese page. Hence the route test.
 
-export type RouteId =
-  | 'home'
-  | 'story'
-  | 'timeline'
-  | 'service'
-  | 'talks'
-  | 'archive'
-  | 'school'
-  | 'temple'
-  | 'calligraphy'
-  | 'numerology'
+export type RouteId = 'home' | 'story' | 'timeline' | 'recognition' | 'videos' | 'family'
 
 export type Route = {
   id: RouteId
@@ -64,59 +54,27 @@ export const routes: Route[] = [
     inReadingOrder: true,
   },
   {
-    id: 'service',
-    descKey: 'descService',
-    segment: '/service',
-    labelKey: 'factsHeading',
-    navLabelKey: 'navService',
+    id: 'recognition',
+    descKey: 'descRecognition',
+    segment: '/recognition',
+    labelKey: 'recognitionHeading',
+    navLabelKey: 'navRecognition',
     inReadingOrder: true,
   },
   {
-    id: 'talks',
-    descKey: 'descTalks',
-    segment: '/talks',
-    labelKey: 'talksHeading',
-    navLabelKey: 'navTalks',
+    id: 'videos',
+    descKey: 'descVideos',
+    segment: '/videos',
+    labelKey: 'videosHeading',
+    navLabelKey: 'navVideos',
     inReadingOrder: true,
   },
   {
-    id: 'numerology',
-    descKey: 'descNumerology',
-    segment: '/numerology',
-    labelKey: 'numerologyHeading',
-    navLabelKey: 'navNumerology',
-    inReadingOrder: true,
-  },
-  {
-    id: 'school',
-    descKey: 'descSchool',
-    segment: '/school',
-    labelKey: 'schoolHeading',
-    navLabelKey: 'navSchool',
-    inReadingOrder: true,
-  },
-  {
-    id: 'temple',
-    descKey: 'descTemple',
-    segment: '/hsi-lai',
-    labelKey: 'templeHeading',
-    navLabelKey: 'navTemple',
-    inReadingOrder: true,
-  },
-  {
-    id: 'calligraphy',
-    descKey: 'descCalligraphy',
-    segment: '/calligraphy',
-    labelKey: 'calligraphyHeading',
-    navLabelKey: 'navCalligraphy',
-    inReadingOrder: true,
-  },
-  {
-    id: 'archive',
-    descKey: 'descArchive',
-    segment: '/archive',
-    labelKey: 'archiveTitle',
-    navLabelKey: 'navArchive',
+    id: 'family',
+    descKey: 'descFamily',
+    segment: '/family',
+    labelKey: 'familyHeading',
+    navLabelKey: 'navFamily',
     inReadingOrder: true,
   },
 ]

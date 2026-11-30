@@ -3,12 +3,10 @@ import { routes, locales, pagePath, setTextScale } from './helpers'
 
 // Readers use enlarged text on 320–360px phones. Every page, both languages,
 // four phone widths, three text sizes: nothing may scroll sideways. Promoted
-// from the gitignored .playwright-mcp/page-overflow-check.js, which caught
-// #59 and the numerology reader overflow in #72.
+// from the gitignored .playwright-mcp/page-overflow-check.js.
 
 const WIDTHS = [320, 360, 390, 430]
 const SCALES = [1, 1.3, 1.6]
-const LONG_NUMBER = '(626) 330-5089 8ABC523 1250'
 
 /** null when the page fits; otherwise the page width and the widest leaf. */
 function overflow(page: Page) {
@@ -35,10 +33,6 @@ for (const locale of locales) {
         await page.goto(pagePath(locale, route.id))
         for (const scale of SCALES) {
           await setTextScale(page, scale)
-          if (route.id === 'numerology') {
-            await page.locator('#numerology-input').fill(LONG_NUMBER)
-            await page.locator('.numerology-reader-button').click()
-          }
           const r = await overflow(page)
           if (r) failures.push(`${width}px ${scale}x: scrollWidth ${r.scrollWidth}, widest ${JSON.stringify(r.worst)}`)
         }

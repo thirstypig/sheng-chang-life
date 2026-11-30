@@ -1,5 +1,5 @@
 ---
-// Source for public/og.png, the image shown when the site is shared in
+// Source for the share image (public/og.png, regenerated in Task 2), the image shown when the site is shared in
 // WhatsApp, WeChat, iMessage or Facebook.
 //
 // Rendered at exactly 1200x630 and screenshotted rather than generated with
@@ -7,10 +7,11 @@
 // produce the same picture. Regenerate with:
 //
 //   npm run dev
-//   # screenshot http://localhost:3170/og-card at 1200x630 → public/og.png
+//   # screenshot http://localhost:3180/og-card at 1200x630 → public/og.png
 //
 // noindex like every other page; it is not linked from anywhere.
 import '../styles/global.css'
+import { getTranslation } from '../i18n/ui'
 ---
 
 <!doctype html>
@@ -45,21 +46,20 @@ import '../styles/global.css'
       <div
         style="font-family:var(--font-serif-en);font-size:96px;line-height:1;color:var(--brand);letter-spacing:-0.02em"
       >
-        Min Mey Chang
+        {getTranslation('en', 'siteName')}
       </div>
 
       <div
         lang="zh-Hant"
         style="font-family:var(--font-serif-tc);font-size:60px;line-height:1;color:var(--text-soft);margin-top:24px"
       >
-        張馬敏妹
+        {getTranslation('zh-hant', 'siteName')}
       </div>
 
       <div
         style="font-family:var(--font-serif-en);font-size:30px;line-height:1.45;color:var(--text-strong);margin-top:52px;max-width:840px"
       >
-        Four decades of education, cultural preservation, and community service
-        in Arcadia, California.
+        {getTranslation('en', 'siteTagline')}
       </div>
     </div>
   </body>

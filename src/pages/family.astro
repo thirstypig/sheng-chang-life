@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro'
+import Placeholder from '../components/Placeholder.astro'
+import { getTranslation } from '../i18n/ui'
+
+const locale = 'en' as const
+const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(locale, key)
+---
+
+<Page locale={locale} current="family" heading={t('familyHeading')}>
+  <Placeholder locale={locale} />
+</Page>

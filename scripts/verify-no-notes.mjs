@@ -116,14 +116,25 @@ for (const file of DATA_FILES) {
 const pages = findHtml(DIST).map((path) => ({ path, text: normalize(decode(readFileSync(path, 'utf8'))) }))
 
 // Positive control: a fact's rendered English must be found by this same reader.
-const control = facts.find((f) => f.id === 'sheng-chang-mayor')
-if (!control || !pages.some((p) => p.text.includes(normalize(control.en)))) {
-  console.error(
-    'verify-no-notes: positive control failed — the rendered text of fact ' +
-      '`sheng-chang-mayor` was not found in dist/. The reader is broken, so a ' +
-      'clean result would mean nothing.',
-  )
-  process.exit(1)
+//
+// The life site starts with NO facts (Task 3 adds them), so there is nothing to
+// control against and, equally, nothing that could leak. That state is allowed,
+// and announced as vacuous below. The moment any fact exists, this script
+// refuses to pass until CONTROL_FACT_ID names one whose English is rendered on
+// a page: a clean result with no working reader would mean nothing.
+const CONTROL_FACT_ID = null // set in Task 3 to the id of a fact a page renders
+let controlFound = false
+if (facts.length > 0) {
+  const control = CONTROL_FACT_ID && facts.find((f) => f.id === CONTROL_FACT_ID)
+  if (!control || !pages.some((p) => p.text.includes(normalize(control.en)))) {
+    console.error(
+      'verify-no-notes: positive control failed — facts exist, but CONTROL_FACT_ID ' +
+        `(${CONTROL_FACT_ID}) is unset or its rendered text was not found in dist/. ` +
+        'The reader cannot be trusted, so a clean result would mean nothing.',
+    )
+    process.exit(1)
+  }
+  controlFound = true
 }
 
 const leaks = []
@@ -139,8 +150,15 @@ for (const r of records) {
 }
 
 if (checked === 0) {
-  console.error('verify-no-notes: no note or source text was collected — the loader is broken.')
-  process.exit(1)
+  if (facts.length > 0 || records.length > 0) {
+    console.error('verify-no-notes: no note or source text was collected — the loader is broken.')
+    process.exit(1)
+  }
+  console.log(
+    `verify-no-notes: OK (VACUOUS) — no facts, notes or sources exist yet, so there is nothing to ` +
+      `leak; ${pages.length} page(s) scanned for nothing. This stops being allowed once facts.ts has entries.`,
+  )
+  process.exit(0)
 }
 
 if (leaks.length > 0) {
@@ -153,5 +171,5 @@ if (leaks.length > 0) {
 
 console.log(
   `verify-no-notes: OK — ${checked} fragment(s) from ${records.length} note/source field(s) ` +
-    `absent from ${pages.length} page(s); positive control found.`,
+    `absent from ${pages.length} page(s); positive control ${controlFound ? 'found' : 'not applicable'}.`,
 )

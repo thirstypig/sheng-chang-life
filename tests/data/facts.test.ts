@@ -52,7 +52,7 @@ describe('fact provenance', () => {
   })
 
   // facts.pending.ts is gitignored, so CI legitimately has zero pending facts
-  // while a local checkout has eleven. Neither may break the build.
+  // while a local checkout may have some. Neither may break the build.
   it('builds whether or not the gitignored pending file is present', () => {
     expect(Array.isArray(pendingFacts)).toBe(true)
   })
@@ -78,9 +78,5 @@ describe('fact provenance', () => {
     }
   })
 
-  it('her Chinese name is exactly 張馬敏妹', () => {
-    const name = confirmedFacts.find((f) => f.id === 'chinese-name')
-    expect(name, 'the chinese-name fact is missing').toBeTruthy()
-    expect(name!.zhHant).toBe('張馬敏妹')
-  })
+  // Task 3 adds the confirmed Chinese name (張勝雄) and a test pinning it.
 })

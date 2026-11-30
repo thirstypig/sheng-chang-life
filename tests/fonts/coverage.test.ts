@@ -90,8 +90,8 @@ describe('font subset coverage', () => {
     ).toEqual([])
   })
 
-  it('her name is covered — the one string that must never fall back', () => {
-    for (const ch of '張馬敏妹') {
+  it('the name is covered — the one string that must never fall back', () => {
+    for (const ch of '張勝雄') {
       expect(covered.has(ch.codePointAt(0)!), `${ch} missing from subset`).toBe(true)
     }
   })

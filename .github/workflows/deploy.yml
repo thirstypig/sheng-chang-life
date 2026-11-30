@@ -45,17 +45,15 @@ jobs:
           }
 
       # facts.pending.ts is gitignored, so CI runs with zero pending facts
-      # while a local checkout has eleven. The suite is verified to pass in
-      # both states.
+      # while a local checkout may have some. The suite must pass in both states.
       - name: Test
         run: npm test
 
       - name: Build
         env:
-          SITE_URL: https://minmeychang.com
-          # Opened to search engines 2026-08-05 at the owner's direction.
-          # Set to 'false' to pull the site back out of the index.
-          ALLOW_INDEXING: 'true'
+          SITE_URL: https://life.shengchangmd.com
+          # Stays 'false' until Task 11 opens the site to search engines.
+          ALLOW_INDEXING: 'false'
         run: npm run build
 
       - uses: actions/upload-pages-artifact@v3

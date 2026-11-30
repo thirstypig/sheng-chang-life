@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap'
 // canonical link, sitemap entry, hreflang alternate and JSON-LD @id.
 // CI sets it explicitly; this default only affects local builds. Keep the two
 // in sync or `npm run build` locally emits different canonical URLs than CI.
-const SITE_URL = process.env.SITE_URL ?? 'https://minmeychang.com'
+const SITE_URL = process.env.SITE_URL ?? 'https://life.shengchangmd.com'
 
 export const ALLOW_INDEXING = process.env.ALLOW_INDEXING === 'true'
 
@@ -16,7 +16,7 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      // og-card exists only as the source for public/og.png, and /photo/<id>
+      // og-card exists only as the source for the share image, and /photo/<id>
       // pages only forward a shared link on (src/data/photo-links.ts). Neither
       // is a page anyone should land on from search.
       filter: (page) => !page.includes('/og-card') && !page.includes('/photo/'),

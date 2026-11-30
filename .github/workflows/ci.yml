@@ -45,8 +45,8 @@ jobs:
 
       - name: Build
         env:
-          SITE_URL: https://minmeychang.com
-          ALLOW_INDEXING: 'true'
+          SITE_URL: https://life.shengchangmd.com
+          ALLOW_INDEXING: 'false'
         run: npm run build
 
       # End-to-end tests against the built site (tests/e2e, playwright.config.ts).

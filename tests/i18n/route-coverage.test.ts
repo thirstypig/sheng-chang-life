@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { routes, readingOrder, routePath, neighbors } from '../../src/i18n/routes'
 import { locales, ui, getTranslation, type UiKey } from '../../src/i18n/ui'
 
-// Splitting the site from 4 routes to 12 tripled the surface where English can
+// Splitting a site into several routes multiplies the surface where English can
 // silently leak onto a Chinese page, or where a locale can simply be missing a
 // page. That was the whole argument against splitting; these tests are the
 // answer to it.
@@ -34,13 +34,9 @@ describe('route coverage', () => {
       home: 'index.astro',
       story: 'story.astro',
       timeline: 'timeline.astro',
-      service: 'service.astro',
-      talks: 'talks.astro',
-      archive: 'archive.astro',
-      calligraphy: 'calligraphy.astro',
-      school: 'school.astro',
-      temple: 'hsi-lai.astro',
-      numerology: 'numerology.astro',
+      recognition: 'recognition.astro',
+      videos: 'videos.astro',
+      family: 'family.astro',
     }
     for (const route of routes) {
       const file = files[route.id]

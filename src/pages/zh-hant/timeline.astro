@@ -1,6 +1,6 @@
 ---
 import Page from '../../layouts/Page.astro'
-import Timeline from '../../components/Timeline.astro'
+import Placeholder from '../../components/Placeholder.astro'
 import { getTranslation } from '../../i18n/ui'
 
 const locale = 'zh-hant' as const
@@ -8,5 +8,5 @@ const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(locale, 
 ---
 
 <Page locale={locale} current="timeline" heading={t('timelineHeading')}>
-  <Timeline locale={locale} />
+  <Placeholder locale={locale} />
 </Page>

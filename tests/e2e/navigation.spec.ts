@@ -53,7 +53,7 @@ test('the language link goes to the same page in the other language and back', a
 test('the top row fits at every width and text size', async ({ page }) => {
   const failures: string[] = []
   for (const width of [320, 360, 390, 414, 430, 640, 1024]) {
-    for (const path of ['/calligraphy/', '/zh-hant/calligraphy/', '/archive/']) {
+    for (const path of ['/story/', '/zh-hant/story/', '/timeline/']) {
       await page.setViewportSize({ width, height: 800 })
       await page.goto(path)
       for (const scale of [0.9, 1, 1.3, 1.6]) {

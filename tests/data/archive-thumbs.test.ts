@@ -69,9 +69,4 @@ describe('recentlyAdded', () => {
       expect(Number.isNaN(Date.parse(i.added!)), i.id).toBe(false)
     }
   })
-
-  it('the real archive still shows all five 2026 Historymakers gala photos', () => {
-    const ids = recentlyAdded().map((i) => i.id)
-    expect(ids.filter((id) => id.startsWith('historymakers-2026-'))).toHaveLength(5)
-  })
 })

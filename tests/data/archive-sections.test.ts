@@ -41,7 +41,7 @@ describe('buildArchiveSections', () => {
 
     expect(categoriesPresent).toEqual(['family'])
     expect(categoriesPresent).not.toContain('travel')
-    expect(categoriesPresent).not.toContain('buddhist')
+    expect(categoriesPresent).not.toContain('community')
   })
 
   it('orders sections by archivePageCategories, not by input or insertion order', () => {
@@ -83,19 +83,8 @@ describe('buildArchiveSections', () => {
     expect(seen.size).toBe(pageItems.length)
   })
 
-  it('keeps page categories in archiveCategoryOrder, so the local admin editor still lists them', () => {
-    for (const c of ['calligraphy', 'chinese-school'] as const) {
-      expect(archiveCategoryOrder).toContain(c)
-      expect(archivePageCategories).not.toContain(c)
-    }
-  })
-
-  it('leaves calligraphy items out of every section: they live on their own page', () => {
-    const sections = buildArchiveSections([
-      item({ id: 'a', category: 'family' }),
-      item({ id: 'b', category: 'calligraphy' }),
-    ])
-    expect(sections.map((s) => s.category)).toEqual(['family'])
+  it('page categories are a subset of archiveCategoryOrder, so the local admin editor lists them all', () => {
+    for (const c of archivePageCategories) expect(archiveCategoryOrder).toContain(c)
   })
 
   it('defaults to the real archive when called with no argument', () => {

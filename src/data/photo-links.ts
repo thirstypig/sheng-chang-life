@@ -21,8 +21,8 @@ export function photoSharePath(locale: Locale, id: string): string {
   return `${photoShareBase(locale)}${id}/`
 }
 
-/** The page the item lives on: its category's own page, else the archive.
+/** The page the item lives on: its category's own page, else the family page.
  *  An item also shown on a second page (alsoShownOn) still goes home. */
 export function photoHomePath(locale: Locale, item: ArchiveItem): string {
-  return routePath(locale, categoryPages[item.category] ?? 'archive')
+  return routePath(locale, categoryPages[item.category] ?? 'family')
 }

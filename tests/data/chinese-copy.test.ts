@@ -1,13 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { simplifiedToTraditional } from './simplified-only'
 import { renderableFacts } from '../../src/data/facts'
-import { affiliations } from '../../src/data/affiliations'
 import { archive } from '../../src/data/archive'
-import { figures } from '../../src/data/figures'
 import { mediaAccounts } from '../../src/data/media'
-import { press } from '../../src/data/press'
 import { timeline } from '../../src/data/timeline'
-import { allMeanings, customs, examples } from '../../src/features/numerology'
 import { ui } from '../../src/i18n/ui'
 
 // The existing per-module tests assert that Chinese copy EXISTS and DIFFERS
@@ -30,17 +26,19 @@ import { ui } from '../../src/i18n/ui'
  *  in this codebase does. */
 type Str = { source: string; where: string; text: string; standalone: boolean }
 
-const SOURCES = [
-  'fact',
-  'affiliation',
-  'archive',
-  'figure',
-  'media',
-  'press',
-  'timeline',
-  'numerology',
-  'ui',
-] as const
+const SOURCES = ['fact', 'archive', 'media', 'timeline', 'ui'] as const
+
+/** The data modules start empty on the life site (Tasks 3 to 6 fill them), so
+ *  a "collected nothing from this source" floor can only apply to a source that
+ *  has data. A source with data and no collected strings still fails, which is
+ *  what the floor exists to catch; `ui` always has data. */
+const HAS_DATA: Record<(typeof SOURCES)[number], boolean> = {
+  fact: renderableFacts.length > 0,
+  archive: archive.length > 0,
+  media: mediaAccounts.length > 0,
+  timeline: timeline.length > 0,
+  ui: true,
+}
 
 /** Every individual reader in the collector, by its `where` label minus the
  *  id. Floored one by one, not per source: three sub-field readers
@@ -54,18 +52,24 @@ const SOURCES = [
  *  `needs` returns, the "not in READERS" check below fails — add it back. */
 const READERS = [
   'fact',
-  'affiliation name',
-  'affiliation role',
   'archive',
   'archive caption',
-  'figure',
   'media',
-  'press',
   'timeline',
   'timeline year',
-  'numerology',
   'ui',
 ] as const
+
+/** A reader's floor applies only when its source has data. 'archive caption'
+ *  and 'timeline year' read optional fields, so they additionally need an
+ *  item that sets one. */
+const readerHasData = (reader: string) => {
+  const source = reader.split(' ')[0] as (typeof SOURCES)[number]
+  if (!HAS_DATA[source]) return false
+  if (reader === 'archive caption') return archive.some((i) => i.caption)
+  if (reader === 'timeline year') return timeline.some((e) => e.yearDisplay)
+  return true
+}
 
 /** "archive 'x' needs" → "archive needs"; "fact 'x'" → "fact". */
 const readerOf = (where: string) => where.replace(/ '[^']*'/, '')
@@ -77,31 +81,15 @@ function renderedChinese(): Str[] {
   }
 
   for (const f of renderableFacts) add('fact', `fact '${f.id}'`, f.zhHant)
-  for (const a of affiliations) {
-    add('affiliation', `affiliation '${a.id}' name`, a.zhHant)
-    add('affiliation', `affiliation '${a.id}' role`, a.roleZhHant)
-  }
   for (const i of archive) {
     add('archive', `archive '${i.id}'`, i.zhHant)
     add('archive', `archive '${i.id}' needs`, i.needs?.zhHant)
     add('archive', `archive '${i.id}' caption`, i.caption?.zhHant)
   }
-  for (const f of figures) add('figure', `figure '${f.id}'`, f.zhHant)
   for (const a of mediaAccounts) add('media', `media '${a.id}'`, a.zhHant)
-  for (const p of press) add('press', `press '${p.id}'`, p.zhHant, false)
   for (const e of timeline) {
     add('timeline', `timeline '${e.id}'`, e.zhHant)
     add('timeline', `timeline '${e.id}' year`, e.yearDisplay?.zhHant)
-  }
-  // One reader for both the meaning cards and the customs background: the
-  // customs' English quotes the Chinese characters it explains.
-  for (const m of allMeanings) {
-    for (const [i, p] of m.points.entries()) add('numerology', `numerology '${m.id}.${i}'`, p.zhHant)
-  }
-  for (const c of customs) add('numerology', `numerology 'custom-${c.digit}'`, c.text.zhHant)
-  for (const e of examples) {
-    add('numerology', `numerology '${e.id}.title'`, e.title.zhHant)
-    add('numerology', `numerology '${e.id}'`, e.summary.zhHant)
   }
   for (const [key, value] of Object.entries(ui['zh-hant'])) {
     if (typeof value === 'string') add('ui', `ui '${key}'`, value)
@@ -126,9 +114,9 @@ describe('Taiwan Mandarin copy', () => {
   // then have been asserting things about English prose. The guard has to be
   // per-source, plus anchors, or it does not guard.
   it('actually collected the rendered Chinese, from every source', () => {
-    expect(strings.length).toBeGreaterThan(40)
+    expect(strings.length).toBeGreaterThan(20)
 
-    for (const source of SOURCES) {
+    for (const source of SOURCES.filter((src) => HAS_DATA[src])) {
       const withCjk = strings.filter(
         (s) => s.source === source && [...s.text].some(isCjk)
       )
@@ -143,7 +131,7 @@ describe('Taiwan Mandarin copy', () => {
     for (const reader of collected) {
       expect(READERS as readonly string[], `reader '${reader}' is not in READERS — add it`).toContain(reader)
     }
-    for (const reader of READERS) {
+    for (const reader of READERS.filter(readerHasData)) {
       const hits = strings.filter((s) => readerOf(s.where) === reader && [...s.text].some(isCjk))
       expect(
         hits.length,
@@ -152,12 +140,8 @@ describe('Taiwan Mandarin copy', () => {
     }
 
     // Anchors. Both survive a per-source count that is technically non-zero:
-    // ui['en'] contains 張馬敏妹 inside an English meta description, so 'ui'
+    // ui['en'] contains 張勝雄 inside an English meta description, so 'ui'
     // alone would still show CJK if the locale key were swapped.
-    expect(
-      strings.some((s) => s.source === 'fact' && s.text === '張馬敏妹'),
-      'her name is missing from the collected facts'
-    ).toBe(true)
     expect(
       [...(strings.find((s) => s.where === "ui 'siteName'")?.text ?? '')].some(isCjk),
       'the zh-hant site name is not Chinese — the locale key is probably wrong'
@@ -168,7 +152,7 @@ describe('Taiwan Mandarin copy', () => {
   // valid Traditional characters. 台 and 里 are legitimate in Taiwan and must
   // never be flagged; nor may any character identical in both scripts. The
   // first hand-written draft listed 敏 — unchanged in Traditional and sitting
-  // in 張馬敏妹 — so the test failed on her own name and called it 简体.
+  // in the sibling site's name 張馬敏妹 — so the test failed on a real name and called it 简体.
   //
   // Until 2026-11 this was 60 hand-picked pairs, which caught a paste only if
   // that character happened to be listed: 32 characters in use on the site,
@@ -182,7 +166,7 @@ describe('Taiwan Mandarin copy', () => {
   it('contains no simplified characters', () => {
     const simplified = simplifiedToTraditional
     expect(simplified.size, 'simplified table failed to load').toBeGreaterThan(3000)
-    for (const valid of ['台', '里', '后', '几', '峰', '敏', '張', '馬', '妹']) {
+    for (const valid of ['台', '里', '后', '几', '峰', '敏', '張', '勝', '雄']) {
       expect(simplified.has(valid), `'${valid}' is valid Traditional and must not be flagged`).toBe(false)
     }
 
@@ -241,17 +225,10 @@ describe('Taiwan Mandarin copy', () => {
 
   // Proper nouns come from the body itself, never from the obvious rendering.
   // 衛理 is the textbook translation of "Methodist" and is what an unchecked
-  // translation produces. The hospital calls itself 南加州美以美醫院 throughout
-  // its own Chinese-language site.
-  //
-  // Same shape as the existing guard on her name and the grandchildren's.
-  it('names the hospital as it names itself, never 衛理', () => {
-    const hospital = strings.filter((s) => s.text.includes('美以美醫院'))
-    expect(
-      hospital.length,
-      'no string names the hospital — did the facts get renamed or removed?'
-    ).toBeGreaterThan(0)
-
+  // translation produces. A hospital calls itself 南加州美以美醫院 on its own
+  // Chinese-language site. Carried over from the sibling site; it stays a
+  // negative guard (the hospital name need not appear here).
+  it('never renders the hospital as 衛理', () => {
     const wrong = strings
       .filter((s) => s.text.includes('衛理'))
       .map((s) => `${s.where}: uses 衛理 — the hospital's own name is 南加州美以美醫院`)

@@ -4,7 +4,7 @@ import { defineConfig, devices } from '@playwright/test'
 // files GitHub Pages serves. Build first: `npm run build && npm run test:e2e`.
 // Specs are *.spec.ts under tests/e2e; Vitest only picks up *.test.ts, so the
 // two runners never collect each other's files.
-const PORT = 3170
+const PORT = 3180
 
 export default defineConfig({
   // tests/e2e for cross-page flows; feature folders keep their own specs.
@@ -18,13 +18,13 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
   },
-  // WebKit is Safari's engine: many of her readers use iPhones and iPads.
+  // WebKit is Safari's engine: many readers use iPhones and iPads.
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'webkit', use: { ...devices['Desktop Safari'] } },
   ],
   webServer: {
-    // The preview script already passes --port 3170. Passing it again makes
+    // The preview script already passes --port 3180. Passing it again makes
     // Astro fall back to its default port (4321), and the wait times out.
     command: "npm run preview",
     url: `http://localhost:${PORT}/`,

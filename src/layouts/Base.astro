@@ -10,36 +10,9 @@ import {
   reviewed,
 } from '../i18n/ui'
 import { type RouteId } from '../i18n/routes'
-import { spouse, children, grandchildren } from '../data/family'
-import NameSeal from '../components/NameSeal.astro'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { createHash } from 'node:crypto'
 
-// Browsers cache favicons far more stubbornly than ordinary pages — Chrome in
-// particular can keep serving a favicon from months ago through hard reloads
-// and even a cleared HTTP cache. A content-derived query string changes the
-// URL itself whenever favicon.png changes, which is the one thing that
-// reliably busts it. See the 2026-08-24 session: readers were still seeing
-// the very first typeset placeholder two chop-swaps later.
-//
-// process.cwd(), not import.meta.url: Astro relocates this file into
-// dist/.prerender/chunks at build time, so a path relative to the source
-// file's own location stops resolving once bundled.
-const faviconHash = createHash('md5')
-  .update(readFileSync(join(process.cwd(), 'public/favicon.png')))
-  .digest('hex')
-  .slice(0, 8)
-
-// <link rel="icon"> is not what "Add to Home Screen" uses — iOS reads
-// apple-touch-icon, Android reads a manifest's icons. Without them, both
-// platforms fell back to a screenshot of the page instead of her chop.
-// See scripts/build-touch-icons.mjs. iOS caches this exactly as stubbornly
-// as the favicon, so it gets the same content-hash treatment.
-const appleTouchIconHash = createHash('md5')
-  .update(readFileSync(join(process.cwd(), 'public/apple-touch-icon.png')))
-  .digest('hex')
-  .slice(0, 8)
+// Favicon, touch icons and the share image arrive with the seal in Task 2;
+// until then the site ships none rather than another person's.
 
 interface Props {
   locale: Locale
@@ -62,7 +35,6 @@ const otherPath = alternatePath(locale, path)
 const canonical = new URL(path, Astro.site)
 const enHref = new URL(locale === 'en' ? path : otherPath, Astro.site)
 const zhHref = new URL(locale === 'en' ? otherPath : path, Astro.site)
-const ogImage = new URL('/og.png', Astro.site)
 
 // Crawlers are blocked unless explicitly allowed AND this locale's copy has
 // been reviewed by a fluent reader. Both conditions, not either.
@@ -92,46 +64,25 @@ const indexable = allowIndexing && reviewed[locale]
     }
     <StructuredData locale={locale} canonical={canonical.href} />
 
-    {/* Her actual chop, not a typeset placeholder — see scripts/build-favicon.mjs. */}
-    <link rel="icon" href={`/favicon.png?v=${faviconHash}`} type="image/png" />
-
-    {/* The actual icons "Add to Home Screen" uses — see
-        scripts/build-touch-icons.mjs and the comment above. */}
-    <link
-      rel="apple-touch-icon"
-      href={`/apple-touch-icon.png?v=${appleTouchIconHash}`}
-    />
-    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#b02a1f" />
 
-    {/* Without this, "Add to Home Screen" falls back to document.title —
-        fine on the homepage, but a page like About would install as
-        "About | Min Mey Chang", truncated under the icon. Her chop is
-        already the icon, so her chop's own four characters are the label,
-        in both locales — not the transliteration. */}
-    <meta name="apple-mobile-web-app-title" content="張馬敏妹" />
+    <meta name="apple-mobile-web-app-title" content="張勝雄" />
 
     {/* Share previews. Without these, sending this link in WhatsApp, WeChat or
-        iMessage shows a bare gray URL — which is exactly how her community
-        will receive the site. */}
+        iMessage shows a bare gray URL. The og:image tags return in Task 2. */}
     <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Min Mey Chang 張馬敏妹" />
+    <meta property="og:site_name" content="Sheng Chang 張勝雄" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical.href} />
-    <meta property="og:image" content={ogImage.href} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Min Mey Chang 張馬敏妹" />
     <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'zh_TW'} />
     <meta
       property="og:locale:alternate"
       content={locale === 'en' ? 'zh_TW' : 'en_US'}
     />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
-    <meta name="twitter:image" content={ogImage.href} />
 
     {/* Must run before first paint and must NOT be deferred: without it, a
         visitor who chose light sees a dark flash on every navigation. is:inline
@@ -160,88 +111,10 @@ const indexable = allowIndexing && reviewed[locale]
       <slot />
     </main>
 
-    {/* All five linked destinations verified reachable — four on 2026-08-05,
-        jameschang.co/now on 2026-08-20; see the `verified` field in
-        src/data/family.ts. Each site titles itself with the person's own name,
-        so linking exposes no name that was not already public. Peter and
-        Richard appear as plain text: they have no site, and a name with no
-        link publishes strictly less than one with. */}
     <footer class="mt-8 border-t" style="border-color: var(--rule)">
       <div class="mx-auto max-w-[68ch] px-6 py-8 text-base">
-        {/* Her chop closes every page, as a seal closes a piece of
-            calligraphy. Small here — the home page carries the large one. */}
-        <NameSeal size={40} class="mb-5" />
-
-
-        {
-          spouse && (
-            <p style="color: var(--text-soft)">
-              {t('husbandLead')}:{' '}
-              <a
-                href={spouse.url}
-                rel="noopener"
-                class="tap-target underline underline-offset-4"
-                style="color: var(--brand)"
-              >
-                <span lang={locale === 'en' ? 'en' : 'zh-Hant'}>
-                  {locale === 'en' ? spouse.name : (spouse.nameZhHant ?? spouse.name)}
-                </span>
-              </a>
-            </p>
-          )
-        }
-
-        {
-          children.length > 0 && (
-            <p class="mt-2" style="color: var(--text-soft)">
-              {t('sonsLead')}:{' '}
-              {children.map((member, index) => (
-                <>
-                  {index > 0 && <span aria-hidden="true">{' · '}</span>}
-                  {/* Peter and Richard have no sites. Their names render as
-                      plain text rather than being dropped — see family.ts. */}
-                  {member.url ? (
-                    <a
-                      href={member.url}
-                      rel="noopener"
-                      class="tap-target underline underline-offset-4"
-                      style="color: var(--brand)"
-                    >
-                      <span lang="en">{member.name}</span>
-                    </a>
-                  ) : (
-                    <span lang="en">{member.name}</span>
-                  )}
-                </>
-              ))}
-            </p>
-          )
-        }
-
-        {
-          grandchildren.length > 0 && (
-            <p class="mt-2" style="color: var(--text-soft)">
-              {t('grandchildrenLead')}:{' '}
-              {grandchildren.map((member, index) => (
-                <>
-                  {index > 0 && <span aria-hidden="true">{' · '}</span>}
-                  <a
-                    href={member.url}
-                    rel="noopener"
-                    class="tap-target underline underline-offset-4"
-                    style="color: var(--brand)"
-                  >
-                    {/* No nameZhHant for any of them, and none is invented —
-                        their sites publish Latin names only. */}
-                    <span lang="en">{member.name}</span>
-                  </a>
-                </>
-              ))}
-            </p>
-          )
-        }
-
-        <p class="mt-4 no-print" style="color: var(--text-soft)">
+        {/* The seal and the link to the practice site arrive in Tasks 2 and 8. */}
+        <p class="no-print" style="color: var(--text-soft)">
           {t('publishedBy')}
         </p>
       </div>

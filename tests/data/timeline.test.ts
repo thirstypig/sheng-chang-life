@@ -42,12 +42,4 @@ describe('timeline', () => {
       expect(event.yearDisplay.zhHant.length).toBeGreaterThan(0)
     }
   })
-
-  // 1968 is a sort key standing in for "late 1960s". Publishing it would
-  // assert a precision nobody has confirmed.
-  it('any event with a display year must not be shown as its raw sort year', () => {
-    const arrival = timeline.find((e) => e.id === 'arrival')
-    expect(arrival?.yearDisplay?.en).toBe('Late 1960s')
-    expect(arrival?.yearDisplay?.en).not.toContain(String(arrival?.year))
-  })
 })
