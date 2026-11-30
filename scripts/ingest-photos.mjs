@@ -8,11 +8,11 @@
 //      NOT catch renamed copies such as "IMG_1223 copy 2" or "IMG_1171 (1)".
 //   3. review public/archive/, then reference the files from src/data/archive.ts
 //
-// WHY THIS EXISTS. Photographs are about to arrive from three directions — her
-// Instagram export, the Arcadia Chinese School group, and physical boxes — and
-// every one of those routes carries the same hazard. The two award
-// certificates already proved it: both were iPhone HEICs shot at the house,
-// both carried the house's GPS coordinates. Publishing a phone photo
+// WHY THIS EXISTS. Photographs reach this repo from phones, scans and
+// physical boxes, and every one of those routes carries the same hazard. On
+// the sibling site (minmeychang.com), where this script began, two award
+// certificates proved it: both were iPhone HEICs shot at the house, and both
+// carried the house's GPS coordinates. Publishing a phone photo
 // unprocessed publishes wherever it was taken.
 //
 // WHAT THIS DOES NOT DO. It cannot see a home address printed on a certificate,

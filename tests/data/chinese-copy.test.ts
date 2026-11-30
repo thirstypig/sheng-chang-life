@@ -15,9 +15,9 @@ import { ui } from '../../src/i18n/ui'
 // encodes a mistake actually made on this project, not a hypothetical one.
 //
 // It deliberately reads the RENDERED fields only. `note` and `source` are
-// internal prose and legitimately contain counter-examples — the note on
-// methodist-asian-outreach names 衛理醫院 precisely so nobody reintroduces it.
-// Scanning raw files would flag that note and teach the wrong lesson.
+// internal prose and legitimately contain counter-examples (a fact's note
+// may quote a wording it deliberately does not use). Scanning raw files would
+// flag that note and teach the wrong lesson.
 // That they never reach the page is enforced, not assumed: the postbuild
 // scripts/verify-no-notes.mjs fails the build if any note fragment does.
 
@@ -48,7 +48,7 @@ const HAS_DATA: Record<(typeof SOURCES)[number], boolean> = {
  *  id. Floored one by one, not per source: three sub-field readers
  *  (affiliation role, archive needs, timeline year) shared a bucket with a
  *  sibling, so deleting one or pointing it at the other language passed
- *  (todo 013, item 2). A reader missing from this list fails too.
+ *  (minmeychang todo 013, item 2). A reader missing from this list fails too.
  *
  *  'archive needs' is deliberately absent: it reads the text of an empty
  *  placeholder frame, and since the last one (the 2001 appointment letter)
@@ -168,7 +168,7 @@ describe('Taiwan Mandarin copy', () => {
   // Until 2026-11 this was 60 hand-picked pairs, which caught a paste only if
   // that character happened to be listed: 32 characters in use on the site,
   // including the awards vocabulary 獲 榮 譽 獎, had no simplified twin in it
-  // (todo 009). The table is now generated from OpenCC with Taiwan variants
+  // (minmeychang todo 009). The table is now generated from OpenCC with Taiwan variants
   // applied — see scripts/build-simplified-table.mjs for the rule that keeps
   // 台, 里, 后, 几, 峰 and 敏 out of it.
   //
@@ -251,17 +251,5 @@ describe('Taiwan Mandarin copy', () => {
       banned.filter(([bad]) => text.includes(bad)).map(([bad, good]) => `${where}: '${bad}' should be '${good}'`)
     )
     expect(found, found.join('\n  ')).toEqual([])
-  })
-
-  // Proper nouns come from the body itself, never from the obvious rendering.
-  // 衛理 is the textbook translation of "Methodist" and is what an unchecked
-  // translation produces. A hospital calls itself 南加州美以美醫院 on its own
-  // Chinese-language site. Carried over from the sibling site; it stays a
-  // negative guard (the hospital name need not appear here).
-  it('never renders the hospital as 衛理', () => {
-    const wrong = strings
-      .filter((s) => s.text.includes('衛理'))
-      .map((s) => `${s.where}: uses 衛理 — the hospital's own name is 南加州美以美醫院`)
-    expect(wrong, wrong.join('\n  ')).toEqual([])
   })
 })

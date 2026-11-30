@@ -1085,7 +1085,8 @@ export const RECENT_LIMIT = 8
  *  `added` date in the data, never to the build date, so the row cannot empty
  *  itself out on some later deploy just because time passed. Ties keep file
  *  order, which is already the page's order. Archive-page items only: a
- *  calligraphy photo here would open a viewer for a tile the page lacks. */
+ *  photo from a category with its own page would open a viewer for a tile
+ *  the archive lacks. */
 export function recentlyAdded(items: ArchiveItem[] = archive): ArchiveItem[] {
   return items
     .filter((i) => i.asset && i.added && archivePageCategories.includes(i.category))

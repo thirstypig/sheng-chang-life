@@ -8,7 +8,7 @@
 // today, and the English and Chinese copy suites deliberately skip them because
 // they legitimately quote counter-examples (衛理醫院). That is only safe while
 // they stay out of the page, so this checks the page — what the public actually
-// receives — rather than grepping components for `.note` (todo 003, option A).
+// receives — rather than grepping components for `.note` (minmeychang todo 003, option A).
 //
 // URL sources are exempt: a press article cited as a source may legitimately be
 // linked from the Press page, and a public URL publishes nothing new.

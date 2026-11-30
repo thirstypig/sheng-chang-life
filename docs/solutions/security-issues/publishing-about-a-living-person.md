@@ -36,6 +36,8 @@ related:
   - https://github.com/thirstypig/shengchangmd
 ---
 
+> Carried from minmeychang.com (2026-11-30); examples refer to that site.
+
 # Publishing about a living private person
 
 A tribute site for one's mother sounds like the least risky thing an engineer

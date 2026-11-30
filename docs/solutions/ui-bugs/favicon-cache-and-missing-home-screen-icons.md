@@ -31,6 +31,8 @@ related:
   - ./../build-errors/verification-that-verifies-nothing.md
 ---
 
+> Carried from minmeychang.com (2026-11-30); examples refer to that site.
+
 # A correct favicon that nobody could see
 
 ## The pattern

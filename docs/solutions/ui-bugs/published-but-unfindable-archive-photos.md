@@ -13,6 +13,8 @@ symptoms:
 root_cause: 'The page ordered sections by a fixed category order, oldest first within each, so the newest photos landed near the bottom. Images had no dimensions, so the layout reflowed as lazy images arrived, and nothing linked to new material.'
 ---
 
+> Carried from minmeychang.com (2026-11-30); examples refer to that site.
+
 # Published but unfindable
 
 ## The pattern

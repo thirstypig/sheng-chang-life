@@ -3,7 +3,7 @@ import { routePath } from '../i18n/routes'
 import { isGatedCategory } from './flags'
 import { getTranslation, photoShareText, type Locale } from '../i18n/ui'
 
-// Share links for single photos. A link like /school#<id> previews as the
+// Share links for single photos. A link like /recognition#<id> previews as the
 // generic site card, because messaging apps drop the #fragment when they fetch
 // a preview. /photo/<id> is a real page carrying that photo's own preview
 // tags; it forwards the visitor straight on to photoHomePath() + '#<id>'.

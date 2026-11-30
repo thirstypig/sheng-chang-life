@@ -14,6 +14,8 @@ symptoms:
 root_cause: 'Each was the test harness, not the site: argument duplication, same-document navigation, fixed waits on smooth scroll, an unreliable viewport check on a tall element, and a WebKit permission gap.'
 ---
 
+> Carried from minmeychang.com (2026-11-30); examples refer to that site.
+
 ## Context
 
 PRs #75 and #78 replaced three hand-run scripts (`.playwright-mcp/*-check.js`) with 50

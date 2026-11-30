@@ -52,7 +52,7 @@ const HAS_DATA: Record<(typeof SOURCES)[number], boolean> = {
  *  id. Floored one by one, not per source: three sub-field readers
  *  (affiliation role, archive needs, timeline year) shared a bucket with a
  *  sibling, so deleting one or pointing it at the other language passed
- *  (todo 013, item 2). A reader missing from this list fails too.
+ *  (minmeychang todo 013, item 2). A reader missing from this list fails too.
  *
  *  'archive needs' is deliberately absent: it reads the text of an empty
  *  placeholder frame, and since the last one (the 2001 appointment letter)
@@ -163,7 +163,7 @@ const BRITISH: Record<string, string> = {
   storey: 'story', kerb: 'curb', tyre: 'tire', aluminium: 'aluminum',
   sceptical: 'skeptical', moustache: 'mustache', catalogue: 'catalog',
   speciality: 'specialty', orientated: 'oriented', ageing: 'aging',
-  // Added 2026-11-08 (todo 010): inflections of stems already listed, and
+  // Added 2026-11-08 (minmeychang todo 010): inflections of stems already listed, and
   // whole classes the 2026-08 sweep never met. `towards` is deliberately
   // absent — it is correct, common American usage, not a British form.
   favoured: 'favored', honourable: 'honorable', colourful: 'colorful',
@@ -236,12 +236,12 @@ describe('American English copy', () => {
       }
     }
     // The escape hatch, named in the failure itself so the guard never pushes
-    // an author into breaking the copy standard (todo 010, option A).
+    // an author into breaking the copy standard (minmeychang todo 010, option A).
     const hint =
       '\n\nIf the flagged word is part of an OFFICIAL NAME ("… Theatre", "… Centre", ' +
       'the surname Grey, an award "Honour") or inside a QUOTATION, it must NOT be ' +
       'Americanized — see the writing-american-english-copy skill. There is no ' +
-      'exemption list yet (todo 010, option C): add one here, keyed by the ' +
+      'exemption list yet: add one here, keyed by the ' +
       '`where` label above, rather than changing the spelling.'
     expect(found, found.join('\n  ') + (found.length ? hint : '')).toEqual([])
   })

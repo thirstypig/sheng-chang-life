@@ -1,57 +1,30 @@
 ---
 import sharp from 'sharp'
 import {
-  archiveCategoryLabels,
-  buildArchiveSections,
-  categoryPages,
-  itemsForCategory,
   itemsForPage,
-  recentlyAdded,
   suppliedItems,
   type ArchiveCategory,
-  type ArchiveItem,
 } from '../data/archive'
 import { linkableAccounts } from '../data/media'
 import { getTranslation, photoSharePrefix, type Locale } from '../i18n/ui'
-import { routePath } from '../i18n/routes'
 import { photoShareBase, isShareable } from '../data/photo-links'
 
 interface Props {
   locale: Locale
-  /** Show one category as a plain grid, in file order: no section bar, no
-   *  decade headings, no "Recently added". For a category that has a page of
-   *  its own (recognition), whose order is curated rather than chronological.
-   *  Omit for the archive page. */
-  category?: ArchiveCategory
+  /** The one category this page shows, as a plain grid in file order. Every
+   *  page passes one (recognition, family). The inherited multi-section
+   *  archive layout (section bar, decade headings, "Recently added", and the
+   *  redirect map for links into moved sections) was removed: no page used
+   *  it. */
+  category: ArchiveCategory
 }
 
 const { locale, category } = Astro.props
-const flat = category !== undefined
 const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(locale, key)
 const pick = (v: { en: string; zhHant: string }) =>
   locale === 'en' ? v.en : v.zhHant
 
-const sections = flat
-  ? [{ category, items: itemsForPage(category), decades: [] as number[] }]
-  : buildArchiveSections()
-
-// Items whose category now has its own page (categoryPages in archive.ts,
-// which lists them and when they moved). A link shared before the
-// move (/archive#<id>, or a section/decade anchor like #chinese-school-1990s)
-// would otherwise open on an archive with no such element. Each maps to its
-// new page, which keeps the same ids.
-const decadeAnchor = (category: string, decade: number) => `${category}-${decade}s`
-const moved: Record<string, string> = {}
-for (const [category, route] of Object.entries(categoryPages)) {
-  const to = routePath(locale, route!)
-  const items = itemsForCategory(category as keyof typeof categoryPages)
-  moved[category] = to
-  for (const item of items) {
-    moved[item.id] = to
-    if (item.decade !== undefined) moved[decadeAnchor(category, item.decade)] = to
-  }
-}
-const recent = flat ? [] : recentlyAdded()
+const items = itemsForPage(category)
 
 // Every image gets explicit width/height. Without them the grid reflows as each
 // lazy image arrives, and a link to #some-photo lands wherever the photo WAS —
@@ -70,8 +43,6 @@ const dims = new Map<string, Dims>(
     })
   )
 )
-
-const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
 ---
 
 {/* `data-archive` scopes the lightbox script. Captions render in the page and
@@ -79,132 +50,10 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
     JavaScript every thumbnail is still a plain link to the full photograph
     and every caption is still readable. */}
 <div data-archive>
-  {/* Inline and first, so an old link is sent on before the viewer script or
-      any image loads. location.replace keeps the dead URL out of history. */}
-  {!flat && (
-  <script is:inline data-moved={JSON.stringify(moved)}>
-    ;(function (el) {
-      var id
-      try { id = decodeURIComponent(location.hash.slice(1)) } catch (e) { return }
-      var to = id && JSON.parse(el.dataset.moved)[id]
-      if (to) location.replace(to + '#' + id)
-    })(document.currentScript)
-  </script>
-  )}
-  {!flat && (
-  <nav id="archive-sections" class="archive-nav archive-anchor -mx-6 mt-8 px-6 py-3" aria-label={t('archiveJumpNav')}>
-    {/* Every section visible at once, as buttons that wrap. Until 2026-11 this
-        scrolled sideways on a phone with the scrollbar hidden, so "Community &
-        Civic Life" was cut mid-word and the last sections had no sign they
-        existed — the same fault the top bar had (PR #47).
-        Sticky only from 40rem: wrapped on a phone it is three rows, and a bar
-        that tall pinned over a photo grid eats a fifth of the screen. Phones
-        get the "Sections" button below instead. */}
-    <ul class="flex flex-wrap gap-2 text-sm list-none p-0">
-      {recent.length > 0 && (
-        <li>
-          <a href="#recent" class="section-chip">{t('archiveRecent')}</a>
-        </li>
-      )}
-      {sections.map((s) => (
-        <li>
-          <a href={`#${s.category}`} class="section-chip">
-            {pick(archiveCategoryLabels[s.category])}
-            <span class="tabular-nums" style="color: var(--text-soft)">{photoCount(s.items)}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
-  )}
-
-  {/* Phones only (the bar above is not sticky there). Hidden by script while
-      the bar itself is on screen; without JavaScript it simply stays visible. */}
-  {!flat && (
-  <a href="#archive-sections" class="archive-back no-print share-button" data-archive-back>
-    <span aria-hidden="true">↑</span> {t('archiveJumpNav')}
-  </a>
-  )}
-
-  {
-    recent.length > 0 && (
-      <section class="archive-anchor mt-10" id="recent">
-        <h2 class="text-2xl" style="color: var(--brand)">
-          {t('archiveRecent')}
-        </h2>
-        <ul class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 list-none p-0">
-          {recent.map((item) => (
-            /* No `id` here: the same item also appears in its own section,
-               and that one owns the anchor. */
-            <li>
-              <a
-                href={item.asset}
-                class="archive-open block"
-                data-id={item.id}
-              >
-                <img
-                  src={thumbPath(item.asset!)}
-                  width={dims.get(item.id)!.tw}
-                  height={dims.get(item.id)!.th}
-                  alt={pick({ en: item.en, zhHant: item.zhHant })}
-                  class={`aspect-square w-full rounded object-cover ${item.kind === 'document' ? 'object-top' : ''}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-              <p class="mt-2 text-sm leading-snug" style="color: var(--text-strong)">
-                {pick({ en: item.en, zhHant: item.zhHant })}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-
-  {
-    sections.map((s) => (
-      <section class="archive-anchor mt-14" id={s.category}>
-        {!flat && (
-          <h2 class="text-2xl" style="color: var(--brand)">
-            {pick(archiveCategoryLabels[s.category])}
-            <span class="text-base tabular-nums" style="color: var(--text-soft)"> {photoCount(s.items)}</span>
-          </h2>
-        )}
-
-        {s.decades.length > 1 && (
-          <nav class="mt-2 flex flex-wrap gap-x-4 text-sm" aria-label={t('archiveDecadeNav')}>
-            {s.decades.map((decade) => (
-              <a
-                href={`#${decadeAnchor(s.category, decade)}`}
-                class="tabular-nums underline underline-offset-4"
-                style="color: var(--brand)"
-              >
-                {decade}s
-              </a>
-            ))}
-          </nav>
-        )}
-
-        {/* One group per decade, then the undated items under no heading. A
-            flat page is a single group in file order. Items with no decade
-            still belong to their section; they must never drop out of it. */}
-        {(flat
-          ? [{ decade: undefined as number | undefined, items: s.items }]
-          : [
-              ...s.decades.map((d) => ({ decade: d as number | undefined, items: s.items.filter((i) => i.decade === d) })),
-              { decade: undefined as number | undefined, items: s.items.filter((i) => i.decade === undefined) },
-            ].filter((g) => g.items.length > 0)
-        ).map((group) => (
-          <div class="archive-anchor mt-8" id={group.decade === undefined ? undefined : decadeAnchor(s.category, group.decade)}>
-            {group.decade !== undefined && (
-              <h3 class="text-lg tabular-nums" style="color: var(--text-strong)">
-                {group.decade}s
-              </h3>
-            )}
-
+  <section class="archive-anchor mt-14" id={category}>
+          <div class="archive-anchor mt-8">
             <ul class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 list-none p-0">
-              {group.items
+              {items
                 .map((item) => (
                   <li id={item.id} class="archive-anchor">
                     {item.asset ? (
@@ -267,10 +116,7 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
                 ))}
             </ul>
           </div>
-        ))}
-      </section>
-    ))
-  }
+  </section>
 
   {/* tabindex="-1" so the script can focus the dialog itself on open.
       Otherwise the browser focuses the first button and paints a focus ring
@@ -339,50 +185,15 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
 }
 
 <style>
-  .archive-nav {
-    background: var(--surface);
-    border-bottom: 1px solid var(--rule);
-  }
+  /* Clear the top of the window when a shared #<id> link lands on a photo.
+     10rem on wider screens is the value this layout has always used there
+     (it was the no-JavaScript fallback for the removed section bar). */
   @media (min-width: 40rem) {
-    .archive-nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .archive-back {
-      display: none !important;
-    }
-    /* Clear the pinned bar. It wraps to two rows at 1x and three at 1.6x, so
-       no fixed offset fits: the script measures it into --archive-bar. 9rem
-       is the no-JavaScript fallback. */
     .archive-anchor,
     [data-archive] :target {
-      scroll-margin-top: calc(var(--archive-bar, 9rem) + 1rem);
+      scroll-margin-top: 10rem;
     }
   }
-  /* Pinned with a mouse, the bar is two rows; at the 44px touch size that is
-     121px of every screen. A fine pointer does not need the touch size. */
-  @media (min-width: 40rem) and (pointer: fine) {
-    .archive-nav {
-      padding-block: 0.5rem;
-    }
-    .section-chip {
-      min-height: 2rem;
-      padding-block: 0.25rem;
-    }
-  }
-  .archive-back {
-    position: fixed;
-    right: 1rem;
-    bottom: 1rem;
-    z-index: 10;
-    font-size: 0.875rem;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
-  }
-  .archive-back[hidden] {
-    display: none;
-  }
-  /* Keep headings and linked photos clear of the sticky bar when jumped to. */
   .archive-anchor {
     scroll-margin-top: 4rem;
   }
@@ -510,24 +321,6 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
 </style>
 
 <script>
-  // The section bar: the phone-only "Sections" button hides while the bar is
-  // on screen, and the bar's height (it wraps, and grows with the text-size
-  // control) is published as --archive-bar so jumps land below it.
-  {
-    const bar = document.getElementById('archive-sections')
-    const back = document.querySelector<HTMLElement>('[data-archive-back]')
-    if (bar && back && 'IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => {
-        back.hidden = e.isIntersecting
-      }).observe(bar)
-    }
-    if (bar && 'ResizeObserver' in window) {
-      new ResizeObserver(() => {
-        document.documentElement.style.setProperty('--archive-bar', `${bar.offsetHeight}px`)
-      }).observe(bar)
-    }
-  }
-
   // Progressive enhancement over plain links. Everything the page shows works
   // without this; it adds the in-page viewer, arrow/swipe navigation, and a
   // per-photo URL (#<item id>) that opens the viewer when shared.

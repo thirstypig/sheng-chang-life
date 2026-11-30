@@ -30,6 +30,8 @@ related:
   - ../security-issues/publishing-about-a-living-person.md
 ---
 
+> Carried from minmeychang.com (2026-11-30); examples refer to that site.
+
 # Batched image reads silently misattribute photo content to the wrong filename
 
 ## The pattern

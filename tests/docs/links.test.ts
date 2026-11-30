@@ -40,7 +40,7 @@ const RELATED = /^\s*-\s+(?!https?:|mailto:)([^\s]+\.md)\s*$/gm
  * `link`: a clickable `[text](path)`. GitHub resolves it against the
  *   containing file's directory, and ONLY that — so that is the only
  *   resolution accepted here. A repo-root-style path written in a nested doc
- *   (copied out of README) 404s for every reader (todo 002).
+ *   (copied out of README) 404s for every reader (minmeychang todo 002).
  * `related`: a frontmatter path read by a person, not resolved by GitHub.
  *   Both forms are in use (repo-root and `../` doc-relative), and both are
  *   unambiguous to a reader, so either is accepted — but still case-exact.
@@ -68,7 +68,7 @@ function relativeLinks(): Link[] {
  * Exists with exactly this spelling, letter case included. macOS is
  * case-insensitive, so `existsSync` alone resolves
  * verification-that-verifies-NOTHING.md, while GitHub serves from a
- * case-sensitive filesystem and 404s it (todo 013, item 1). Each path segment
+ * case-sensitive filesystem and 404s it (minmeychang todo 013, item 1). Each path segment
  * is compared against the real directory listing instead.
  */
 function existsExactly(abs: string): boolean {

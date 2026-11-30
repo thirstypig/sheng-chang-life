@@ -14,10 +14,10 @@ src-photos/
 src-documents/
 _Sheng Chang Photos/
 
-# Drafted claims she has not yet reviewed, plus working notes.
+# Drafted claims about him not yet reviewed by the family, plus working notes.
 # The noindex gate covers the rendered site; it does NOT cover this repo,
 # which GitHub serves and indexes publicly. Keep unreviewed assertions about
-# a living private person out of version control until she confirms them.
+# a living private person out of version control until the family confirms them.
 src/data/facts.pending.ts
 
 # environment

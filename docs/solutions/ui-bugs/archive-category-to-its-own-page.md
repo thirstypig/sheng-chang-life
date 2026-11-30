@@ -12,6 +12,8 @@ symptoms:
 root_cause: 'The first page (Calligraphy, #57) special-cased one category. Repeating that for School (#60) and Hsi Lai (#61) would have copied exclusion, recently-added filtering and redirect logic three times.'
 ---
 
+> Carried from minmeychang.com (2026-11-30); examples refer to that site.
+
 # Archive category → its own page
 
 ## What works now

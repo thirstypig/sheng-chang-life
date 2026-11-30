@@ -44,6 +44,8 @@ related:
   - ../verification-issues/batched-image-reads-misattribute-content.md
 ---
 
+> Carried from minmeychang.com (2026-11-30); examples refer to that site.
+
 # Verification that verifies nothing
 
 ## The pattern

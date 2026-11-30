@@ -10,6 +10,8 @@ symptoms:
 root_cause: 'The share link was /<page>#<id>. Link-preview fetchers drop the fragment, so they only ever saw the page, whose og:image is the site card.'
 ---
 
+> Carried from minmeychang.com (2026-11-30); examples refer to that site.
+
 ## Problem
 
 The photo share buttons sent `/school#school-founding`. A browser jumps to the photo,
