@@ -36,7 +36,6 @@ None of these run automatically; each one exists because its output is committed
 | `npm run photos` | Ingests `src-photos/incoming/` into `public/archive/`, strips metadata, builds thumbnails | New photographs arrive (reworked in Task 5) |
 | `npm run thumbs` | Builds grid thumbnails | A photo is replaced by hand |
 
-`npm run seal`, `npm run favicon` and `npm run touch-icons` are leftovers from minmeychang's seal and are rewritten in Task 2.
 
 ## Build guards
 
