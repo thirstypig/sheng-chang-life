@@ -37,6 +37,7 @@ export const ui = {
     siteTagline: 'A personal site, published by his family.',
     skipToContent: 'Skip to content',
     publishedBy: 'Published by his family',
+    'seal.label': 'Seal of Dr. Sheng Chang',
     archiveTitle: 'Archive',
     archiveIntro:
       'Photographs and documents. Empty frames mark material still being gathered.',
@@ -86,6 +87,7 @@ export const ui = {
     siteTagline: '由家人建置的個人網站。',
     skipToContent: '跳至主要內容',
     publishedBy: '由家人建置',
+    'seal.label': '張勝雄醫師印',
     archiveTitle: '影像紀錄',
     archiveIntro: '照片與文件。空白處為仍在蒐集中的資料。',
     archiveAwaiting: '尚未提供',
@@ -137,6 +139,12 @@ export function getTranslation(locale: Locale, key: UiKey): string {
   // Fall back to English rather than rendering `undefined`, but this is a bug —
   // the locale-coverage test exists to stop it reaching production.
   return ui.en[key] ?? key
+}
+
+/** The name in both scripts, for places that must not depend on the page's
+ *  locale (og:site_name, structured data). One source: the siteName keys. */
+export function bilingualSiteName(): string {
+  return `${ui.en.siteName} ${ui['zh-hant'].siteName}`
 }
 
 /** Path to the same page in the other locale. */

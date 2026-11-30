@@ -21,8 +21,9 @@
 }
 
 /* The red is 印泥 — the cinnabar seal paste used to stamp a chop on Chinese
- * calligraphy. Carried over from the sibling site as a placeholder; Task 2
- * re-derives it from Dr. Chang's own seal.
+ * calligraphy. --brand is carried over from the sibling site as a placeholder;
+ * --seal (below, per theme) is Dr. Chang's own seal ink, taken from the
+ * practice site.
  *
  * COLOR RULE (inherited from shengchangmd, where breaking it caused two real
  * bugs): never hardcode black/white or any fixed text color on a branded
@@ -55,6 +56,7 @@
   --text-soft: #5c534e;
   --surface: #fdfbf8;
   --rule: #e4dbd2;
+  --seal: #c1392b;
   color-scheme: light;
 }
 
@@ -66,6 +68,7 @@
     --text-soft: #b3a9a2;
     --surface: #141110;
     --rule: #2e2624;
+    --seal: #e0685a;
     color-scheme: dark;
   }
 }
@@ -77,6 +80,7 @@
   --text-soft: #b3a9a2;
   --surface: #141110;
   --rule: #2e2624;
+  --seal: #e0685a;
   color-scheme: dark;
 }
 
@@ -87,6 +91,7 @@
   --text-soft: #5c534e;
   --surface: #fdfbf8;
   --rule: #e4dbd2;
+  --seal: #c1392b;
   color-scheme: light;
 }
 

@@ -1,5 +1,6 @@
 ---
 import { readingOrder, routePath } from '../i18n/routes'
+import NameSeal from './NameSeal.astro'
 import { getTranslation, type Locale } from '../i18n/ui'
 
 interface Props {
@@ -15,7 +16,7 @@ const englishName = getTranslation('en', 'siteName')
 ---
 
 <div class="pt-6 sm:pt-10">
-  {/* The seal that marks this page arrives in Task 2. */}
+  <NameSeal locale={locale} size={168} class="mb-8" />
   <h1 class="text-4xl sm:text-6xl tracking-tight" style="color: var(--brand)">
     {t('siteName')}
     {

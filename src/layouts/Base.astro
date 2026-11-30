@@ -2,17 +2,19 @@
 import '../styles/global.css'
 import TopBar from '../components/TopBar.astro'
 import StructuredData from '../components/StructuredData.astro'
+import NameSeal from '../components/NameSeal.astro'
 import {
   type Locale,
   getTranslation,
+  bilingualSiteName,
   htmlLang,
   alternatePath,
   reviewed,
 } from '../i18n/ui'
 import { type RouteId } from '../i18n/routes'
 
-// Favicon, touch icons and the share image arrive with the seal in Task 2;
-// until then the site ships none rather than another person's.
+// Touch icons, the web manifest and the share image are not shipped yet (no
+// source artwork); the site ships none rather than another person's.
 
 interface Props {
   locale: Locale
@@ -64,14 +66,19 @@ const indexable = allowIndexing && reviewed[locale]
     }
     <StructuredData locale={locale} canonical={canonical.href} />
 
+    {/* The favicon cannot take a CSS variable the way the seal does, so it is
+        two exported PNGs chosen by color scheme. Light is the default. */}
+    <link rel="icon" href="/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+
     <meta name="theme-color" content="#b02a1f" />
 
     <meta name="apple-mobile-web-app-title" content="張勝雄" />
 
     {/* Share previews. Without these, sending this link in WhatsApp, WeChat or
-        iMessage shows a bare gray URL. The og:image tags return in Task 2. */}
+        iMessage shows a bare gray URL. There is no og:image yet. */}
     <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Sheng Chang 張勝雄" />
+    <meta property="og:site_name" content={bilingualSiteName()} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical.href} />
@@ -113,7 +120,8 @@ const indexable = allowIndexing && reviewed[locale]
 
     <footer class="mt-8 border-t" style="border-color: var(--rule)">
       <div class="mx-auto max-w-[68ch] px-6 py-8 text-base">
-        {/* The seal and the link to the practice site arrive in Tasks 2 and 8. */}
+        {/* The link to the practice site arrives in Task 8. */}
+        <NameSeal locale={locale} size={40} class="mb-5" />
         <p class="no-print" style="color: var(--text-soft)">
           {t('publishedBy')}
         </p>

@@ -1,5 +1,5 @@
 ---
-import { type Locale } from '../i18n/ui'
+import { bilingualSiteName, getTranslation, type Locale } from '../i18n/ui'
 
 interface Props {
   locale: Locale
@@ -18,8 +18,8 @@ const person: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   '@id': `${site}#person`,
-  name: 'Sheng Chang',
-  alternateName: ['張勝雄'],
+  name: getTranslation('en', 'siteName'),
+  alternateName: [getTranslation('zh-hant', 'siteName')],
   url: site,
   knowsLanguage: ['en', 'zh-Hant'],
 }
@@ -34,7 +34,7 @@ const webPage = {
   isPartOf: {
     '@type': 'WebSite',
     '@id': `${site}#website`,
-    name: 'Sheng Chang 張勝雄',
+    name: bilingualSiteName(),
     url: site,
   },
 }

@@ -6,7 +6,7 @@
 import sharp from 'sharp'
 import type { ArchiveItem } from '../data/archive'
 import { photoHomePath } from '../data/photo-links'
-import { getTranslation, htmlLang, photoShareText, type Locale } from '../i18n/ui'
+import { bilingualSiteName, getTranslation, htmlLang, photoShareText, type Locale } from '../i18n/ui'
 
 interface Props {
   locale: Locale
@@ -36,7 +36,7 @@ const description = caption ? photoShareText(locale, caption) : title
     <link rel="canonical" href={home.href} />
     <meta http-equiv="refresh" content={`0; url=${target}`} />
     <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Sheng Chang 張勝雄" />
+    <meta property="og:site_name" content={bilingualSiteName()} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
