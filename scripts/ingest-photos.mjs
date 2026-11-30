@@ -12,13 +12,14 @@
 // Instagram export, the Arcadia Chinese School group, and physical boxes — and
 // every one of those routes carries the same hazard. The two award
 // certificates already proved it: both were iPhone HEICs shot at the house,
-// both carried lat 34.15418 / lon -118.06572. Publishing a phone photo
+// both carried the house's GPS coordinates. Publishing a phone photo
 // unprocessed publishes wherever it was taken.
 //
 // WHAT THIS DOES NOT DO. It cannot see a home address printed on a certificate,
 // a phone number on a school program, or a face whose owner has not agreed to
-// appear. Those need eyes. Redactions belong in scripts/build-award-scans.mjs,
-// which takes explicit coordinates and is verified by looking at the output.
+// appear. Those need eyes, and redaction has to happen BEFORE a file goes into
+// src-photos/incoming/: this repo has no redaction tool, so crop or mask the
+// original by hand and check the result by looking at it.
 //
 // So: this handles the hazard a machine can handle, and refuses to imply it
 // handled the rest.
@@ -131,8 +132,9 @@ console.log(
   `\ningest-photos: ${files.length - failures}/${files.length} processed into ${OUT_DIR}.\n` +
     `\nBEFORE COMMITTING, LOOK AT EACH ONE. This script strips metadata; it cannot\n` +
     `see a home address on a certificate, a phone number on a program, or a\n` +
-    `face whose owner has not agreed to appear. Redact those with\n` +
-    `scripts/build-award-scans.mjs, which takes explicit coordinates.\n`
+    `face whose owner has not agreed to appear. This repo has no redaction\n` +
+    `tool: redact the original by hand before it goes into the incoming\n` +
+    `folder, then re-run this script.\n`
 )
 
 if (failures > 0) process.exitCode = 1
