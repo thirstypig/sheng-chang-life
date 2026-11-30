@@ -12,6 +12,7 @@ import {
   reviewed,
 } from '../i18n/ui'
 import { type RouteId } from '../i18n/routes'
+import { isGatedRoute } from '../data/flags'
 
 // Touch icons, the web manifest and the share image are not shipped yet (no
 // source artwork); the site ships none rather than another person's.
@@ -41,7 +42,10 @@ const zhHref = new URL(locale === 'en' ? otherPath : path, Astro.site)
 // Crawlers are blocked unless explicitly allowed AND this locale's copy has
 // been reviewed by a fluent reader. Both conditions, not either.
 const allowIndexing = process.env.ALLOW_INDEXING === 'true'
-const indexable = allowIndexing && reviewed[locale]
+// A gated page (family, until FAMILY_PUBLIC in src/data/flags.ts) is noindex
+// whatever the two conditions above say.
+const gated = isGatedRoute(current)
+const indexable = allowIndexing && reviewed[locale] && !gated
 ---
 
 <!doctype html>

@@ -14,7 +14,7 @@ import {
 import { linkableAccounts } from '../data/media'
 import { getTranslation, photoSharePrefix, type Locale } from '../i18n/ui'
 import { routePath } from '../i18n/routes'
-import { photoShareBase } from '../data/photo-links'
+import { photoShareBase, isShareable } from '../data/photo-links'
 
 interface Props {
   locale: Locale
@@ -212,6 +212,7 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
                         href={item.asset}
                         class="archive-open block"
                         data-id={item.id}
+                        data-share-off={isShareable(item) ? undefined : ''}
                         data-w={dims.get(item.id)!.w}
                         data-h={dims.get(item.id)!.h}
                       >
@@ -288,7 +289,7 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
           {/* show() sets data-share-url to the open photo's /photo/<id> page
               (its preview shows this photo; see src/data/photo-links.ts) and
               data-share-text to the site name and the photo's caption. */}
-          <p class="mt-3">
+          <p class="mt-3" data-share-wrap>
             <button
               type="button"
               class="share-button text-sm"
@@ -542,6 +543,7 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
     const credit = dialog.querySelector<HTMLElement>('.lb-credit')!
     const count = dialog.querySelector<HTMLElement>('.lb-count')!
     const share = dialog.querySelector<HTMLElement>('[data-share]')!
+    const shareWrap = dialog.querySelector<HTMLElement>('[data-share-wrap]')!
 
     // Navigation follows the page's own order. Only tiles inside an item with
     // an id count — the "Recently added" row repeats items and must not
@@ -582,7 +584,13 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
       share.dataset.shareText = shareBody
         ? share.dataset.sharePrefix + shareBody
         : share.dataset.shareName!
-      share.dataset.shareUrl = share.dataset.shareBase + ids[index] + '/'
+      // A tile marked data-share-off has no /photo/<id>/ page (the family
+      // gallery while FAMILY_PUBLIC is false), so it gets no Share button
+      // rather than a link that 404s.
+      const shareOff = a.dataset.shareOff !== undefined
+      shareWrap.hidden = shareOff
+      if (shareOff) delete share.dataset.shareUrl
+      else share.dataset.shareUrl = share.dataset.shareBase + ids[index] + '/'
       count.textContent = `${index + 1} / ${tiles.length}`
       history.replaceState(null, '', `#${ids[index]}`)
       preload(index + 1)

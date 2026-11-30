@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config'
 import tailwindcss from '@tailwindcss/vite'
 import sitemap from '@astrojs/sitemap'
+import { sitemapFilter } from './src/data/sitemap-filter.ts'
 
 // SITE_URL is load-bearing well beyond the visible URL: it drives every
 // canonical link, sitemap entry, hreflang alternate and JSON-LD @id.
@@ -16,10 +17,9 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      // og-card exists only as the source for the share image, and /photo/<id>
-      // pages only forward a shared link on (src/data/photo-links.ts). Neither
-      // is a page anyone should land on from search.
-      filter: (page) => !page.includes('/og-card') && !page.includes('/photo/'),
+      // See src/data/sitemap-filter.ts: share pages, the og card and (until
+      // FAMILY_PUBLIC is set) the family pages stay out.
+      filter: (page) => sitemapFilter(page),
 
       // Tells search engines the two locales are translations of one another
       // rather than duplicate content competing for the same queries.

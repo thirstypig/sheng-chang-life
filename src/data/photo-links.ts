@@ -1,5 +1,6 @@
 import { archive, categoryPages, type ArchiveItem } from './archive'
 import { routePath } from '../i18n/routes'
+import { isGatedCategory } from './flags'
 import { getTranslation, photoShareText, type Locale } from '../i18n/ui'
 
 // Share links for single photos. A link like /school#<id> previews as the
@@ -8,8 +9,22 @@ import { getTranslation, photoShareText, type Locale } from '../i18n/ui'
 // tags; it forwards the visitor straight on to photoHomePath() + '#<id>'.
 // Pages: src/pages/photo/[id].astro and its zh-hant twin.
 
-/** Every item that can be shared: those with a published image. */
-export const sharedItems: ArchiveItem[] = archive.filter((i) => i.asset)
+/** Whether an item may have a /photo/<id>/ page and a Share button: it has a
+ *  published image, and its category is not gated (family, until FAMILY_PUBLIC
+ *  in src/data/flags.ts). */
+export function isShareable(item: ArchiveItem, familyPublic?: boolean): boolean {
+  return Boolean(item.asset) && !isGatedCategory(item.category, familyPublic)
+}
+
+/** Every item that can be shared. */
+export const sharedItems: ArchiveItem[] = archive.filter((i) => isShareable(i))
+
+/** The getStaticPaths result of both photo/[id].astro pages (English and zh-hant). */
+export function sharePathParams(items: ArchiveItem[] = archive, familyPublic?: boolean) {
+  return items
+    .filter((i) => isShareable(i, familyPublic))
+    .map((item) => ({ params: { id: item.id }, props: { item } }))
+}
 
 /** '/photo/' or '/zh-hant/photo/': the archive viewer appends '<id>/' itself. */
 export function photoShareBase(locale: Locale): string {

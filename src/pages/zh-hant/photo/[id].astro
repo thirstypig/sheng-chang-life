@@ -1,9 +1,9 @@
 ---
 import PhotoForward from '../../../components/PhotoForward.astro'
-import { sharedItems } from '../../../data/photo-links'
+import { sharePathParams } from '../../../data/photo-links'
 
 export function getStaticPaths() {
-  return sharedItems.map((item) => ({ params: { id: item.id }, props: { item } }))
+  return sharePathParams()
 }
 
 const { item } = Astro.props

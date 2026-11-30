@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { archive, type ArchiveItem } from '../../src/data/archive'
+import { isGatedCategory } from '../../src/data/flags'
 import { photoHomePath, photoShareBase, photoSharePath, sharedItems } from '../../src/data/photo-links'
 
 // A shared photo link must be a real path, not /page#id: messaging apps drop
@@ -37,8 +38,13 @@ describe('photo share links', () => {
     expect(photoHomePath('zh-hant', fixture('a', 'family'))).toBe('/zh-hant/family')
   })
 
-  it('covers every published item and nothing without an image', () => {
-    expect(sharedItems.length).toBe(archive.filter((i) => i.asset).length)
+  // Family items are published (they have an asset) but gated behind
+  // FAMILY_PUBLIC, so they get no share page yet; tests/routes/family-gate.test.ts
+  // covers that. Changed in Task 7: this used to say "every published item".
+  it('covers every published, ungated item and nothing without an image', () => {
+    expect(sharedItems.length).toBe(
+      archive.filter((i) => i.asset && !isGatedCategory(i.category)).length,
+    )
     expect(sharedItems.every((i) => i.asset)).toBe(true)
   })
 })

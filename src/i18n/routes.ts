@@ -1,4 +1,5 @@
 import { type Locale, type UiKey } from './ui'
+import { isGatedRoute } from '../data/flags'
 
 // Single source of truth for the site's pages: drives the persistent
 // navigation, the previous/next links, and tests/i18n/route-coverage.test.ts.
@@ -28,7 +29,8 @@ export type Route = {
   inReadingOrder: boolean
 }
 
-export const routes: Route[] = [
+/** Every route that has a page, gated or not. */
+export const allRoutes: Route[] = [
   {
     id: 'home',
     descKey: 'descHome',
@@ -79,11 +81,20 @@ export const routes: Route[] = [
   },
 ]
 
+/** The routes the site offers: the nav, the home list and previous/next read
+ *  these. A gated route (family, until FAMILY_PUBLIC) has a page but is not
+ *  here. */
+export function visibleRoutes(familyPublic?: boolean): Route[] {
+  return allRoutes.filter((r) => !isGatedRoute(r.id, familyPublic))
+}
+
+export const routes: Route[] = visibleRoutes()
+
 export const readingOrder = routes.filter((r) => r.inReadingOrder)
 
 /** Absolute path for a route in a given locale. */
 export function routePath(locale: Locale, id: RouteId): string {
-  const route = routes.find((r) => r.id === id)
+  const route = allRoutes.find((r) => r.id === id)
   if (!route) throw new Error(`Unknown route id: ${id}`)
   const prefix = locale === 'en' ? '' : '/zh-hant'
   return `${prefix}${route.segment}` || '/'
