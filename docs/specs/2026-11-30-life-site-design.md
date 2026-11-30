@@ -30,7 +30,7 @@ Min Mey Chang, his wife, already has a family-published legacy site, minmeychang
 ## Anti-goals (failure even if it "works")
 
 - **A fact stored on both sites.** This repo's CLAUDE.md records six incidents of duplicated facts drifting apart. If the practice About page and the life site both narrate the council terms, the first correction will reach only one of them.
-- **Any link to the Arcadia History Collection's search results.** Its 57-record run includes the 2003 embezzlement accusation, which has no recorded outcome, and the 1994 election suit. Link individual permalinks only. A civic-legacy site is exactly where someone will be tempted to link the search, so this has to carry over as a rule and, where possible, as a test.
+- **Any link to the Arcadia History Collection's search results.** Its 57-record run includes records containing unresolved allegations. Link individual permalinks only. A civic-legacy site is exactly where someone will be tempted to link the search, so this has to carry over as a rule and, where possible, as a test.
 - **Taking name-search traffic away from patients.** Today, practically all of the practice site's Google clicks come from searches for his name (Search Console, 2026-10-15). If the life site outranks the practice for "Sheng Chang" and has no obvious route to the phone number, patients get lost. The life site's header or footer must link back to the practice prominently.
 - **An invented fact,** whether a date, a title, an award or a Chinese rendering. The same rule applies here as on the practice site.
 - **A published image carrying EXIF/GPS.** This already happened once: 90 images on the practice site carried the doctor's home address.
