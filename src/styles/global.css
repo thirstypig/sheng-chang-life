@@ -367,6 +367,31 @@ html[lang^='zh'] .prose-story blockquote {
   color: var(--brand-contrast);
 }
 
+/* The footer's way to the practice (PracticeLink.astro). Text on --surface in
+ * --brand, which the contrast test holds to AA in both themes; no fixed colors.
+ * Wraps rather than scrolls, and em units so it grows with the text-size
+ * control without overflowing a 320px phone at 1.6x (tests/e2e/overflow). */
+.practice-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1.25rem;
+  font-size: 1.0625rem;
+}
+.practice-link a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-block: 0.5rem;
+}
+.practice-link a:hover {
+  text-decoration-thickness: 2px;
+}
+.practice-link__phone {
+  color: var(--text-soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;

@@ -3,6 +3,7 @@ import '../styles/global.css'
 import TopBar from '../components/TopBar.astro'
 import StructuredData from '../components/StructuredData.astro'
 import NameSeal from '../components/NameSeal.astro'
+import PracticeLink from '../components/PracticeLink.astro'
 import {
   type Locale,
   getTranslation,
@@ -124,8 +125,11 @@ const indexable = allowIndexing && reviewed[locale] && !gated
 
     <footer class="mt-8 border-t" style="border-color: var(--rule)">
       <div class="mx-auto max-w-[68ch] px-6 py-8 text-base">
-        {/* The link to the practice site arrives in Task 8. */}
-        <NameSeal locale={locale} size={40} class="mb-5" />
+        {/* Decorative: the home hero carries the labeled seal. */}
+        <NameSeal locale={locale} size={40} class="mb-5" decorative />
+        {/* A patient who searched his name lands here; the practice and its
+            phone must be one click away on every page. */}
+        <PracticeLink locale={locale} />
         <p class="no-print" style="color: var(--text-soft)">
           {t('publishedBy')}
         </p>

@@ -49,6 +49,17 @@ jobs:
           ALLOW_INDEXING: 'false'
         run: npm run build
 
+      # Tests that read dist/ (the built HTML). `npm test` above runs before
+      # the build, so they skip there; under REQUIRE_DIST=1 a missing dist/
+      # fails instead. A new dist-reading test must be added to this list.
+      - name: Build-output tests
+        run: >
+          REQUIRE_DIST=1 npx vitest run
+          tests/routes/practice-link.test.ts
+          tests/routes/arcadia-links.test.ts
+          tests/routes/built-family-gate.test.ts
+          tests/routes/seal-a11y.test.ts
+
       # End-to-end tests against the built site (tests/e2e, playwright.config.ts).
       # Chromium and WebKit (Safari's engine); the config starts `npm run preview` itself.
       - name: Install Playwright browsers

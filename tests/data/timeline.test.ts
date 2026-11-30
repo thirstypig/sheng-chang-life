@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { timeline, timelineByYear } from '../../src/data/timeline'
+import { timeline, timelineByYear, yearDisplayProblems, type TimelineEvent } from '../../src/data/timeline'
 import { confirmedFacts, renderableFacts } from '../../src/data/facts'
 
 // Task 4: timeline entries reference fact ids and never restate fact text.
@@ -72,5 +72,47 @@ describe('timeline', () => {
       expect(event.yearDisplay.en.length).toBeGreaterThan(0)
       expect(event.yearDisplay.zhHant.length).toBeGreaterThan(0)
     }
+  })
+})
+
+// yearDisplay replaces the visible year, so it is a claim the fact must back:
+// "circa 1970" over a fact that says 1972 would publish a date the fact does
+// not state. Nothing uses it today, so the rule is tested with fixtures.
+describe('yearDisplay', () => {
+  const f = { en: 'Completed residency in 1970 at a hospital.', zhHant: '1970年完成住院醫師訓練。' }
+  const event = (yearDisplay: TimelineEvent['yearDisplay']): TimelineEvent => ({
+    id: 'x',
+    year: 1970,
+    factId: 'x',
+    yearDisplay,
+  })
+  const lookup = (id: string) => (id === 'x' ? f : undefined)
+
+  it('the real timeline satisfies it (and uses none today)', () => {
+    expect(yearDisplayProblems(timeline, (id) => fact(id))).toEqual([])
+  })
+
+  it('accepts a display year that each locale\'s fact text contains', () => {
+    expect(yearDisplayProblems([event({ en: '1970', zhHant: '1970年' })], lookup)).toEqual([])
+  })
+
+  it('rejects an English display year the English fact does not contain', () => {
+    const p = yearDisplayProblems([event({ en: 'circa 1972', zhHant: '1970年' })], lookup)
+    expect(p).toHaveLength(1)
+    expect(p[0]).toMatch(/en/)
+  })
+
+  it('rejects a Chinese display year the Chinese fact does not contain', () => {
+    const p = yearDisplayProblems([event({ en: '1970', zhHant: '約1972年' })], lookup)
+    expect(p).toHaveLength(1)
+    expect(p[0]).toMatch(/zhHant/)
+  })
+
+  it('rejects an entry whose fact is missing, rather than passing vacuously', () => {
+    expect(yearDisplayProblems([{ ...event({ en: '1970', zhHant: '1970年' }), factId: 'nope' }], lookup)).toHaveLength(1)
+  })
+
+  it('ignores entries with no yearDisplay', () => {
+    expect(yearDisplayProblems([event(undefined)], lookup)).toEqual([])
   })
 })

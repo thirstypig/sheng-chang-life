@@ -17,16 +17,20 @@ interface Props {
   locale: Locale
   size?: number
   class?: string
+  /** Footer and other repeats: drops the role and label so a screen reader does
+   *  not announce the seal twice. The hero keeps the labeled one. */
+  decorative?: boolean
 }
 
-const { locale, size = 56, class: className = '' } = Astro.props
+const { locale, size = 56, class: className = '', decorative = false } = Astro.props
 const label = getTranslation(locale, 'seal.label')
 ---
 
 <span
   class:list={['name-seal', className]}
-  role="img"
-  aria-label={label}
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : label}
+  aria-hidden={decorative ? 'true' : undefined}
   style={`--seal-size:${size}px`}></span>
 
 <style>

@@ -19,6 +19,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - Repo: https://github.com/thirstypig/sheng-chang-life
 
 ## Shipped recently
+- 2026-11-30: Task 8, site-wide guards. Every page (and each share page) carries a footer link to shengchangmd.com and the practice phone as a `tel:` link; the number is a second copy of the practice's (see `docs/decisions.md`). New tests read the built HTML after the build (`REQUIRE_DIST=1`, own CI step): practice link on every page, no Arcadia search link, family gate in the built output, seal announced once. New Playwright specs: language round trip, theme persistence, lightbox, share URL, overflow at 320/390px at 1.6x via the A+ button. Contrast and mainland-wording (醫生/聯繫/信息) guards added. The footer seal is now decorative.
 - 2026-11-30: Task 6, Recognition and Videos. 22 photographs re-run through `npm run photos` (metadata stripped), captions copied from shengchangmd.com in both locales; the Arcadia credit on exactly three; two gala videos as thumbnail links. The local archive editor now refuses cross-site and rebound-host saves (per-run token) and validates every field before writing. The zh-hant photo captions are copied from the practice site and are not yet read by Dr. Chang.
 - 2026-11-30: Task 4, Home, Story and Timeline pages. Timeline entries and home figures reference fact ids and never restate fact text (tests: `timeline`, `figures`); the Story Markdown is checked for numbers no fact prints, cross-locale year parity and unsourced praise (`story`). The copy tests now read the Story. Chinese sentence frames written new in this task are listed for Dr. Chang's read in the PR.
 - 2026-11-30: Task 3, the facts. Eleven confirmed facts with document-first sources; the four shared with minmeychang.com name it as the other copy. `tests/data/wording.test.ts` pins the ids and the fixed wordings. The unsourced `knowsLanguage` claim was removed from the structured data. Chinese sentence frames written new in this task are listed for Dr. Chang's read in the PR.
@@ -29,7 +30,8 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 
 ## Open issues / blockers
 - No favicon, touch icons, manifest or share image yet; they return with Dr. Chang's seal (Task 2).
-- The footer link to the practice site and the family links are not built yet.
+- The family links are not built yet (gated behind `FAMILY_PUBLIC`).
+- The practice phone here is a second copy; update both repos if it changes.
 - The Chinese copy has not been read by a native speaker.
 
 ## Next up

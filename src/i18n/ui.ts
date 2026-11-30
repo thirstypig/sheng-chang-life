@@ -37,6 +37,8 @@ export const ui = {
     siteTagline: 'A personal site, published by his family.',
     skipToContent: 'Skip to content',
     publishedBy: 'Published by his family',
+    practiceLink: "Dr. Chang's medical practice →",
+    practicePhone: 'Phone',
     'seal.label': 'Seal of Dr. Sheng Chang',
     archiveTitle: 'Archive',
     archiveIntro:
@@ -92,6 +94,8 @@ export const ui = {
     siteTagline: '由家人建置的個人網站。',
     skipToContent: '跳至主要內容',
     publishedBy: '由家人建置',
+    practiceLink: '張醫師的診所 →',
+    practicePhone: '電話',
     'seal.label': '張勝雄醫師印',
     archiveTitle: '影像紀錄',
     archiveIntro: '照片與文件。空白處為仍在蒐集中的資料。',

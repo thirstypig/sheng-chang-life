@@ -234,6 +234,25 @@ describe('Taiwan Mandarin copy', () => {
     expect(found, found.join('\n  ')).toEqual([])
   })
 
+  // Mainland forms that a Taiwan reader reads as a different register. Read
+  // from EVERY rendered Chinese string (facts, ui, story, archive, media,
+  // timeline) plus the archive credits, not from the Story alone: before
+  // 2026-11-30 only story.test.ts looked, so a 醫生 in a fact or a UI label
+  // would have shipped. 醫師 is the Taiwan title for a physician; 聯絡 for
+  // "contact"; 資訊 for "information".
+  it('uses no mainland 醫生 / 聯繫 / 信息 in any rendered Chinese string', () => {
+    const banned: Array<[string, string]> = [
+      ['醫生', '醫師'],
+      ['聯繫', '聯絡'],
+      ['信息', '資訊'],
+    ]
+    const credits = archive.flatMap((i) => (i.credit ? [{ where: `archive '${i.id}' credit`, text: i.credit.zhHant }] : []))
+    const found = [...strings, ...credits].flatMap(({ where, text }) =>
+      banned.filter(([bad]) => text.includes(bad)).map(([bad, good]) => `${where}: '${bad}' should be '${good}'`)
+    )
+    expect(found, found.join('\n  ')).toEqual([])
+  })
+
   // Proper nouns come from the body itself, never from the obvious rendering.
   // 衛理 is the textbook translation of "Methodist" and is what an unchecked
   // translation produces. A hospital calls itself 南加州美以美醫院 on its own

@@ -30,3 +30,15 @@ export const pagePath = (locale: Locale, id: RouteId) => {
   const p = routePath(locale, id)
   return p.endsWith('/') ? p : `${p}/`
 }
+
+/** Every route that has a page, the gated family page included. The family
+ *  page is not in the menu but is reachable by its address, so it must
+ *  satisfy the same guards. */
+export { allRoutes } from '../../src/i18n/routes'
+
+/** Click the real "Larger text" button until it reads 1.6 (the site's own
+ *  mechanism, not a CSS variable set from outside). */
+export async function pressLargerText(page: Page, times = 6) {
+  const button = page.locator('[data-type-scale="up"]')
+  for (let i = 0; i < times; i++) await button.click()
+}

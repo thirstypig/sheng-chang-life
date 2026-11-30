@@ -32,3 +32,26 @@ export const timeline: TimelineEvent[] = [
 ]
 
 export const timelineByYear = [...timeline].sort((a, b) => a.year - b.year)
+
+/** Problems with `yearDisplay` overrides: each locale's display string must
+ *  appear in that locale's fact text, or it states a date the fact does not.
+ *  A missing fact is a problem too, so the check cannot pass vacuously. */
+export function yearDisplayProblems(
+  events: TimelineEvent[],
+  factText: (id: string) => { en: string; zhHant: string } | undefined,
+): string[] {
+  const out: string[] = []
+  for (const e of events) {
+    if (!e.yearDisplay) continue
+    const f = factText(e.factId)
+    if (!f) {
+      out.push(`event '${e.id}': fact '${e.factId}' not found`)
+      continue
+    }
+    if (!f.en.includes(e.yearDisplay.en)) out.push(`event '${e.id}': en yearDisplay "${e.yearDisplay.en}" is not in its fact`)
+    if (!f.zhHant.includes(e.yearDisplay.zhHant)) {
+      out.push(`event '${e.id}': zhHant yearDisplay "${e.yearDisplay.zhHant}" is not in its fact`)
+    }
+  }
+  return out
+}

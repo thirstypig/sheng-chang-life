@@ -4,6 +4,7 @@
 // card), and a person who taps the link is sent straight on to the photo on
 // its own page. See src/data/photo-links.ts.
 import sharp from 'sharp'
+import PracticeLink from './PracticeLink.astro'
 import type { ArchiveItem } from '../data/archive'
 import { photoHomePath, shareDescription } from '../data/photo-links'
 import { bilingualSiteName, getTranslation, htmlLang, type Locale } from '../i18n/ui'
@@ -54,5 +55,7 @@ const description = shareDescription(locale, item)
   <body>
     <p><a href={target}>{label}</a></p>
     {item.credit && <p>{credit}</p>}
+    {/* This door page does not use Base; the practice link still goes here. */}
+    <PracticeLink locale={locale} />
   </body>
 </html>
