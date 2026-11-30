@@ -36,10 +36,9 @@ None of these run automatically; each one exists because its output is committed
 | `npm run photos` | Ingests `src-photos/incoming/` into `public/archive/`, strips metadata, builds thumbnails | New photographs arrive (reworked in Task 5) |
 | `npm run thumbs` | Builds grid thumbnails | A photo is replaced by hand |
 
-
 ## Build guards
 
-`scripts/verify-css.mjs` fails the build if Tailwind produced no real output. `scripts/verify-no-notes.mjs` fails the build if a `note` or non-URL `source` from the data files reaches `dist/`; with no facts yet it reports itself as vacuous.
+`scripts/verify-css.mjs` fails the build if Tailwind produced no real output. `scripts/verify-no-notes.mjs` fails the build if a `note` or non-URL `source` from the data files reaches `dist/`. A positive control (`CONTROL_FACT_ID`, the `council-terms` fact, rendered on the timeline) must be found in `dist/` first, so the check cannot pass with a broken reader.
 
 ## Deployment
 

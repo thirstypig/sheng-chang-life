@@ -1,25 +1,34 @@
 // Dated events, ordered oldest first.
 //
-// `year` is always a number so sorting works. When the real date is imprecise,
-// `yearDisplay` overrides what the visitor sees — an arrival date may be known only as
-// "the late 1960s", and rendering a false precision like "1968" would be
-// exactly the kind of invented fact this project forbids. A test asserts the
-// sort key never reaches the page.
+// An entry is a pointer, not a sentence: `factId` names a fact in facts.ts and
+// the page renders that fact's own `en` / `zhHant`. Entries never restate fact
+// text, so the timeline cannot drift from facts.ts or say anything it does not
+// (tests/data/timeline.test.ts).
 //
-// Every entry must correspond to a renderable fact. Adding an event here for
-// an unverified claim would bypass the provenance gate; the test in
-// tests/data/timeline.test.ts fails if you do.
+// `year` is the sort key and the visible year. It must be a year the fact
+// itself states, in both languages; the test checks that too. When a real date
+// is imprecise, `yearDisplay` overrides what the visitor sees rather than
+// rendering a false precision.
 
 export type TimelineEvent = {
   id: string
   year: number
   yearDisplay?: { en: string; zhHant: string }
-  en: string
-  zhHant: string
-  /** id of the backing fact in facts.ts */
-  factId?: string
+  /** id of the backing fact in facts.ts; its text is what renders */
+  factId: string
 }
 
-export const timeline: TimelineEvent[] = []
+export const timeline: TimelineEvent[] = [
+  { id: 'ntu-md', year: 1967, factId: 'ntu-md' },
+  { id: 'alabama-residency', year: 1970, factId: 'alabama-residency' },
+  { id: 'license', year: 1979, factId: 'license-1979' },
+  { id: 'aca-founded', year: 1982, factId: 'aca-founded-1982' },
+  { id: 'first-chinese-american-council', year: 1994, factId: 'first-chinese-american-council' },
+  { id: 'council-terms', year: 1994, factId: 'council-terms' },
+  { id: 'library-groundbreaking', year: 1995, factId: 'library-groundbreaking-1995' },
+  { id: 'mayor', year: 2003, factId: 'mayor-2003' },
+  { id: 'first-chinese-american-mayor', year: 2003, factId: 'first-chinese-american-mayor' },
+  { id: 'historymakers', year: 2026, factId: 'historymakers-2026' },
+]
 
 export const timelineByYear = [...timeline].sort((a, b) => a.year - b.year)

@@ -4,6 +4,7 @@ import { renderableFacts } from '../../src/data/facts'
 import { archive } from '../../src/data/archive'
 import { mediaAccounts } from '../../src/data/media'
 import { timeline } from '../../src/data/timeline'
+import { readFileSync } from 'node:fs'
 import { ui } from '../../src/i18n/ui'
 
 // The existing per-module tests assert that Chinese copy EXISTS and DIFFERS
@@ -26,7 +27,7 @@ import { ui } from '../../src/i18n/ui'
  *  in this codebase does. */
 type Str = { source: string; where: string; text: string; standalone: boolean }
 
-const SOURCES = ['fact', 'archive', 'media', 'timeline', 'ui'] as const
+const SOURCES = ['fact', 'archive', 'media', 'timeline', 'story', 'ui'] as const
 
 /** The data modules start empty on the life site (Tasks 3 to 6 fill them), so
  *  a "collected nothing from this source" floor can only apply to a source that
@@ -36,7 +37,10 @@ const HAS_DATA: Record<(typeof SOURCES)[number], boolean> = {
   fact: renderableFacts.length > 0,
   archive: archive.length > 0,
   media: mediaAccounts.length > 0,
-  timeline: timeline.length > 0,
+  // Timeline entries render their fact's text (already read as 'fact'), so the
+  // only timeline-owned string is an optional display year (Task 4).
+  timeline: timeline.some((e) => e.yearDisplay),
+  story: true,
   ui: true,
 }
 
@@ -55,8 +59,8 @@ const READERS = [
   'archive',
   'archive caption',
   'media',
-  'timeline',
   'timeline year',
+  'story',
   'ui',
 ] as const
 
@@ -88,9 +92,16 @@ function renderedChinese(): Str[] {
   }
   for (const a of mediaAccounts) add('media', `media '${a.id}'`, a.zhHant)
   for (const e of timeline) {
-    add('timeline', `timeline '${e.id}'`, e.zhHant)
     add('timeline', `timeline '${e.id}' year`, e.yearDisplay?.zhHant)
   }
+  // The Story is per-locale Markdown (src/content/story), one string per
+  // paragraph, frontmatter dropped.
+  const story = readFileSync('src/content/story/zh-hant.md', 'utf8').replace(/^---[\s\S]*?---/, '')
+  story
+    .split(/\n\s*\n/)
+    .map((p) => p.replace(/<[^>]+>/g, '').replace(/\s*\n\s*/g, ' ').trim())
+    .filter(Boolean)
+    .forEach((p, n) => add('story', `story '${n + 1}'`, p))
   for (const [key, value] of Object.entries(ui['zh-hant'])) {
     if (typeof value === 'string') add('ui', `ui '${key}'`, value)
   }

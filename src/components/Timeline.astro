@@ -1,5 +1,6 @@
 ---
 import { timelineByYear } from '../data/timeline'
+import { renderableFacts } from '../data/facts'
 import { type Locale } from '../i18n/ui'
 
 interface Props {
@@ -7,11 +8,19 @@ interface Props {
 }
 
 const { locale } = Astro.props
+
+// The sentence is the fact's own text, looked up by id. An entry whose fact is
+// not renderable disappears rather than outliving its source.
+const factById = new Map(renderableFacts.map((f) => [f.id, f]))
+const entries = timelineByYear.flatMap((event) => {
+  const fact = factById.get(event.factId)
+  return fact ? [{ event, fact }] : []
+})
 ---
 
 <ol class="mt-6 space-y-7 list-none p-0">
   {
-    timelineByYear.map((event) => {
+    entries.map(({ event, fact }) => {
       // yearDisplay wins whenever the real date is imprecise, so the numeric
       // sort key never reaches the page.
       const year = event.yearDisplay
@@ -31,7 +40,7 @@ const { locale } = Astro.props
             {year}
           </span>
           <span style="color: var(--text-strong)">
-            {locale === 'en' ? event.en : event.zhHant}
+            {locale === 'en' ? fact.en : fact.zhHant}
           </span>
         </li>
       )

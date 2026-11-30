@@ -115,7 +115,7 @@ export const confirmedFacts: Fact[] = [
     status: 'confirmed',
     source:
       'https://arcadiahistory.andornot.net/en/permalink/newspaper31226 — Arcadia Weekly, as indexed by the Arcadia Public Library\'s Arcadia History Collection.',
-    note: 'Link this permalink only, never the collection\'s search results (shengchangmd CLAUDE.md, "The Arcadia History Collection"). The record was read in a browser by a shengchangmd session on 2026-08-05; it was not re-read here, because the site returns 403 to scripted fetches. One of the two Arcadia Weekly records uses a broader ethnic term for the mayoralty, which is deliberately not used; shengchangmd\'s CLAUDE.md attributes it to newspaper31226 and its session memory to newspaper31744. Wording from shengchangmd\'s About page in both languages.',
+    note: 'Link this permalink only, never the collection\'s search results (shengchangmd CLAUDE.md, "The Arcadia History Collection"). Re-read in a real browser on 2026-11-30 (the Task 4 controller; the site returns 403 to scripted fetches). It reads: "…In 1994, he was the first Chinese-American Arcadia City Council member." One of the two Arcadia Weekly records uses a broader ethnic term for the mayoralty, which is deliberately not used; shengchangmd\'s CLAUDE.md attributes it to newspaper31226 and its session memory to newspaper31744. Wording from shengchangmd\'s About page in both languages.',
   },
   {
     id: 'first-chinese-american-mayor',
@@ -124,7 +124,7 @@ export const confirmedFacts: Fact[] = [
     status: 'confirmed',
     source:
       'https://arcadiahistory.andornot.net/en/permalink/newspaper31744 — Arcadia Weekly, as indexed by the Arcadia Public Library\'s Arcadia History Collection.',
-    note: 'Same caveats as first-chinese-american-council: permalink only; read 2026-08-05 by a shengchangmd session, not re-read here. English follows shengchangmd\'s "was honored as the city\'s first Chinese-American mayor"; the Chinese follows its zh-hant "經記載為該市首位華裔市長". The two differ slightly (honored / recorded as) on shengchangmd too; flagged for Dr. Chang\'s read.',
+    note: 'Permalink only, as for first-chinese-american-council. Re-read in a real browser on 2026-11-30 (the Task 4 controller). It reads: "…Dr. Sheng Chang was honored as Arcadia\'s first Chinese-American mayor.", and describes the centennial-year rotation plan. English follows shengchangmd\'s "was honored as the city\'s first Chinese-American mayor"; the Chinese follows its zh-hant "經記載為該市首位華裔市長". The two differ slightly (honored / recorded as) on shengchangmd too; flagged for Dr. Chang\'s read.',
   },
   {
     id: 'mayor-2003',
@@ -141,8 +141,8 @@ export const confirmedFacts: Fact[] = [
     zhHant: '1995 年 Arcadia 公共圖書館整修擴建動土典禮的看板上，列出張醫師為市議員之一。',
     status: 'confirmed',
     source:
-      'https://arcadiahistory.andornot.net/en/permalink/photographs1491 — Arcadia History Collection photograph of the groundbreaking. The sign reads "City of Arcadia / Library Renovation & Addition … Dr. Sheng Chang, Council Member" (read from the image, shengchangmd public/images/recognition/library-groundbreaking.jpg, 2026-11-30).',
-    note: 'The year 1995 is not on the sign; it comes from the collection\'s record as read by a shengchangmd session on 2026-08-05 (commit e858493), not re-read here. Wording follows the photo caption communityPhotos.photo10 in shengchangmd locales.ts. The caption\'s zh-hant says 擴建 only; 整修 is added from shengchangmd\'s zh-hant About page so the Chinese matches "renovation and addition". Flagged for Dr. Chang\'s read. The photo may be used only with the credit in the global constraints.',
+      'https://arcadiahistory.andornot.net/en/permalink/photographs1491 — Arcadia History Collection photograph of the groundbreaking, record date "June, 1995" (re-read 2026-11-30). The sign reads "City of Arcadia / Library Renovation & Addition … Dr. Sheng Chang, Council Member" (read from the image, shengchangmd public/images/recognition/library-groundbreaking.jpg, 2026-11-30).',
+    note: 'The year 1995 is not on the sign; it comes from the collection\'s record, re-read in a real browser on 2026-11-30 (the Task 4 controller), which gives "Date: June, 1995" and the title "Groundbreaking ceremonies for the remodel/expansion project at Arcadia Public Library … L-R: Sheng Chang, Mary Young, Dennis Lojeski, Barbara Kuhn." Wording follows the photo caption communityPhotos.photo10 in shengchangmd locales.ts. The caption\'s zh-hant says 擴建 only; 整修 is added from shengchangmd\'s zh-hant About page so the Chinese matches "renovation and addition". Flagged for Dr. Chang\'s read. The photo may be used only with the credit in the global constraints.',
   },
   {
     id: 'historymakers-2026',

@@ -1,0 +1,40 @@
+---
+import { figures } from '../data/figures'
+import { renderableFacts } from '../data/facts'
+import { type Locale } from '../i18n/ui'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+
+// A figure whose backing fact is not renderable would be an uncited claim
+// wearing a large font. Filtered at render as well as tested: the figure
+// disappears rather than outliving its source. The label is the fact's text.
+const factById = new Map(renderableFacts.map((f) => [f.id, f]))
+const shown = figures.flatMap((figure) => {
+  const fact = factById.get(figure.factId)
+  return fact ? [{ figure, fact }] : []
+})
+---
+
+{
+  shown.length > 0 && (
+    <dl class="mt-12 grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-3">
+      {shown.map(({ figure, fact }) => (
+        <div>
+          <dt
+            class="text-3xl sm:text-4xl leading-none tracking-tight tabular-nums"
+            style="color: var(--brand)"
+          >
+            {locale === 'en' ? figure.value.en : figure.value.zhHant}
+          </dt>
+          <dd class="mt-2 text-sm leading-snug" style="color: var(--text-soft)">
+            {locale === 'en' ? fact.en : fact.zhHant}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}

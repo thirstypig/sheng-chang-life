@@ -1,6 +1,7 @@
 ---
 import { readingOrder, routePath } from '../i18n/routes'
 import NameSeal from './NameSeal.astro'
+import Figures from './Figures.astro'
 import { getTranslation, type Locale } from '../i18n/ui'
 import { renderableFacts } from '../data/facts'
 
@@ -56,6 +57,8 @@ const chineseName = renderableFacts.find((f) => f.id === 'chinese-name')?.zhHant
   <p class="mt-5 text-base leading-relaxed" style="color: var(--text-soft)">
     {t('homeIntro')}
   </p>
+
+  <Figures locale={locale} />
 
   {/* Large, plainly-labeled destinations rather than a menu bar alone.
       Senior-UX guidance: big targets, one function per link, no sublevels. */}

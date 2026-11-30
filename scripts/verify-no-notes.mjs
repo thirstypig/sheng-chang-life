@@ -117,15 +117,18 @@ const pages = findHtml(DIST).map((path) => ({ path, text: normalize(decode(readF
 
 // Positive control: a fact's rendered English must be found by this same reader.
 //
-// The life site starts with NO facts (Task 3 adds them), so there is nothing to
-// control against and, equally, nothing that could leak. That state is allowed,
-// and announced as vacuous below. The moment any fact exists, this script
-// refuses to pass until CONTROL_FACT_ID names one whose English is rendered on
-// a page: a clean result with no working reader would mean nothing.
-// 'chinese-name' (en "Sheng Chang") is on every page. Weak but real: it proves
-// the reader decodes and searches the built HTML. Move this to a sentence-length
-// fact once Task 4 renders one, so the control also exercises a full sentence.
-const CONTROL_FACT_ID = 'chinese-name'
+// With no facts at all there is nothing to control against and nothing that
+// could leak; that state is allowed and announced as vacuous below. The moment
+// any fact exists, this script refuses to pass until CONTROL_FACT_ID names one
+// whose English is rendered on a page: a clean result with no working reader
+// would mean nothing.
+//
+// 'council-terms' is a full sentence that reaches the page only through the
+// fact itself (the timeline renders it by id). The earlier control,
+// 'chinese-name' ("Sheng Chang"), also arrived through siteName on every page,
+// so it would have passed with no fact rendered anywhere (Task 4). Removing the
+// timeline's render of this fact fails the build; that was checked 2026-11-30.
+const CONTROL_FACT_ID = 'council-terms'
 let controlFound = false
 if (facts.length > 0) {
   const control = CONTROL_FACT_ID && facts.find((f) => f.id === CONTROL_FACT_ID)
