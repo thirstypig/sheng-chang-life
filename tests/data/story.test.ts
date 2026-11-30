@@ -75,7 +75,17 @@ describe('Story', () => {
   it('story links minmeychang.com in both locales', () => {
     expect(en).toContain('[Min Mey Chang](https://minmeychang.com/)')
     expect(zh).toContain('[張馬敏妹](https://minmeychang.com/zh-hant/)')
-    expect(en.match(/minmeychang\.com/g)).toHaveLength(1)
-    expect(zh.match(/minmeychang\.com/g)).toHaveLength(1)
+    const urls = (t: string) => [...t.matchAll(/\]\((https?:[^)]+)\)/g)].map((m) => m[1])
+    expect(urls(en)).toEqual(['https://minmeychang.com/'])
+    expect(urls(zh)).toEqual(['https://minmeychang.com/zh-hant/'])
+  })
+
+  // Tailwind preflight makes anchors inherit color and drop the underline, so
+  // without this rule the link is indistinguishable from the paragraph.
+  it('styles story links with the brand token and an underline', () => {
+    const css = readFileSync('src/styles/global.css', 'utf8')
+    const rule = css.match(/\.prose-story a \{([^}]*)\}/)?.[1] ?? ''
+    expect(rule).toMatch(/color:\s*var\(--brand\)/)
+    expect(rule).toMatch(/text-decoration:\s*underline/)
   })
 })
