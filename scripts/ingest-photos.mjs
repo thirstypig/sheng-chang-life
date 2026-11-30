@@ -3,6 +3,9 @@
 //
 //   1. drop originals into src-photos/incoming/   (gitignored)
 //   2. npm run photos
+//      Inputs on the BLOCKED list (scripts/blocked-photos.mjs) are refused. Matching
+//      is exact on the filename stem (case-insensitive, extension ignored); it does
+//      NOT catch renamed copies such as "IMG_1223 copy 2" or "IMG_1171 (1)".
 //   3. review public/archive/, then reference the files from src/data/archive.ts
 //
 // WHY THIS EXISTS. Photographs are about to arrive from three directions — her
