@@ -4,7 +4,6 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readdirSync } from 'node
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-// @ts-expect-error plain .mjs module, no type declarations
 import { BLOCKED } from '../../scripts/blocked-photos.mjs'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
