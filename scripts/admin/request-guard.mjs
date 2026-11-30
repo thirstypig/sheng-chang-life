@@ -40,3 +40,29 @@ export function isAllowedSave(req, { port, token }) {
   if (!String(headers['content-type'] ?? '').toLowerCase().startsWith('application/json')) return false
   return tokenMatches(headers['x-admin-token'], token)
 }
+
+/**
+ * `deleteAssets` names files to delete from public/archive/. Every entry must
+ * be a plain filename. Throws (the server answers 400) before saveArchive has
+ * written anything, so an invalid request changes nothing.
+ */
+export function validateDeleteAssets(value) {
+  if (value === undefined || value === null) return []
+  if (!Array.isArray(value)) throw new Error('deleteAssets must be an array of filenames')
+  for (const name of value) {
+    if (
+      typeof name !== 'string' ||
+      name === '' ||
+      name === '.' ||
+      name === '..' ||
+      /[\\/\0]/.test(name) ||
+      name.includes('..')
+    ) {
+      throw new Error(`deleteAssets: ${JSON.stringify(name)} is not a plain filename`)
+    }
+  }
+  return value
+}
+
+/** Errors that mean "the request was wrong", not "the server broke". */
+export class BadRequest extends Error {}

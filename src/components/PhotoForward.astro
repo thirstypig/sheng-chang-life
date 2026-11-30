@@ -5,8 +5,8 @@
 // its own page. See src/data/photo-links.ts.
 import sharp from 'sharp'
 import type { ArchiveItem } from '../data/archive'
-import { photoHomePath } from '../data/photo-links'
-import { bilingualSiteName, getTranslation, htmlLang, photoShareText, type Locale } from '../i18n/ui'
+import { photoHomePath, shareDescription } from '../data/photo-links'
+import { bilingualSiteName, getTranslation, htmlLang, type Locale } from '../i18n/ui'
 
 interface Props {
   locale: Locale
@@ -17,13 +17,13 @@ const { locale, item } = Astro.props
 const pick = (v: { en: string; zhHant: string }) => (locale === 'en' ? v.en : v.zhHant)
 
 const label = pick(item)
-const caption = item.caption ? pick(item.caption) : ''
+const credit = item.credit ? pick(item.credit) : ''
 const target = `${photoHomePath(locale, item)}#${item.id}`
 const home = new URL(photoHomePath(locale, item), Astro.site)
 const image = new URL(item.asset!, Astro.site)
 const meta = await sharp(`public${item.asset}`).metadata()
 const title = `${label} — ${getTranslation(locale, 'siteName')}`
-const description = caption ? photoShareText(locale, caption) : title
+const description = shareDescription(locale, item)
 ---
 
 <!doctype html>
@@ -53,5 +53,6 @@ const description = caption ? photoShareText(locale, caption) : title
   </head>
   <body>
     <p><a href={target}>{label}</a></p>
+    {item.credit && <p>{credit}</p>}
   </body>
 </html>

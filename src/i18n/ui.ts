@@ -164,7 +164,9 @@ export function photoSharePrefix(locale: Locale): string {
 /** Message text for sharing a photo: the site name, then the caption. Messages and
  *  LINE often drop the share sheet's title, so without the name a recipient
  *  gets a description of nobody in particular. */
-export function photoShareText(locale: Locale, caption: string): string {
-  const text = caption.trim()
+export function photoShareText(locale: Locale, caption: string, credit = ''): string {
+  // The credit is a condition of use for some photographs, so it rides along.
+  // Archive.astro joins the same way in the browser.
+  const text = [caption.trim(), credit.trim()].filter(Boolean).join(' ')
   return text ? photoSharePrefix(locale) + text : getTranslation(locale, 'siteName')
 }

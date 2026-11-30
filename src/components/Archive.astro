@@ -577,8 +577,10 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
       // The share sheet's message text: the site name, then this photo's caption.
       // Same format as photoShareText() in ui.ts, which can't run here; the
       // two pieces come from it as data attributes.
-      share.dataset.shareText = caption.textContent
-        ? share.dataset.sharePrefix + caption.textContent
+      // The credit rides along (photoShareText in ui.ts does the same on the server).
+      const shareBody = [caption.textContent, credit.textContent].filter(Boolean).join(' ')
+      share.dataset.shareText = shareBody
+        ? share.dataset.sharePrefix + shareBody
         : share.dataset.shareName!
       share.dataset.shareUrl = share.dataset.shareBase + ids[index] + '/'
       count.textContent = `${index + 1} / ${tiles.length}`

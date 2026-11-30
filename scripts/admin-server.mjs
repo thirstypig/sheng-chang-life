@@ -21,8 +21,8 @@ import { readFile, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
 import { randomBytes } from 'node:crypto'
-import { loadArchive, saveArchive } from './admin/archive-io.mjs'
-import { isAllowedHost, isAllowedSave } from './admin/request-guard.mjs'
+import { loadArchive, saveArchive, ValidationError } from './admin/archive-io.mjs'
+import { BadRequest, isAllowedHost, isAllowedSave, validateDeleteAssets } from './admin/request-guard.mjs'
 
 const PORT = 4170
 // Bound to the loopback address only, never 0.0.0.0. See request-guard.mjs for
@@ -105,14 +105,20 @@ const server = createServer(async (req, res) => {
       }
       const body = await readBody(req)
       if (!Array.isArray(body?.items)) return sendJson(res, 400, { error: 'expected { items: [...] }' })
+      // Both checks run before anything is written.
+      let deleteAssets
+      try {
+        deleteAssets = validateDeleteAssets(body.deleteAssets)
+      } catch (error) {
+        return sendJson(res, 400, { error: error.message })
+      }
       await saveArchive(body.items)
 
       // Deleting an entry from the array doesn't delete its image — that's
       // a separate, explicit choice, made per-item in the UI, so a mistaken
       // entry-delete never silently destroys a photo nobody meant to lose.
-      for (const name of body.deleteAssets ?? []) {
+      for (const name of deleteAssets) {
         const safe = normalize(name)
-        if (safe.startsWith('..') || safe.includes('/')) continue
         const path = join(PUBLIC_ARCHIVE_DIR, safe)
         if (existsSync(path)) await rm(path)
       }
@@ -122,6 +128,7 @@ const server = createServer(async (req, res) => {
 
     res.writeHead(404).end('not found')
   } catch (error) {
+    if (error instanceof ValidationError) return sendJson(res, 400, { error: error.message })
     console.error(error)
     sendJson(res, 500, { error: error.message })
   }

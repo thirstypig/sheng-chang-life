@@ -107,6 +107,9 @@ function fieldsEqual(a, b) {
   return JSON.stringify(a) === JSON.stringify(b)
 }
 
+/** A save the editor must refuse because of what it contains (HTTP 400). */
+export class ValidationError extends Error {}
+
 const KINDS = ['photo', 'document']
 const ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/
 
@@ -128,11 +131,11 @@ const isPair = (v) =>
  * Throws on the first problem, so a bad save writes nothing.
  */
 export function validateItems(items, allowedCategories) {
-  if (!Array.isArray(items)) throw new Error('items must be an array')
+  if (!Array.isArray(items)) throw new ValidationError('items must be an array')
   items.forEach((item, n) => {
     const where = `item ${n}${isString(item?.id) ? ` ("${item.id}")` : ''}`
     const fail = (field, why) => {
-      throw new Error(`${where}: invalid ${field} — ${why}`)
+      throw new ValidationError(`${where}: invalid ${field} — ${why}`)
     }
     if (item === null || typeof item !== 'object') fail('item', 'not an object')
     if (!isString(item.id) || !ID_PATTERN.test(item.id)) fail('id', 'must match [a-z0-9-]+')
