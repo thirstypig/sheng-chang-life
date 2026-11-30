@@ -4,9 +4,8 @@ import { readFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// This repo is public. A source comment once carried the family home's GPS
-// coordinates in full (scripts/ingest-photos.mjs, explaining why phone photos
-// need stripping), and every other guard here was blind to it: the EXIF test
+// This repo is public. Coordinates written into a text file (a comment, a doc,
+// a test fixture) would be invisible to every other guard here: the EXIF test
 // reads image files, never text. This scans every tracked text file for a
 // decimal latitude/longitude pair shaped like Southern California
 // (3x.xxxx … -1xx.xxxx).

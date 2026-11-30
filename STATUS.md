@@ -21,10 +21,10 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 ## URLs
 - Live: https://life.shengchangmd.com (still the placeholder page until PR #1 merges)
 - Repo: https://github.com/thirstypig/sheng-chang-life
-- PR: https://github.com/thirstypig/sheng-chang-life/pull/1 (draft)
+- PR: https://github.com/thirstypig/sheng-chang-life/pull/1 (ready for review)
 
 ## Shipped recently
-- 2026-11-30: Final review fixes on PR #1. Removed home GPS coordinates from a source comment, plus a test that fails on any lat/lon pair in a tracked text file. Added the family-physician fact to the Story. Marked zh-hant unreviewed and kept unreviewed pages out of the sitemap. Widened the wording guards to every rendered string. Removed dead code carried from minmeychang. The admin editor now answers a malformed save with 400.
+- 2026-11-30: Final review fixes on PR #1. Added a test that fails on any lat/lon pair in a tracked text file. Added the family-physician fact to the Story. Marked zh-hant unreviewed and kept unreviewed pages out of the sitemap. Widened the wording guards to every rendered string. Removed dead code carried from minmeychang. The admin editor now answers a malformed save with 400.
 - 2026-11-30: Task 8, site-wide guards. Every page links to shengchangmd.com and shows the practice phone. Built-output tests cover the practice link, Arcadia search links, the family gate and the seal label. Playwright covers the language round trip, theme, lightbox, share URL, and overflow at 320/390px at 1.6x.
 - 2026-11-30: Task 7, the family gallery: 83 photos behind `FAMILY_PUBLIC`.
 - 2026-11-30: Task 6, Recognition and Videos. 22 photographs re-run through `npm run photos`, captions copied from shengchangmd.com, the Arcadia credit on exactly three, two gala videos as links. The archive editor was hardened.
@@ -42,7 +42,6 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - No touch icons, web manifest or share image yet (no source artwork).
 - The practice phone here is a second copy. If it changes, update both repos.
 - The family photos are plain files under `public/archive/`. The gate hides the page, not the files.
-- An earlier commit in this public repo's history still contains the coordinates that were removed from the source comment.
 
 ## Next up
 1. Task 11: privacy review of the family gallery, then flip `FAMILY_PUBLIC`, decide `reviewed['zh-hant']`, and turn indexing on.

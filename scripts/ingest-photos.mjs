@@ -9,11 +9,9 @@
 //   3. review public/archive/, then reference the files from src/data/archive.ts
 //
 // WHY THIS EXISTS. Photographs reach this repo from phones, scans and
-// physical boxes, and every one of those routes carries the same hazard. On
-// the sibling site (minmeychang.com), where this script began, two award
-// certificates proved it: both were iPhone HEICs shot at the house, and both
-// carried the house's GPS coordinates. Publishing a phone photo
-// unprocessed publishes wherever it was taken.
+// physical boxes, and every one of those routes carries the same hazard: a
+// phone photo routinely embeds the GPS location where it was taken.
+// Publishing a phone photo unprocessed publishes wherever it was taken.
 //
 // WHAT THIS DOES NOT DO. It cannot see a home address printed on a certificate,
 // a phone number on a school program, or a face whose owner has not agreed to
