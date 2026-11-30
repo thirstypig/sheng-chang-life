@@ -10,15 +10,23 @@
 // anywhere that matters.
 //
 // Every entry's channel must be verified before it is added.
+//
+// Both entries are from the September 26, 2026 Chinese American Museum gala and
+// live on Min Mey Chang's YouTube channel (@minmeychang): footage and the
+// honoree video. Titles and ids are copied from shengchangmd.com, where they
+// are already live. No view count was supplied and none is invented, so
+// `views` is absent and the page shows no badge.
 
 export type Video = {
   id: string
   /** YouTube video id. */
   youtubeId: string
-  title: string
-  /** Approximate views at the time of verification. */
-  views: number
-  viewsAsOf: string
+  title: { en: string; zhHant: string }
+  /** Approximate views at the time of verification. Absent when none was
+   *  supplied; the page then shows no count rather than a made-up one. */
+  views?: number
+  /** Required with `views`, absent without it. */
+  viewsAsOf?: string
   /** True when the video lives on the owner's own channel. */
   ownChannel: boolean
   /** Channel title, when it is not the owner's. */
@@ -32,7 +40,30 @@ export type Video = {
   note?: string
 }
 
-export const videos: Video[] = []
+export const videos: Video[] = [
+  {
+    id: 'historymakers-2026-gala',
+    youtubeId: 'HglaC8tWmCY',
+    title: {
+      en: "Dr. and Mrs. Chang honored at the Chinese American Museum's 2026 Historymakers Awards Gala",
+      zhHant: '張醫師與夫人於華美博物館 2026 年歷史締造者頒獎典禮獲獎',
+    },
+    ownChannel: false,
+    hostChannel: 'Min Mey Chang',
+    pin: 1,
+  },
+  {
+    id: 'historymakers-2026-honoree-video',
+    youtubeId: 'xkZWHkp_KV4',
+    title: {
+      en: "Dr. and Mrs. Chang's honoree video for the museum's 2026 Historymakers Awards Gala",
+      zhHant: '華美博物館 2026 年歷史締造者頒獎典禮：張醫師與夫人的獲獎者介紹影片',
+    },
+    ownChannel: false,
+    hostChannel: 'Min Mey Chang',
+    pin: 2,
+  },
+]
 
 /** Pinned videos first (by `pin`), then the rest by reach, widest first.
  *  Takes the list as an argument so tests can exercise the ordering with
@@ -43,7 +74,7 @@ export const sortByReach = (list: Video[]): Video[] =>
       // A pinned video always precedes an unpinned one.
       return (a.pin ?? Number.MAX_SAFE_INTEGER) - (b.pin ?? Number.MAX_SAFE_INTEGER)
     }
-    return b.views - a.views
+    return (b.views ?? 0) - (a.views ?? 0)
   })
 
 export const videosByReach = sortByReach(videos)

@@ -6,7 +6,7 @@ import { photoHomePath, photoShareBase, photoSharePath, sharedItems } from '../.
 // the fragment when building a preview, so every photo previewed as the same
 // generic site card. /photo/<id> pages carry that photo's own preview.
 
-// Synthetic fixtures: the life site's archive starts empty (Task 5 fills it).
+// Synthetic fixtures, so these hold whatever the real archive contains.
 const fixture = (id: string, category: ArchiveItem['category']): ArchiveItem => ({
   id,
   kind: 'photo',
@@ -30,11 +30,11 @@ describe('photo share links', () => {
     }
   })
 
-  it('forwards every category to the family page while no category has a page of its own', () => {
-    for (const category of ['family', 'community', 'travel'] as const) {
-      expect(photoHomePath('en', fixture('a', category))).toBe('/family')
-      expect(photoHomePath('zh-hant', fixture('a', category))).toBe('/zh-hant/family')
-    }
+  it('forwards a category with a page of its own there, and every other to the family page', () => {
+    expect(photoHomePath('en', fixture('a', 'recognition'))).toBe('/recognition')
+    expect(photoHomePath('zh-hant', fixture('a', 'recognition'))).toBe('/zh-hant/recognition')
+    expect(photoHomePath('en', fixture('a', 'family'))).toBe('/family')
+    expect(photoHomePath('zh-hant', fixture('a', 'family'))).toBe('/zh-hant/family')
   })
 
   it('covers every published item and nothing without an image', () => {

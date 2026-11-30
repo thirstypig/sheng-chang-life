@@ -24,28 +24,40 @@ describe('buildArchiveSections', () => {
   it('groups items under their category', () => {
     const sections = buildArchiveSections([
       item({ id: 'a', category: 'family' }),
-      item({ id: 'b', category: 'travel' }),
       item({ id: 'c', category: 'family' }),
     ])
 
-    const family = sections.find((s) => s.category === 'family')
-    const travel = sections.find((s) => s.category === 'travel')
+    expect(sections.map((s) => s.category)).toEqual(['family'])
+    expect(sections[0].items.map((i) => i.id)).toEqual(['a', 'c'])
+  })
 
-    expect(family?.items.map((i) => i.id)).toEqual(['a', 'c'])
-    expect(travel?.items.map((i) => i.id)).toEqual(['b'])
+  it('leaves out a category that has a page of its own, so recognition is not shown twice', () => {
+    const sections = buildArchiveSections([
+      item({ id: 'a', category: 'family' }),
+      item({ id: 'r', category: 'recognition' }),
+    ])
+
+    expect(sections.map((s) => s.category)).toEqual(['family'])
+    expect(archivePageCategories).not.toContain('recognition')
   })
 
   it('excludes categories with zero items rather than rendering an empty section', () => {
-    const sections = buildArchiveSections([item({ id: 'a', category: 'family' })])
-    const categoriesPresent = sections.map((s) => s.category)
+    expect(buildArchiveSections([])).toEqual([])
+  })
 
-    expect(categoriesPresent).toEqual(['family'])
-    expect(categoriesPresent).not.toContain('travel')
-    expect(categoriesPresent).not.toContain('community')
+  it('keeps an undated item in its section without inventing a decade for it', () => {
+    const sections = buildArchiveSections([
+      item({ id: 'a', category: 'family', decade: undefined }),
+      item({ id: 'b', category: 'family', decade: 1990 }),
+    ])
+
+    expect(sections[0].items.map((i) => i.id)).toEqual(['a', 'b'])
+    expect(sections[0].decades).toEqual([1990])
   })
 
   it('orders sections by archivePageCategories, not by input or insertion order', () => {
-    // Deliberately fed in reverse-of-canonical order.
+    // Deliberately fed in reverse-of-canonical order. With one page category
+    // this is a single section; it keeps its force if a second one is added.
     const reversed = [...archivePageCategories].reverse()
     const items = reversed.map((category, i) => item({ id: `i${i}`, category }))
 

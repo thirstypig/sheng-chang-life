@@ -5,8 +5,10 @@ import {
   buildArchiveSections,
   categoryPages,
   itemsForCategory,
+  itemsForPage,
   recentlyAdded,
   suppliedItems,
+  type ArchiveCategory,
   type ArchiveItem,
 } from '../data/archive'
 import { linkableAccounts } from '../data/media'
@@ -16,14 +18,22 @@ import { photoShareBase } from '../data/photo-links'
 
 interface Props {
   locale: Locale
+  /** Show one category as a plain grid, in file order: no section bar, no
+   *  decade headings, no "Recently added". For a category that has a page of
+   *  its own (recognition), whose order is curated rather than chronological.
+   *  Omit for the archive page. */
+  category?: ArchiveCategory
 }
 
-const { locale } = Astro.props
+const { locale, category } = Astro.props
+const flat = category !== undefined
 const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(locale, key)
 const pick = (v: { en: string; zhHant: string }) =>
   locale === 'en' ? v.en : v.zhHant
 
-const sections = buildArchiveSections()
+const sections = flat
+  ? [{ category, items: itemsForPage(category), decades: [] as number[] }]
+  : buildArchiveSections()
 
 // Items whose category now has its own page (categoryPages in archive.ts,
 // which lists them and when they moved). A link shared before the
@@ -38,10 +48,10 @@ for (const [category, route] of Object.entries(categoryPages)) {
   moved[category] = to
   for (const item of items) {
     moved[item.id] = to
-    moved[decadeAnchor(category, item.decade)] = to
+    if (item.decade !== undefined) moved[decadeAnchor(category, item.decade)] = to
   }
 }
-const recent = recentlyAdded()
+const recent = flat ? [] : recentlyAdded()
 
 // Every image gets explicit width/height. Without them the grid reflows as each
 // lazy image arrives, and a link to #some-photo lands wherever the photo WAS —
@@ -71,6 +81,7 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
 <div data-archive>
   {/* Inline and first, so an old link is sent on before the viewer script or
       any image loads. location.replace keeps the dead URL out of history. */}
+  {!flat && (
   <script is:inline data-moved={JSON.stringify(moved)}>
     ;(function (el) {
       var id
@@ -79,6 +90,8 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
       if (to) location.replace(to + '#' + id)
     })(document.currentScript)
   </script>
+  )}
+  {!flat && (
   <nav id="archive-sections" class="archive-nav archive-anchor -mx-6 mt-8 px-6 py-3" aria-label={t('archiveJumpNav')}>
     {/* Every section visible at once, as buttons that wrap. Until 2026-11 this
         scrolled sideways on a phone with the scrollbar hidden, so "Community &
@@ -103,12 +116,15 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
       ))}
     </ul>
   </nav>
+  )}
 
   {/* Phones only (the bar above is not sticky there). Hidden by script while
       the bar itself is on screen; without JavaScript it simply stays visible. */}
+  {!flat && (
   <a href="#archive-sections" class="archive-back no-print share-button" data-archive-back>
     <span aria-hidden="true">↑</span> {t('archiveJumpNav')}
   </a>
+  )}
 
   {
     recent.length > 0 && (
@@ -149,10 +165,12 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
   {
     sections.map((s) => (
       <section class="archive-anchor mt-14" id={s.category}>
-        <h2 class="text-2xl" style="color: var(--brand)">
-          {pick(archiveCategoryLabels[s.category])}
-          <span class="text-base tabular-nums" style="color: var(--text-soft)"> {photoCount(s.items)}</span>
-        </h2>
+        {!flat && (
+          <h2 class="text-2xl" style="color: var(--brand)">
+            {pick(archiveCategoryLabels[s.category])}
+            <span class="text-base tabular-nums" style="color: var(--text-soft)"> {photoCount(s.items)}</span>
+          </h2>
+        )}
 
         {s.decades.length > 1 && (
           <nav class="mt-2 flex flex-wrap gap-x-4 text-sm" aria-label={t('archiveDecadeNav')}>
@@ -168,15 +186,25 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
           </nav>
         )}
 
-        {s.decades.map((decade) => (
-          <div class="archive-anchor mt-8" id={decadeAnchor(s.category, decade)}>
-            <h3 class="text-lg tabular-nums" style="color: var(--text-strong)">
-              {decade}s
-            </h3>
+        {/* One group per decade, then the undated items under no heading. A
+            flat page is a single group in file order. Items with no decade
+            still belong to their section; they must never drop out of it. */}
+        {(flat
+          ? [{ decade: undefined as number | undefined, items: s.items }]
+          : [
+              ...s.decades.map((d) => ({ decade: d as number | undefined, items: s.items.filter((i) => i.decade === d) })),
+              { decade: undefined as number | undefined, items: s.items.filter((i) => i.decade === undefined) },
+            ].filter((g) => g.items.length > 0)
+        ).map((group) => (
+          <div class="archive-anchor mt-8" id={group.decade === undefined ? undefined : decadeAnchor(s.category, group.decade)}>
+            {group.decade !== undefined && (
+              <h3 class="text-lg tabular-nums" style="color: var(--text-strong)">
+                {group.decade}s
+              </h3>
+            )}
 
             <ul class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 list-none p-0">
-              {s.items
-                .filter((item) => item.decade === decade)
+              {group.items
                 .map((item) => (
                   <li id={item.id} class="archive-anchor">
                     {item.asset ? (
@@ -225,6 +253,15 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
                         {pick(item.caption)}
                       </p>
                     )}
+
+                    {/* The credit is a condition of use, so it stays on the page
+                        with the gallery on (the caption does not) and is repeated
+                        in the viewer. */}
+                    {item.credit && (
+                      <p class="archive-credit mt-1 text-xs leading-snug" style="color: var(--text-soft)">
+                        {pick(item.credit)}
+                      </p>
+                    )}
                   </li>
                 ))}
             </ul>
@@ -246,6 +283,7 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
         <figcaption>
           <p class="lb-title" style="color: var(--text-strong)"></p>
           <p class="lb-caption mt-1 text-sm leading-relaxed" style="color: var(--text-soft)"></p>
+          <p class="lb-credit mt-1 text-xs leading-snug" style="color: var(--text-soft)" hidden></p>
           <p class="lb-count mt-2 text-xs tabular-nums" style="color: var(--text-soft)"></p>
           {/* show() sets data-share-url to the open photo's /photo/<id> page
               (its preview shows this photo; see src/data/photo-links.ts) and
@@ -501,6 +539,7 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
     const img = dialog.querySelector<HTMLImageElement>('.lb-img')!
     const title = dialog.querySelector<HTMLElement>('.lb-title')!
     const caption = dialog.querySelector<HTMLElement>('.lb-caption')!
+    const credit = dialog.querySelector<HTMLElement>('.lb-credit')!
     const count = dialog.querySelector<HTMLElement>('.lb-count')!
     const share = dialog.querySelector<HTMLElement>('[data-share]')!
 
@@ -526,6 +565,8 @@ const photoCount = (items: ArchiveItem[]) => items.filter((i) => i.asset).length
       img.alt = item.querySelector('.archive-title')?.textContent?.trim() ?? ''
       title.textContent = img.alt
       caption.textContent = item.querySelector('.archive-caption')?.textContent?.trim() ?? ''
+      credit.textContent = item.querySelector('.archive-credit')?.textContent?.trim() ?? ''
+      credit.hidden = credit.textContent === ''
       // Same rule as captionRepeatsTitle() in archive.ts, kept inline so the
       // archive data is not bundled into this script: a caption that opens
       // with its own title is shown alone.

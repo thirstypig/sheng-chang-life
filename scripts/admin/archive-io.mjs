@@ -107,33 +107,76 @@ function fieldsEqual(a, b) {
   return JSON.stringify(a) === JSON.stringify(b)
 }
 
+const KINDS = ['photo', 'document']
+const ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/
+
+const isString = (v) => typeof v === 'string'
+const absent = (v) => v === undefined || v === null
+const isPair = (v) =>
+  v !== null &&
+  typeof v === 'object' &&
+  !Array.isArray(v) &&
+  isString(v.en) &&
+  isString(v.zhHant)
+
+/**
+ * Validate the FULL desired list before anything is rendered or written.
+ * renderBlock turns values into TypeScript source, so a value that is not what
+ * it claims to be (a decade of "1990, x: require('fs')") would become code in
+ * a file the site imports at build time. Every value is checked here and then
+ * emitted through JSON.stringify in renderBlock; neither step is enough alone.
+ * Throws on the first problem, so a bad save writes nothing.
+ */
+export function validateItems(items, allowedCategories) {
+  if (!Array.isArray(items)) throw new Error('items must be an array')
+  items.forEach((item, n) => {
+    const where = `item ${n}${isString(item?.id) ? ` ("${item.id}")` : ''}`
+    const fail = (field, why) => {
+      throw new Error(`${where}: invalid ${field} — ${why}`)
+    }
+    if (item === null || typeof item !== 'object') fail('item', 'not an object')
+    if (!isString(item.id) || !ID_PATTERN.test(item.id)) fail('id', 'must match [a-z0-9-]+')
+    if (!KINDS.includes(item.kind)) fail('kind', `must be one of ${KINDS.join(', ')}`)
+    if (!isString(item.category) || !allowedCategories.includes(item.category)) {
+      fail('category', `must be one of ${allowedCategories.join(', ')}`)
+    }
+    if (!absent(item.decade) && !(Number.isInteger(item.decade) && item.decade >= 1900 && item.decade <= 2100)) {
+      fail('decade', 'must be an integer from 1900 to 2100, or absent')
+    }
+    if (!isString(item.en)) fail('en', 'must be a string')
+    if (!isString(item.zhHant)) fail('zhHant', 'must be a string')
+    for (const key of ['asset', 'added']) {
+      if (!absent(item[key]) && !isString(item[key])) fail(key, 'must be a string or absent')
+    }
+    for (const key of ['needs', 'caption', 'credit']) {
+      if (!absent(item[key]) && !isPair(item[key])) fail(key, 'must be { en: string, zhHant: string } or absent')
+    }
+  })
+}
+
 /** Render a fresh, canonical text block for an item. Only used for items
- *  whose values actually changed — see saveArchive(). */
+ *  whose values actually changed — see saveArchive(). Every value goes
+ *  through JSON.stringify, numbers included; validateItems has already run. */
 function renderBlock(item) {
   const lines = [
     '  {',
     `    id: ${JSON.stringify(item.id)},`,
     `    kind: ${JSON.stringify(item.kind)},`,
-    `    decade: ${item.decade},`,
+  ]
+  if (!absent(item.decade)) lines.push(`    decade: ${JSON.stringify(item.decade)},`)
+  lines.push(
     `    category: ${JSON.stringify(item.category)},`,
     `    en: ${JSON.stringify(item.en)},`,
-    `    zhHant: ${JSON.stringify(item.zhHant)},`,
-  ]
+    `    zhHant: ${JSON.stringify(item.zhHant)},`
+  )
   if (item.asset) lines.push(`    asset: ${JSON.stringify(item.asset)},`)
   if (item.added) lines.push(`    added: ${JSON.stringify(item.added)},`)
-  if (item.needs) {
+  for (const key of ['needs', 'caption', 'credit']) {
+    if (!item[key]) continue
     lines.push(
-      '    needs: {',
-      `      en: ${JSON.stringify(item.needs.en)},`,
-      `      zhHant: ${JSON.stringify(item.needs.zhHant)},`,
-      '    },'
-    )
-  }
-  if (item.caption) {
-    lines.push(
-      '    caption: {',
-      `      en: ${JSON.stringify(item.caption.en)},`,
-      `      zhHant: ${JSON.stringify(item.caption.zhHant)},`,
+      `    ${key}: {`,
+      `      en: ${JSON.stringify(item[key].en)},`,
+      `      zhHant: ${JSON.stringify(item[key].zhHant)},`,
       '    },'
     )
   }
@@ -141,7 +184,11 @@ function renderBlock(item) {
   return lines.join('\n')
 }
 
-const EDITABLE_KEYS = ['id', 'kind', 'category', 'decade', 'en', 'zhHant', 'asset', 'added', 'needs', 'caption']
+// EVERY field of ArchiveItem must be listed here. pick() copies only these, and
+// renderBlock rebuilds a changed entry from the copy, so a field left out is
+// silently deleted from the file the first time that entry is saved. `credit`
+// is the Arcadia photographs' condition of use.
+const EDITABLE_KEYS = ['id', 'kind', 'category', 'decade', 'en', 'zhHant', 'asset', 'added', 'needs', 'caption', 'credit']
 
 function pick(item) {
   const out = {}
@@ -157,11 +204,12 @@ function pick(item) {
  */
 export async function saveArchive(items, path = ARCHIVE_PATH) {
   const source = readFileSync(path, 'utf8')
+  const { items: current, categoryOrder } = await loadArchive(path)
+  validateItems(items, categoryOrder)
   const { startIdx, endIdx } = splitBounds(source)
   const { blocks, seps, trailing } = splitBlocks(source)
   const blockById = new Map(blocks.map((b) => [b.id, b]))
 
-  const { items: current } = await loadArchive(path)
   const currentById = new Map(current.map((i) => [i.id, pick(i)]))
 
   // A comment above a deleted entry is never dropped: it moves down to the

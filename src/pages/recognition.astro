@@ -1,12 +1,12 @@
 ---
 import Page from '../layouts/Page.astro'
-import Placeholder from '../components/Placeholder.astro'
+import Archive from '../components/Archive.astro'
 import { getTranslation } from '../i18n/ui'
 
 const locale = 'en' as const
 const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(locale, key)
 ---
 
-<Page locale={locale} current="recognition" heading={t('recognitionHeading')}>
-  <Placeholder locale={locale} />
+<Page locale={locale} current="recognition" heading={t('recognitionHeading')} lede={t('recognitionLede')}>
+  <Archive locale={locale} category="recognition" />
 </Page>

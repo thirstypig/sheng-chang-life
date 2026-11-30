@@ -61,6 +61,8 @@ describe('archive', () => {
   it('decades are sorted oldest first and cover every item', () => {
     expect(archiveDecades).toEqual([...archiveDecades].sort((a, b) => a - b))
     for (const item of archive) {
+      // A photograph that cannot be dated has no decade; none is invented.
+      if (item.decade === undefined) continue
       expect(archiveDecades, `'${item.id}' decade ${item.decade} is missing`).toContain(
         item.decade
       )

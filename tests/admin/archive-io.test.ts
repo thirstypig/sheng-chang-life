@@ -112,3 +112,95 @@ describe('saveArchive', () => {
     expect(read()).toContain("en: \"changed\"")
   })
 })
+
+describe('credit', () => {
+  const CREDIT = { en: 'Courtesy of X', zhHant: '照片由 X 提供' }
+  const creditExtra = `
+    credit: {
+      en: 'Courtesy of X',
+      zhHant: '照片由 X 提供',
+    },`
+
+  it('round-trips: a credit already in the file survives an edit to another field', async () => {
+    // The minmeychang trap: a field missing from EDITABLE_KEYS is silently
+    // deleted the first time the entry is saved.
+    write(['', entry('a', creditExtra)].join('\n'))
+    await edit((items) => items.map((i) => ({ ...i, en: 'changed' })))
+    const { items } = await loadArchive(path)
+    expect(items[0].credit).toEqual(CREDIT)
+    expect(items[0].en).toBe('changed')
+  })
+
+  it('round-trips: a credit added through the editor is written and read back', async () => {
+    write(['', entry('a')].join('\n'))
+    await edit((items) => items.map((i) => ({ ...i, credit: CREDIT })))
+    const { items } = await loadArchive(path)
+    expect(items[0].credit).toEqual(CREDIT)
+  })
+
+  it('rejects a credit that is not { en: string, zhHant: string }', async () => {
+    write(['', entry('a')].join('\n'))
+    const before = read()
+    for (const bad of ['plain string', { en: 'only english' }, { en: 1, zhHant: 'x' }, []]) {
+      await expect(
+        edit((items) => items.map((i) => ({ ...i, credit: bad }))),
+        JSON.stringify(bad)
+      ).rejects.toThrow(/credit/)
+    }
+    expect(read()).toBe(before)
+  })
+})
+
+describe('validation before anything is written', () => {
+  const bad = async (patch: Record<string, unknown>, message: RegExp) => {
+    write(['', entry('a')].join('\n'))
+    const before = read()
+    await expect(edit((items) => items.map((i) => ({ ...i, ...patch })))).rejects.toThrow(message)
+    expect(read(), 'a rejected save must leave the file untouched').toBe(before)
+  }
+
+  it("rejects a decade that would inject code into the TypeScript source", async () => {
+    await bad({ decade: "1990, x: require('fs')" }, /decade/)
+  })
+
+  it('rejects a decade that is a numeric string, a float, or out of range', async () => {
+    await bad({ decade: '1990' }, /decade/)
+    await bad({ decade: 1990.5 }, /decade/)
+    await bad({ decade: 1800 }, /decade/)
+    await bad({ decade: 2200 }, /decade/)
+  })
+
+  it('accepts an absent decade and writes none', async () => {
+    write(['', entry('a')].join('\n'))
+    await edit((items) => items.map((i) => ({ ...i, decade: undefined, en: 'x' })))
+    expect(read()).not.toMatch(/decade: (?!1980)/)
+    const { items } = await loadArchive(path)
+    expect(items[0].decade).toBeUndefined()
+  })
+
+  it('rejects a category outside the set the file declares', async () => {
+    await bad({ category: 'bogus' }, /category/)
+    await bad({ category: "family', x: 1, y: '" }, /category/)
+  })
+
+  it('rejects a kind outside photo and document', async () => {
+    await bad({ kind: 'video' }, /kind/)
+  })
+
+  it('rejects a non-string in any string field', async () => {
+    await bad({ en: 5 }, /en/)
+    await bad({ zhHant: { x: 1 } }, /zhHant/)
+    await bad({ asset: 42 }, /asset/)
+    await bad({ caption: { en: 'a', zhHant: 7 } }, /caption/)
+  })
+
+  it('rejects the whole save when only one of several items is invalid', async () => {
+    write(['', entry('a'), entry('b')].join('\n'))
+    const before = read()
+    await expect(
+      edit((items) => items.map((i) => (i.id === 'b' ? { ...i, decade: 'x' } : { ...i, en: 'changed' })))
+    ).rejects.toThrow(/decade/)
+    expect(read()).toBe(before)
+  })
+})
+

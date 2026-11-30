@@ -1,6 +1,6 @@
 ---
 import Page from '../../layouts/Page.astro'
-import Placeholder from '../../components/Placeholder.astro'
+import Videos from '../../components/Videos.astro'
 import { getTranslation } from '../../i18n/ui'
 
 const locale = 'zh-hant' as const
@@ -8,5 +8,5 @@ const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(locale, 
 ---
 
 <Page locale={locale} current="videos" heading={t('videosHeading')}>
-  <Placeholder locale={locale} />
+  <Videos locale={locale} />
 </Page>

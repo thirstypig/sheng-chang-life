@@ -20,10 +20,17 @@ import { createServer } from 'node:http'
 import { readFile, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
+import { randomBytes } from 'node:crypto'
 import { loadArchive, saveArchive } from './admin/archive-io.mjs'
+import { isAllowedHost, isAllowedSave } from './admin/request-guard.mjs'
 
 const PORT = 4170
+// Bound to the loopback address only, never 0.0.0.0. See request-guard.mjs for
+// why that alone is not enough.
 const HOST = '127.0.0.1'
+// Fresh on every run, embedded in the page this server serves, and required on
+// save. Not stored anywhere.
+const TOKEN = randomBytes(32).toString('hex')
 const ADMIN_DIR = new URL('./admin', import.meta.url).pathname
 const PUBLIC_ARCHIVE_DIR = 'public/archive'
 
@@ -56,10 +63,17 @@ async function readBody(req) {
 
 const server = createServer(async (req, res) => {
   try {
-    const url = new URL(req.url, `http://${req.headers.host}`)
+    // Every route, not only save: a rebound hostname could otherwise read the
+    // archive and the embedded token through the editor page.
+    if (!isAllowedHost(req.headers, PORT)) {
+      return sendJson(res, 403, { error: 'forbidden: unexpected Host' })
+    }
+    const url = new URL(req.url, `http://${HOST}:${PORT}`)
 
     if (req.method === 'GET' && url.pathname === '/') {
-      return sendFile(res, join(ADMIN_DIR, 'index.html'))
+      const html = (await readFile(join(ADMIN_DIR, 'index.html'), 'utf8')).replace('__ADMIN_TOKEN__', TOKEN)
+      res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-store' })
+      return res.end(html)
     }
     if (req.method === 'GET' && url.pathname === '/admin.js') {
       return sendFile(res, join(ADMIN_DIR, 'admin.js'))
@@ -85,6 +99,10 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === 'POST' && url.pathname === '/api/save') {
+      if (!isAllowedSave(req, { port: PORT, token: TOKEN })) {
+        console.warn(`refused a save: Host=${req.headers.host} Origin=${req.headers.origin ?? '(none)'}`)
+        return sendJson(res, 403, { error: 'forbidden' })
+      }
       const body = await readBody(req)
       if (!Array.isArray(body?.items)) return sendJson(res, 400, { error: 'expected { items: [...] }' })
       await saveArchive(body.items)

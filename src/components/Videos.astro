@@ -51,27 +51,26 @@ const fmt = (n: number) =>
               loading={index === 0 ? 'eager' : 'lazy'}
               referrerpolicy="no-referrer"
             />
-            <span
-              class="absolute bottom-2 right-2 rounded px-2 py-0.5 text-xs tabular-nums"
-              style="background: var(--brand); color: var(--brand-contrast)"
-            >
-              {fmt(video.views)} {t('viewsLabel')}
-            </span>
+            {video.views !== undefined && (
+              <span
+                class="absolute bottom-2 right-2 rounded px-2 py-0.5 text-xs tabular-nums"
+                style="background: var(--brand); color: var(--brand-contrast)"
+              >
+                {fmt(video.views)} {t('viewsLabel')}
+              </span>
+            )}
           </div>
 
           <p
             class="mt-3 underline-offset-4 group-hover:underline"
             style="color: var(--brand)"
           >
-            {/* The titles are Chinese on both locales because that is how she
-                titled them. Marking the language keeps screen readers correct
-                on the English page. */}
-            <span lang="zh-Hant">{video.title}</span>
+            {video.title[locale === 'en' ? 'en' : 'zhHant']}
           </p>
 
           {!video.ownChannel && video.hostChannel && (
             <p class="mt-1 text-sm" style="color: var(--text-soft)">
-              {t('onChannelOf')} <span lang="zh-Hant">{video.hostChannel}</span>
+              {t('onChannelOf')} <span lang={/[\u3400-\u9fff]/.test(video.hostChannel) ? 'zh-Hant' : 'en'}>{video.hostChannel}</span>
             </p>
           )}
         </a>

@@ -127,15 +127,16 @@ function renderItem(item) {
 
   const decadeSelect = document.createElement('select')
   decadeSelect.className = 'decade'
-  for (const d of [1960, 1970, 1980, 1990, 2000, 2010, 2020]) {
+  // Not every photograph can be dated; an undated one has no decade.
+  for (const d of ['', 1960, 1970, 1980, 1990, 2000, 2010, 2020]) {
     const opt = document.createElement('option')
     opt.value = String(d)
-    opt.textContent = d + 's'
-    if (d === item.decade) opt.selected = true
+    opt.textContent = d === '' ? 'Undated' : d + 's'
+    if (d === (item.decade ?? '')) opt.selected = true
     decadeSelect.append(opt)
   }
   decadeSelect.addEventListener('change', () => {
-    item.decade = Number(decadeSelect.value)
+    item.decade = decadeSelect.value === '' ? undefined : Number(decadeSelect.value)
     setDirty(true)
     render()
   })
@@ -255,7 +256,7 @@ function render() {
       const group = document.createElement('div')
       group.className = 'decade-group'
       const h3 = document.createElement('h3')
-      h3.textContent = decade + 's'
+      h3.textContent = decade === undefined ? 'Undated' : decade + 's'
       group.append(h3)
       for (const item of items.filter((i) => i.decade === decade)) {
         group.append(renderItem(item))
@@ -279,7 +280,11 @@ async function save() {
 
   const res = await fetch('/api/save', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      // Per-run token the server embedded in this page; a save without it is refused.
+      'X-Admin-Token': document.querySelector('meta[name="admin-token"]')?.content ?? '',
+    },
     body: JSON.stringify({ items, deleteAssets }),
   })
 

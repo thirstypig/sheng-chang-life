@@ -1,11 +1,11 @@
 # STATUS — sheng-chang-life
 Last updated: 2026-11-30
-TL;DR: The repo for Sheng Chang's personal site is a stripped copy of the minmeychang engine with his seal, eleven sourced facts in `src/data/facts.ts`, and (Task 4) real Home, Story and Timeline pages in both locales that state only those facts. Recognition, Videos and Family are still placeholders. No indexing.
+TL;DR: The repo for Sheng Chang's personal site is a stripped copy of the minmeychang engine with his seal, eleven sourced facts in `src/data/facts.ts`, and real Home, Story and Timeline pages and (Task 6) Recognition and Videos pages in both locales. Family is still a placeholder. No indexing.
 
 ## What it is
 A static bilingual (English / Traditional Chinese) personal site for Sheng Chang (張勝雄), published by his family at life.shengchangmd.com. It is a sibling of the practice site shengchangmd.com and of minmeychang.com, built on the same engine.
-- Six pages per locale: home, story, timeline, recognition, videos, family. Home shows three headline figures (1982, 1994, 2003) labeled with their facts' own text; Story is short per-locale Markdown (`src/content/story/`) built only from the facts; Timeline lists ten entries that point at fact ids and render the fact's text. Recognition, videos and family still show "This page is being prepared."
-- `facts.ts` holds eleven confirmed facts (name, education, residency, license, the Arcadia Chinese Association, council terms, the two "first Chinese-American" records, the 2003 mayoralty, the 1995 library groundbreaking, the 2026 Historymakers award). All eleven now render. `timeline` and `figures` reference facts by id; `archive`, `videos` and `media` are still empty.
+- Six pages per locale: home, story, timeline, recognition, videos, family. Home shows three headline figures (1982, 1994, 2003) labeled with their facts' own text; Story is short per-locale Markdown (`src/content/story/`) built only from the facts; Timeline lists ten entries that point at fact ids and render the fact's text. Recognition shows 22 photographs in a lightbox (three Arcadia History Collection photos carry the library's credit); Videos shows the two 2026 gala videos as thumbnail links. Family still shows "This page is being prepared."
+- `facts.ts` holds eleven confirmed facts (name, education, residency, license, the Arcadia Chinese Association, council terms, the two "first Chinese-American" records, the 2003 mayoralty, the 1995 library groundbreaking, the 2026 Historymakers award). All eleven now render. `timeline` and `figures` reference facts by id; `media` is still empty; `archive` holds the 22 recognition photographs and `videos` the two gala videos.
 - Every fact must come from a document or a dated family statement, never from memory; unconfirmed facts stay in a gitignored pending file.
 
 ## Stack & hosting
@@ -19,6 +19,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - Repo: https://github.com/thirstypig/sheng-chang-life
 
 ## Shipped recently
+- 2026-11-30: Task 6, Recognition and Videos. 22 photographs re-run through `npm run photos` (metadata stripped), captions copied from shengchangmd.com in both locales; the Arcadia credit on exactly three; two gala videos as thumbnail links. The local archive editor now refuses cross-site and rebound-host saves (per-run token) and validates every field before writing. The zh-hant photo captions are copied from the practice site and are not yet read by Dr. Chang.
 - 2026-11-30: Task 4, Home, Story and Timeline pages. Timeline entries and home figures reference fact ids and never restate fact text (tests: `timeline`, `figures`); the Story Markdown is checked for numbers no fact prints, cross-locale year parity and unsourced praise (`story`). The copy tests now read the Story. Chinese sentence frames written new in this task are listed for Dr. Chang's read in the PR.
 - 2026-11-30: Task 3, the facts. Eleven confirmed facts with document-first sources; the four shared with minmeychang.com name it as the other copy. `tests/data/wording.test.ts` pins the ids and the fixed wordings. The unsourced `knowsLanguage` claim was removed from the structured data. Chinese sentence frames written new in this task are listed for Dr. Chang's read in the PR.
 - 2026-11-30: Repo created as a stripped copy of minmeychang (source commit cce254f). Her pages, data, seal, logos, share image and tests were removed; the six routes were created in both locales; the carried locale, route, font and doc-link tests pass.
