@@ -15,10 +15,12 @@ export const defaultLocale: Locale = 'en'
  *  Unreviewed locales stay noindex regardless of ALLOW_INDEXING. */
 export const reviewed: Record<Locale, boolean> = {
   en: true,
-  // Marked reviewed so the Chinese pages follow the same indexing gate as the
-  // English ones. Indexing itself stays off (ALLOW_INDEXING=false) until
-  // Task 11. The Chinese copy has not been read end-to-end by a native reader.
-  'zh-hant': true,
+  // false: the Chinese copy has not had a fluent read (several sentence frames
+  // are flagged for Dr. Chang in src/data/facts.ts and STATUS.md). While false,
+  // zh-hant pages are noindex even with ALLOW_INDEXING=true, and stay out of
+  // the sitemap (src/data/sitemap-filter.ts). Task 11 decides this before
+  // indexing is turned on.
+  'zh-hant': false,
 }
 
 export const localeNames: Record<Locale, string> = {

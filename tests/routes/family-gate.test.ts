@@ -72,6 +72,10 @@ describe('family is absent from the nav', () => {
 })
 
 describe('the sitemap filter excludes /family', () => {
+  // These cases are about the family flag, not review state, so they pin both
+  // locales as reviewed rather than depend on ui.ts's current value.
+  const BOTH_REVIEWED = { en: true, 'zh-hant': true } as const
+
   it('drops both locales while the flag is false', () => {
     expect(sitemapFilter(`${SITE}/family/`)).toBe(false)
     expect(sitemapFilter(`${SITE}/zh-hant/family/`)).toBe(false)
@@ -80,14 +84,22 @@ describe('the sitemap filter excludes /family', () => {
 
   it('keeps ordinary pages and still drops share pages and the og card', () => {
     expect(sitemapFilter(`${SITE}/recognition/`)).toBe(true)
-    expect(sitemapFilter(`${SITE}/zh-hant/story/`)).toBe(true)
+    expect(sitemapFilter(`${SITE}/zh-hant/story/`, false, BOTH_REVIEWED)).toBe(true)
     expect(sitemapFilter(`${SITE}/photo/x/`)).toBe(false)
     expect(sitemapFilter(`${SITE}/og-card/`)).toBe(false)
   })
 
   it('lists the family pages once the flag is true', () => {
     expect(sitemapFilter(`${SITE}/family/`, true)).toBe(true)
-    expect(sitemapFilter(`${SITE}/zh-hant/family/`, true)).toBe(true)
+    expect(sitemapFilter(`${SITE}/zh-hant/family/`, true, BOTH_REVIEWED)).toBe(true)
+  })
+
+  // zh-hant is unreviewed (src/i18n/ui.ts), so Base.astro makes its pages
+  // noindex; the sitemap must not list them while that holds.
+  it('drops an unreviewed locale', () => {
+    expect(sitemapFilter(`${SITE}/zh-hant/story/`, false, { en: true, 'zh-hant': false })).toBe(false)
+    expect(sitemapFilter(`${SITE}/zh-hant/`, false, { en: true, 'zh-hant': false })).toBe(false)
+    expect(sitemapFilter(`${SITE}/story/`, false, { en: true, 'zh-hant': false })).toBe(true)
   })
 
   it('is the filter astro.config.mjs actually uses', () => {
