@@ -6,7 +6,18 @@ It started as a stripped copy of the minmeychang.com engine (source commit `cce2
 
 ## Status
 
-Pre-launch. Six placeholder pages per locale (home, story, timeline, recognition, videos, family), empty data modules, and search indexing off. Nothing about Dr. Chang is published beyond his name.
+Phase A is built and in review (PR #1). Merging it deploys:
+
+- **Six routes per locale** (English and `/zh-hant/`): Home, Story, Timeline, Recognition, Videos and Family.
+- **Family is gated** by `FAMILY_PUBLIC = false` in `src/data/flags.ts`. Until that flips, the page is noindex, missing from the nav and the sitemap, and its photos get no `/photo/<id>/` share pages.
+- **His seal** (`NameSeal.astro`, an alpha mask painted with `--seal`) and the favicon pair.
+- **Twelve confirmed facts** in `src/data/facts.ts`, each with a document-first source. Home, Story and Timeline render only from them.
+- **Recognition:** 22 photographs in a lightbox. The three Arcadia History Collection photos carry the library's credit.
+- **Videos:** the two 2026 gala videos, as thumbnail links (no embeds).
+- **A practice link and phone on every page**, plus a link to minmeychang.com from the Story.
+- **Search indexing off:** `ALLOW_INDEXING: 'false'` in both workflows, and robots.txt is `Disallow: /`. Even with indexing on, zh-hant stays noindex until `reviewed['zh-hant']` in `src/i18n/ui.ts` is set, because the Chinese has not had a fluent read.
+
+`STATUS.md` has what comes next (Tasks 11 to 13).
 
 ## Setup
 
@@ -33,12 +44,15 @@ None of these run automatically; each one exists because its output is committed
 | Command | What it does | Run it when |
 |---|---|---|
 | `npm run fonts` | Subsets Noto Serif TC to the glyphs actually used (needs `src-fonts/NotoSerifTC-Regular.otf`) | Any time Chinese copy changes; `tests/fonts/coverage.test.ts` fails until you do |
-| `npm run photos` | Ingests `src-photos/incoming/` into `public/archive/`, strips metadata, builds thumbnails | New photographs arrive (reworked in Task 5) |
+| `npm run photos` | Ingests `src-photos/incoming/` into `public/archive/`, strips metadata, refuses the practice site's BLOCKED files (`scripts/blocked-photos.mjs`), builds thumbnails. It cannot see an address or face in a picture: redact the original by hand first, and look at every output | New photographs arrive |
+| `npm run admin` | Local archive editor at 127.0.0.1:4170. It writes `src/data/archive.ts`, requires a per-run token, checks Host and Origin, and validates every field before writing | Recaptioning or reordering photos |
 | `npm run thumbs` | Builds grid thumbnails | A photo is replaced by hand |
 
 ## Build guards
 
 `scripts/verify-css.mjs` fails the build if Tailwind produced no real output. `scripts/verify-no-notes.mjs` fails the build if a `note` or non-URL `source` from the data files reaches `dist/`. A positive control (`CONTROL_FACT_ID`, the `council-terms` fact, rendered on the timeline) must be found in `dist/` first, so the check cannot pass with a broken reader.
+
+After the build, CI reruns the tests that read `dist/` with `REQUIRE_DIST=1` (the list is in `ci.yml`): the practice link on every page, no Arcadia search-results link, the family gate in the built output, and the seal announced once. Playwright (`tests/e2e/`) covers navigation, the language round trip, theme, the lightbox, share URLs and large text at 320px.
 
 ## Deployment
 

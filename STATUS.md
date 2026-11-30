@@ -1,45 +1,68 @@
 # STATUS — sheng-chang-life
 Last updated: 2026-11-30
-TL;DR: The repo for Sheng Chang's personal site is a stripped copy of the minmeychang engine with his seal, eleven sourced facts in `src/data/facts.ts`, and real Home, Story and Timeline pages and (Task 6) Recognition and Videos pages in both locales. Task 7: the 83-photo family gallery is built but gated behind `FAMILY_PUBLIC = false` (noindex, not in nav or sitemap, no share pages). No indexing.
+TL;DR: Phase A is built and waiting in draft PR #1 for review. Merging it deploys six pages per locale (Home, Story, Timeline, Recognition, Videos, and a gated Family page), his seal and favicon, twelve sourced facts, and a practice link with phone on every page. Search indexing stays off. The Chinese copy has not had a fluent read, so zh-hant is marked unreviewed.
 
 ## What it is
 A static bilingual (English / Traditional Chinese) personal site for Sheng Chang (張勝雄), published by his family at life.shengchangmd.com. It is a sibling of the practice site shengchangmd.com and of minmeychang.com, built on the same engine.
-- Six pages per locale: home, story, timeline, recognition, videos, family. Home shows three headline figures (1982, 1994, 2003) labeled with their facts' own text; Story is short per-locale Markdown (`src/content/story/`) built only from the facts; Timeline lists ten entries that point at fact ids and render the fact's text. Recognition shows 22 photographs in a lightbox (three Arcadia History Collection photos carry the library's credit); Videos shows the two 2026 gala videos as thumbnail links. Family shows 83 numbered, uncaptioned photos but is hidden (unlinked, noindex, out of the sitemap, no share pages) until `FAMILY_PUBLIC` in `src/data/flags.ts` is set (Task 11, after the privacy review).
-- `facts.ts` holds eleven confirmed facts (name, education, residency, license, the Arcadia Chinese Association, council terms, the two "first Chinese-American" records, the 2003 mayoralty, the 1995 library groundbreaking, the 2026 Historymakers award). All eleven now render. `timeline` and `figures` reference facts by id; `media` is still empty; `archive` holds the 22 recognition photographs and `videos` the two gala videos.
-- Every fact must come from a document or a dated family statement, never from memory; unconfirmed facts stay in a gitignored pending file.
+- Six routes per locale: home, story, timeline, recognition, videos, family.
+- Home shows three headline figures (1982, 1994, 2003) labeled with their facts' own text. Story is short per-locale Markdown built only from the facts. Timeline lists ten entries that point at fact ids and render the fact's own text.
+- Recognition shows 22 photographs in a lightbox. The three Arcadia History Collection photographs carry the library's credit. Videos shows the two 2026 gala videos as thumbnail links.
+- Family holds 83 numbered, uncaptioned photos, gated by `FAMILY_PUBLIC = false` in `src/data/flags.ts`: noindex, not in the nav, not in the sitemap, no `/photo/<id>/` share pages.
+- `src/data/facts.ts` holds twelve confirmed facts: name, education, residency, license, family physician and board certification, the Arcadia Chinese Association, council terms, the two "first Chinese-American" records, the 2003 mayoralty, the 1995 library groundbreaking, and the 2026 Historymakers award.
+- Every page's footer links to the practice site and shows the practice phone as a `tel:` link. The Story links to minmeychang.com.
 
 ## Stack & hosting
-- Astro 7 + Tailwind v4, `@astrojs/sitemap` (en / zh-hant i18n), TypeScript, Vitest, Playwright (Chromium and WebKit).
-- Postbuild guards: `verify-css.mjs`, `verify-no-notes.mjs` (armed since Task 3; its positive control is the `council-terms` fact since Task 4). Asset scripts for fonts, thumbnails and photo ingest. Local archive editor (`npm run admin`); dev port 3180.
-- GitHub Pages via `deploy.yml` (typecheck, test, build, deploy on push to `main`); `ci.yml` runs the same checks on pull requests, plus Playwright end-to-end tests.
-- Search indexing OFF (`ALLOW_INDEXING: 'false'`) until a later phase.
+- Astro 7 + Tailwind v4, `@astrojs/sitemap`, TypeScript, Vitest, Playwright (Chromium and WebKit).
+- Postbuild guards: `verify-css.mjs` and `verify-no-notes.mjs`. Tests that read the built HTML run again after the build with `REQUIRE_DIST=1`.
+- Photo ingest strips metadata and refuses the practice site's BLOCKED files. The local archive editor (`npm run admin`) has CSRF/DNS-rebinding guards and validates input before writing.
+- GitHub Pages via `deploy.yml` on push to `main`. `ci.yml` runs typecheck, tests, build, build-output tests and Playwright on pull requests.
+- Search indexing OFF: `ALLOW_INDEXING: 'false'` in both workflows, and robots.txt says `Disallow: /`.
 
 ## URLs
-- Live: https://life.shengchangmd.com (placeholder page until the first deploy of this build)
+- Live: https://life.shengchangmd.com (still the placeholder page until PR #1 merges)
 - Repo: https://github.com/thirstypig/sheng-chang-life
+- PR: https://github.com/thirstypig/sheng-chang-life/pull/1 (draft)
 
 ## Shipped recently
-- 2026-11-30: Task 8, site-wide guards. Every page (and each share page) carries a footer link to shengchangmd.com and the practice phone as a `tel:` link; the number is a second copy of the practice's (see `docs/decisions.md`). New tests read the built HTML after the build (`REQUIRE_DIST=1`, own CI step): practice link on every page, no Arcadia search link, family gate in the built output, seal announced once. New Playwright specs: language round trip, theme persistence, lightbox, share URL, overflow at 320/390px at 1.6x via the A+ button. Contrast and mainland-wording (醫生/聯繫/信息) guards added. The footer seal is now decorative.
-- 2026-11-30: Task 6, Recognition and Videos. 22 photographs re-run through `npm run photos` (metadata stripped), captions copied from shengchangmd.com in both locales; the Arcadia credit on exactly three; two gala videos as thumbnail links. The local archive editor now refuses cross-site and rebound-host saves (per-run token) and validates every field before writing. The zh-hant photo captions are copied from the practice site and are not yet read by Dr. Chang.
-- 2026-11-30: Task 4, Home, Story and Timeline pages. Timeline entries and home figures reference fact ids and never restate fact text (tests: `timeline`, `figures`); the Story Markdown is checked for numbers no fact prints, cross-locale year parity and unsourced praise (`story`). The copy tests now read the Story. Chinese sentence frames written new in this task are listed for Dr. Chang's read in the PR.
-- 2026-11-30: Task 3, the facts. Eleven confirmed facts with document-first sources; the four shared with minmeychang.com name it as the other copy. `tests/data/wording.test.ts` pins the ids and the fixed wordings. The unsourced `knowsLanguage` claim was removed from the structured data. Chinese sentence frames written new in this task are listed for Dr. Chang's read in the PR.
-- 2026-11-30: Repo created as a stripped copy of minmeychang (source commit cce254f). Her pages, data, seal, logos, share image and tests were removed; the six routes were created in both locales; the carried locale, route, font and doc-link tests pass.
+- 2026-11-30: Final review fixes on PR #1. Removed home GPS coordinates from a source comment, plus a test that fails on any lat/lon pair in a tracked text file. Added the family-physician fact to the Story. Marked zh-hant unreviewed and kept unreviewed pages out of the sitemap. Widened the wording guards to every rendered string. Removed dead code carried from minmeychang. The admin editor now answers a malformed save with 400.
+- 2026-11-30: Task 8, site-wide guards. Every page links to shengchangmd.com and shows the practice phone. Built-output tests cover the practice link, Arcadia search links, the family gate and the seal label. Playwright covers the language round trip, theme, lightbox, share URL, and overflow at 320/390px at 1.6x.
+- 2026-11-30: Task 7, the family gallery: 83 photos behind `FAMILY_PUBLIC`.
+- 2026-11-30: Task 6, Recognition and Videos. 22 photographs re-run through `npm run photos`, captions copied from shengchangmd.com, the Arcadia credit on exactly three, two gala videos as links. The archive editor was hardened.
+- 2026-11-30: Task 5, photo ingest refuses BLOCKED files and strips metadata.
+- 2026-11-30: Task 4, Home, Story and Timeline built from facts.
+- 2026-11-30: Task 3, the facts, with document-first sources and pinned wordings.
+- 2026-11-30: Task 2, his seal (alpha mask painted with `--seal`) and the favicon.
+- 2026-11-30: Repo created as a stripped copy of minmeychang (source commit cce254f).
 
 ## In progress
-- Phase A of the build plan (`docs/plans/2026-11-30-life-site.md`): Task 1 (this copy) is done on branch `feat/build-site`; Tasks 2 to 9 follow.
+- PR #1 (`feat/build-site`, Phase A) is waiting for Jimmy's review and merge.
 
 ## Open issues / blockers
-- No favicon, touch icons, manifest or share image yet; they return with Dr. Chang's seal (Task 2).
-- The family links are not built yet (gated behind `FAMILY_PUBLIC`).
-- The practice phone here is a second copy; update both repos if it changes.
-- The Chinese copy has not been read by a native speaker.
+- The zh-hant copy has not had a fluent read. Several Chinese sentence frames were written new.
+- No touch icons, web manifest or share image yet (no source artwork).
+- The practice phone here is a second copy. If it changes, update both repos.
+- The family photos are plain files under `public/archive/`. The gate hides the page, not the files.
+- An earlier commit in this public repo's history still contains the coordinates that were removed from the source comment.
 
 ## Next up
-1. Tasks 4 to 9: pages, photos, the family-gallery gate and browser checks.
+1. Task 11: privacy review of the family gallery, then flip `FAMILY_PUBLIC`, decide `reviewed['zh-hant']`, and turn indexing on.
+2. Task 12: a reciprocal link from minmeychang.com, and re-point its citation to this site.
+3. Task 13: slim the practice site's About page so the civic history lives here.
 
 ## Recent decisions
-- 2026-11-30: Start from a copy of minmeychang's engine rather than from scratch, and strip her content. Why: the engine's guards (locale parity, fonts, large text, metadata) took weeks to get right.
-- 2026-11-30: The Ph.D. is omitted from this site. Why: it rests on one relayed statement and nothing corroborates it.
+- 2026-11-30: zh-hant is marked unreviewed. Why: the Chinese has not had a fluent read, and indexing it first would make corrections slow to reach Google.
+- 2026-11-30: The family-physician fact carries no year. Why: the practice site's 1978 certification year came from its first scaffold and was never re-supplied.
+- 2026-11-30: The family gallery is gated by one flag. Why: one constant drives every exclusion, so none can be forgotten when it flips.
+- 2026-11-30: The practice phone is copied once into this repo. Why: a patient who lands here must reach the practice in one click.
+- 2026-11-30: Start from minmeychang's engine and strip her content. Why: its guards took weeks to get right.
+- 2026-11-30: The Ph.D. is omitted from this site. Why: nothing corroborates it.
 
 ## Needs Jimmy
-- Nothing yet.
+- Review and merge PR #1.
+- Arrange Dr. Chang's read of the Chinese written for this site:
+  - the `zhHant` fields in `src/data/facts.ts` (the new frames are noted in `alabama-residency`, `license-1979`, `first-chinese-american-mayor`, `library-groundbreaking-1995` and `family-physician`)
+  - `src/content/story/zh-hant.md`
+  - the zh-hant block of `src/i18n/ui.ts`
+  - the zh-hant photo captions in `src/data/archive.ts` (copied from the practice site, which he has not read either)
+- Do the privacy review of the family photos (Task 11).
+- Decide whether shengchangmd PR #102 (the library credit on the practice site) should merge. It is open, not merged.
