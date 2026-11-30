@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { isAllowedSave } from '../../scripts/admin/request-guard.mjs'
+import { readFileSync } from 'node:fs'
+import { BadRequest, isAllowedSave, parseJsonBody } from '../../scripts/admin/request-guard.mjs'
 
 // The local archive editor writes a source file when it receives POST
 // /api/save. A web page the editor's owner happens to visit can aim a request
@@ -74,5 +75,24 @@ describe('isAllowedSave', () => {
 
   it('never allows an empty server token to match an empty header', () => {
     expect(isAllowedSave(withHeaders({ 'x-admin-token': '' }), { port: PORT, token: '' })).toBe(false)
+  })
+})
+
+// A malformed save body is the client's error. Before this, JSON.parse threw
+// inside readBody and the server answered 500.
+describe('parseJsonBody', () => {
+  it('parses JSON and treats an empty body as null', () => {
+    expect(parseJsonBody('{"items":[]}')).toEqual({ items: [] })
+    expect(parseJsonBody('')).toBeNull()
+  })
+
+  it('throws BadRequest (answered with 400) on malformed JSON', () => {
+    expect(() => parseJsonBody('{not json')).toThrow(BadRequest)
+  })
+
+  it('is what the server reads bodies with, and BadRequest maps to 400', () => {
+    const server = readFileSync('scripts/admin-server.mjs', 'utf8')
+    expect(server).toMatch(/return parseJsonBody\(/)
+    expect(server).toMatch(/error instanceof BadRequest\)\s*\{\s*return sendJson\(res, 400/)
   })
 })

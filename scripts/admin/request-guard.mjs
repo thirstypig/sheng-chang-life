@@ -64,5 +64,17 @@ export function validateDeleteAssets(value) {
   return value
 }
 
-/** Errors that mean "the request was wrong", not "the server broke". */
+/** Errors that mean "the request was wrong", not "the server broke". The
+ *  server answers them with 400. */
 export class BadRequest extends Error {}
+
+/** A request body as JSON: null when empty, BadRequest when malformed. A bad
+ *  body is the client's error, so it must not surface as a 500. */
+export function parseJsonBody(text) {
+  if (text === '') return null
+  try {
+    return JSON.parse(text)
+  } catch {
+    throw new BadRequest('request body is not valid JSON')
+  }
+}

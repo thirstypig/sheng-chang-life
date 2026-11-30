@@ -22,7 +22,13 @@ import { existsSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
 import { randomBytes } from 'node:crypto'
 import { loadArchive, saveArchive, ValidationError } from './admin/archive-io.mjs'
-import { BadRequest, isAllowedHost, isAllowedSave, validateDeleteAssets } from './admin/request-guard.mjs'
+import {
+  BadRequest,
+  isAllowedHost,
+  isAllowedSave,
+  parseJsonBody,
+  validateDeleteAssets,
+} from './admin/request-guard.mjs'
 
 const PORT = 4170
 // Bound to the loopback address only, never 0.0.0.0. See request-guard.mjs for
@@ -58,7 +64,7 @@ function sendJson(res, status, data) {
 async function readBody(req) {
   const chunks = []
   for await (const chunk of req) chunks.push(chunk)
-  return chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : null
+  return parseJsonBody(Buffer.concat(chunks).toString('utf8'))
 }
 
 const server = createServer(async (req, res) => {
@@ -128,7 +134,9 @@ const server = createServer(async (req, res) => {
 
     res.writeHead(404).end('not found')
   } catch (error) {
-    if (error instanceof ValidationError) return sendJson(res, 400, { error: error.message })
+    if (error instanceof ValidationError || error instanceof BadRequest) {
+      return sendJson(res, 400, { error: error.message })
+    }
     console.error(error)
     sendJson(res, 500, { error: error.message })
   }
