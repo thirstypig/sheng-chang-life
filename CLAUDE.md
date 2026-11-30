@@ -1,0 +1,76 @@
+# CLAUDE.md
+
+## Status file
+
+STATUS.md is read by Jimmy's claude.ai assistant as the source of truth. Whenever a change affects scope, stack, hosting, URLs, shipped features, open bugs, or next phases, update STATUS.md and its Last updated date in the SAME commit.
+
+## Status handoff
+
+At the end of every session where anything changed (code, decisions, or plans), update STATUS.md: bump Last updated, rewrite the TL;DR, move finished items to Shipped recently, and refresh In progress / Next up / Needs Jimmy. Commit it with the session's other changes, on the session's branch, and ship it through the normal pull request (see "Merging" below). Never push to `main` directly: a push to `main` deploys. Never put secrets, API keys, env values, passwords, or client/patient personal details in STATUS.md. Assume this file is public.
+
+## Conventions and traps
+
+- **Archive categories with their own page:** add one line to `categoryPages` in `src/data/archive.ts`. That removes the section from the archive, filters it out of "Recently added", and redirects old `/archive#…` links (items, the category id and `<category>-<decade>s` anchors). Pages render with `src/components/ArchivePage.astro` and `itemsForPage()`. Keep the category in `archiveCategoryOrder`, or the admin editor stops listing it.
+- **One photo on two pages:** list the id in `alsoShownOn`. Never add a per-entry field for this, because the admin editor writes back only `EDITABLE_KEYS` (`scripts/admin/archive-io.mjs`), so the field would vanish on the next save.
+- **Large text:** readers use enlarged text on 320–360px phones. After any layout change, run `npm run build && npm run test:e2e`: `tests/e2e/large-text.spec.ts` covers every page × 4 widths × 3 text sizes, and the navigation and share specs cover the top row and sharing (these replaced the gitignored `.playwright-mcp/*-check.js` scripts on 2026-11-30). The phone menu (`.nav-grid`) and header controls (`.control-button`) are capped at 16px text on purpose, so they stay 3 columns and fit at 1.6×. Sizing them in rem lets them grow with `--type-scale` and overflow at 320–360px.
+- **CSS cascade:** `src/styles/global.css` is unlayered, so it beats Tailwind v4's utilities (which live in a layer) whatever the specificity. A Tailwind class on an element `global.css` also styles, such as `justify-end` on a `.page-nav-button`, silently loses; put that rule in `global.css`. A modifier class such as `.share-button--quiet` has the same specificity as its base rule, so it must come after the base rule and after the base rule's `:hover`.
+- **Sharing a photo:** share buttons send `/photo/<id>/`, built by `photoSharePath()` in `src/data/photo-links.ts`, never `/<page>#<id>`. Messaging apps drop the `#…` part, so every preview would fall back to the generic site card. Those pages forward to the photo and stay noindex and out of the sitemap.
+- **Facts and sources:** a `confirmed` fact's `source` must lead with a document. The press test fails any confirmed source that attributes the claim to a family member ("confirmed by … (son)"); that is the `family` tier. Facts may differ from the family's first account when the family adopts a document instead (as in #70): record the old wording and why in `note`.
+- **Numerology (`src/features/numerology`):** her method has no published source anywhere (searched twice, 2026-11-30), so never fill gaps from other numerology systems. The four rules for combining digits were set by James, not by her slides. Changing a rule means changing its test case and the two worked-example summaries in `numerology.ts`, which tests pin to the reading.
+- **New Chinese characters** need `npm run fonts`, or they render as empty boxes. The font coverage test catches this.
+- Run `npx vitest run` from the repo root, never with `--root /`. When reading results, grep `Test Files` as well as `Tests`, because an import-time failure only shows up in the first line.
+- **Merging:** a bare `gh pr merge N --squash --delete-branch --admin`. Wait for CI on the PR's head SHA before you merge.
+
+## Project
+
+- **Stack:** Astro 7 static site, Tailwind v4, TypeScript, Vitest. Bilingual (English and Traditional Chinese, `/zh-hant/…`). Hosted on GitHub Pages at https://minmeychang.com; `deploy.yml` deploys on push to `main`, and `ci.yml` runs typecheck, tests and build on every PR.
+- **Run the app:** `npm run dev` (port 3170). Built preview: `npm run build && npm run preview`.
+- **Run the tests:** `npx vitest run` (see the trap above about `--root`). Typecheck: `npm run typecheck`. The build runs the postbuild guards (`verify-css`, `verify-no-notes`).
+- **Browser tests:** `npm run build && npm run test:e2e` (Playwright, Chromium and WebKit, `tests/e2e/*.spec.ts` plus `src/features/**/*.spec.ts`, config in `playwright.config.ts`). It starts the preview server itself. CI runs it on every PR. Vitest picks up only `*.test.ts`, so the two runners stay separate. Known traps (preview port, hash-only navigation, scroll-landing checks, WebKit clipboard): `docs/solutions/test-failures/playwright-e2e-traps.md`.
+- **Where things live:** pages in `src/pages` (and `src/pages/zh-hant`), the page list in `src/i18n/routes.ts`, UI strings in `src/i18n/ui.ts`, content data in `src/data/*.ts`, components in `src/components`, tests in `tests/`. Feature folders (`src/features/<name>/`, so far only `numerology`) hold their own logic, component, `*.test.ts` and `*.spec.ts`; import them only through their `index.ts`.
+
+## Communication rules
+
+- End every task with a summary of 5 lines or fewer: what changed, what was tested and how, what is NOT tested, risks, and decisions needed from me.
+- Don't dump long logs or full files unless I ask.
+- When you need my input, ALWAYS use the AskUserQuestion tool. Never ask open-ended questions in chat.
+- Before any non-trivial change, state your assumptions in one line. Ask first if a wrong guess would waste real time.
+- Start bigger tasks in plan mode.
+
+## Testing rules
+
+- Before building a feature, turn each acceptance criterion in the spec into a test, and show me the test list first.
+- Tests must fail before the feature exists and pass after it's built.
+- Never edit a test just to make it pass without telling me why.
+- Every feature needs a Playwright end-to-end test for its main user flow. *Specs go in `tests/e2e/`. For anything that waits on scrolling, poll the condition (`expect.poll`); fixed waits and `toBeInViewport` were both flaky here.*
+- Run the full test suite and show me the results before saying a task is done.
+
+## Architecture rules
+
+- Each feature lives in its own folder (e.g. /features/<name>) with its own UI, logic, data access, and tests.
+- Never import from another feature's internals, only from its public index file.
+- Shared code goes in /shared.
+- Ask me before changing anything outside the current feature.
+- New features get a new module, not more code added to an existing one.
+
+*How these apply here (2026-11-30). The existing code is NOT organized this way yet, and the migration is only a plan (`docs/setup-plan.md`). Three things in this repo constrain it:*
+- *Astro routes must stay in `src/pages/`. A feature's page files stay there as thin wrappers that import from the feature folder.*
+- *The font build and its coverage test share one list of folders to scan for Chinese characters (`scripts/font-scan.mjs`, which already includes `src/features` and `src/shared`). Any other new source folder must be added there, or its Chinese text renders as empty boxes while every test still passes.*
+- *Updating `STATUS.md`, `routes.ts` and `ui.ts` for a new page is expected, not "outside the feature". Say so in the summary rather than asking each time.*
+
+## Workflow rules
+
+- Commit after every working step with a clear message.
+- Before finishing, list the files you touched and what else could be affected.
+- Never put secrets in code. Use .env, and make sure it's in .gitignore.
+- Add logging to new features. *This is a static site with no server: logging means clear messages from build scripts, plus the CI logs. No third-party tracking on the page without asking me (see `docs/setup-plan.md`).*
+- Read /docs/decisions.md before changing architecture, and add a line for each new decision.
+
+## Second-opinion review
+
+- When I ask for a review, review as if you didn't write the code. Report only bugs, security holes, or data-loss risks, each tied to a spec requirement or a failing test. No style nitpicks.
+- External reviewers (like Codex) are read-only. Only Claude Code edits code.
+
+## Lessons learned
+
+- (add one line each time you make a mistake I have to correct)

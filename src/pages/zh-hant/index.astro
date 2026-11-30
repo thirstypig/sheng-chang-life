@@ -1,0 +1,10 @@
+---
+import Page from '../../layouts/Page.astro'
+import Home from '../../components/Home.astro'
+
+const locale = 'zh-hant' as const
+---
+
+<Page locale={locale} current="home">
+  <Home locale={locale} />
+</Page>

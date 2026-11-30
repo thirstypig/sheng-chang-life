@@ -1,7 +1,53 @@
-.DS_Store
-node_modules/
+# build output
 dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# original photographs and scanned documents — NEVER commit
+# This repo is public. Originals include full-resolution personal photographs
+# and scanned documents (award letters, appointment letters) that may carry
+# home addresses, signatures and phone numbers. Only derived, reviewed,
+# web-sized assets in public/ are committed.
+src-photos/
+src-documents/
+
+# Drafted claims she has not yet reviewed, plus working notes.
+# The noindex gate covers the rendered site; it does NOT cover this repo,
+# which GitHub serves and indexes publicly. Keep unreviewed assertions about
+# a living private person out of version control until she confirms them.
+src/data/facts.pending.ts
+
+# environment
 .env
-.env.*
+.env.production
+
+# macOS
+.DS_Store
+
+# Interview notes and question sheets — unreviewed material about a living
+# private person. Same reasoning as facts.pending.ts: this repo is public.
+docs/interview/
+
+# Source fonts. 7.9MB; the generated subset in public/fonts is committed instead.
+src-fonts/
+
+# Third-party logos, downloaded for evaluation only. NOT for publication
+# without written permission from each mark holder. See docs/interview.
+src-logos/
+
+# Cross-project port registry: kept on disk, never published (names private projects).
+# Synced from ~/Projects/MASTER-PORTS.md by ~/Projects/sync-master-ports.sh.
+MASTER-PORTS.md
+
+# Screenshots and logs from Playwright browser checks — local only.
+.playwright-mcp/
+
+# Playwright test output
+playwright-report/
+test-results/
+
+# this build process (ledger) and git worktrees — never commit
 .worktrees/
 .superpowers/

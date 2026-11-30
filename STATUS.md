@@ -1,0 +1,66 @@
+# STATUS — minmeychang
+Last updated: 2026-11-30
+TL;DR: The family's bilingual site for Min Mey Chang is live with ten pages; browser tests now run on every pull request in Chrome's and Safari's engines, and Numerology has moved into its own feature folder. Next is having the family confirm the Numerology reader's combining rules.
+
+## What it is
+A static bilingual (English / Traditional Chinese) site honoring Min Mey Chang, an educator, community leader and cultural advocate in Arcadia, California, published by her family.
+- Ten pages per locale: home, story, timeline, service, talks, numerology, school, Hsi Lai, calligraphy, archive, at full English/Chinese parity. Chinese held to Taiwan usage (正體字, formal written register).
+- Every fact must come from a family-provided source, never from memory; unconfirmed facts stay in a gitignored pending file.
+- Archive: 144 entries in `archive.ts`. The archive page shows 108 (95 photos, 13 documents) in three categories, by decade. The Arcadia Chinese School (23 items, plus the Lunar New Year 福 photo shown there too), Hsi Lai Temple & Buddha's Light (10 photos) and Calligraphy (3 photos) have their own pages.
+
+## Stack & hosting
+- Astro 7 + Tailwind v4, `@astrojs/sitemap` (en / zh-hant i18n), TypeScript, Vitest, Playwright (Chromium and WebKit).
+- Postbuild guards: `verify-css.mjs`, `verify-no-notes.mjs`. Asset scripts for fonts, thumbnails, icons, scans. Local archive editor (`npm run admin`); dev port 3170.
+- GitHub Pages via `deploy.yml` (typecheck, test, build, deploy on push to `main`); `ci.yml` runs the same checks on pull requests, plus 50 Playwright end-to-end tests, each run in Chromium and WebKit (`npm run test:e2e`).
+- DNS at Squarespace, apex A records. Search indexing ON (`ALLOW_INDEXING: 'true'`).
+
+## URLs
+- Live: https://minmeychang.com
+- Repo: https://github.com/thirstypig/minmeychang
+
+## Shipped recently
+- 2026-11-30: STATUS handoff (PR #77): this file's layout, a CLAUDE.md rule to update it every session through a PR, and a `/status` command. Playwright traps written up in `docs/solutions/test-failures/playwright-e2e-traps.md`.
+- 2026-11-30: Browser tests in Safari's engine too (PR #78): the 50 browser tests also run in WebKit, the engine behind Safari on iPhones and iPads, on every PR. All pass.
+- 2026-11-30: Numerology as the first feature folder (PR #76): its rules, page component, unit tests and browser tests now live together in `src/features/numerology`, used only through its `index.ts`, with a test enforcing that boundary. The Chinese font's scan list is now one shared file that covers feature folders. Nothing visible changed.
+- 2026-11-30: Browser tests in CI (PR #75): 50 Playwright tests on every PR covering no sideways scroll at large text on phones, the menu, previous/next and language switch, sharing and photo preview links, the photo viewer and old archive links, and the Numerology reader. They replace three hand-run scripts; each was proven to fail by breaking the site on purpose.
+- 2026-11-30: Project playbook (PR #74): CLAUDE.md gained communication, testing, architecture and workflow rules; `docs/decisions.md`, `docs/specs/_template.md` and `docs/setup-plan.md` added.
+- 2026-11-30: Numerology worked examples (PR #73): a license plate (33700) and a house number (1405), each read digit by digit by the reader's own rules, plus Chinese wording fixes. A second search again found no published source or video matching her method, so none is cited.
+- 2026-11-30: Numerology page (PR #72): tenth page, /numerology, 號碼學, from the slides of her talk (English and Chinese versions supplied by James). Digits on a drawn hand, each digit's meaning, first-digit meanings, doubles, and a reader that applies her rules on the page and sends nothing. A separately labeled background section covers common Chinese number customs, with sources, and notes where her reading differs.
+- 2026-11-23: James's rulings on search findings: Council of Chinese Schools VP/treasurer 1984–85 and president 1985–86; Arcadia Chinese School founded 1981 (was 1982); Arcadia Chinese Association co-founding (1982) confirmed by its yearbook; new timeline entry for her April 1995 Arcadia school board run.
+- 2026-11-23: Six more coverage pages that name her, linked under Talks; Merit Times date corrected to 2023-04-02.
+- 2026-11-23: Photo share links get their own preview page (`/photo/<id>/`, noindex, out of the sitemap), since messaging apps drop the `#` part. WeChat largely ignores preview tags.
+- 2026-11-23: Design-review fixes: smaller phone menu, bigger bordered header buttons, previous/next page buttons, decade jumps, lightbox fixes.
+- 2026-11-23: Arcadia Chinese School and Hsi Lai Temple & Buddha's Light pages split out of the archive; four more photos moved to the School page; one photo shown on two pages (`alsoShownOn`). Old links redirect.
+
+## In progress
+- Nothing open.
+- `docs/setup-plan.md`: testing plan and module-isolation pilot done; the rest of the feature-folder migration waits until a page is reworked.
+
+## Open issues / blockers
+- The Chinese copy has never been read end to end by a native speaker. It is the locale most of her community will read.
+- Six questions still open in the gitignored pending-facts file: mostly years, plus one consent question.
+- She is hard to find in web search. The Arcadia Public Library's newspaper index is the richest remaining source, and only a real browser can read it.
+- The 1995 school board line states the run, not the result (she was not elected). Saying so is the family's call.
+
+## Next up
+1. Numerology: the family confirms the four combining rules (in the Numerology data file) against how she actually reads numbers; each rule is one test case.
+2. Numerology design review (2026-11-30), James's pick. Top three: a "Read your own number" button under the intro, since the reader sits about 13 phone screens down; a short summary at the top of each reading instead of repeated full cards; and lining figures, so 0 can't be mistaken for the letter o.
+3. Design-review suggestions from the 2026-11-23 handoff, James's pick: a labeled Close button in the photo viewer, and capping "Share this page" at 16px like the other header buttons.
+4. A native speaker's read of the Chinese copy (declined for now by James, 2026-11-23).
+
+## Recent decisions
+- 2026-11-30: Numerology page shows her method only, with general number customs in a separate background section. Why: no published source matches her method. The combining rules were set by James because her slides don't give them.
+- 2026-11-30: Migrate only Numerology to a feature folder, as a pilot. Why: a full migration costs more than it returns on a 10-page, one-maintainer site.
+- 2026-11-23: Arcadia Chinese School founded 1981, not 1982. Why: a language-center directory gave 1981 and James ruled on it.
+- 2026-11-23: Phone menu and header controls capped at 16px text (page content still grows). Why: at large text the menu filled the first screen.
+- 2026-11-23: Story pages say supervisor for the Los Angeles association (洛杉磯協會督導). Why: matches the sourced fact.
+- 2026-11-23: Archive's School and Buddha's Light sections became their own pages. Why: James's call; "Temple Supporters" confirmed to mean BLIA's Arcadia chapter.
+- 2026-11-22: The two calligraphy exhibition photos stay in the archive. Why: James says they are not from her calligraphy sessions.
+- 2026-11-08: CI gates every pull request, not just the deploy. Why: so a regression shows on the PR that caused it instead of breaking the deploy after merge (`ci.yml`, #46).
+- 2026-09-12: `PORTS.md` retired; `MASTER-PORTS.md` no longer published. Why: the port registry names private projects, and this repo is public (`.gitignore`).
+
+## Needs Jimmy
+- Confirm (with the family) the Numerology reader's four combining rules.
+- Decide whether the 1995 school board line should say she was not elected.
+- Answer the six open questions in the pending-facts file, including the consent question.
+- Pick which design-review suggestions to do: Numerology (2026-11-30, 10 items) and the 2026-11-23 handoff.
