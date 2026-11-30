@@ -95,11 +95,11 @@ function renderedChinese(): Str[] {
     add('timeline', `timeline '${e.id}' year`, e.yearDisplay?.zhHant)
   }
   // The Story is per-locale Markdown (src/content/story), one string per
-  // paragraph, frontmatter dropped.
+  // paragraph, frontmatter dropped, Markdown links reduced to their visible text.
   const story = readFileSync('src/content/story/zh-hant.md', 'utf8').replace(/^---[\s\S]*?---/, '')
   story
     .split(/\n\s*\n/)
-    .map((p) => p.replace(/<[^>]+>/g, '').replace(/\s*\n\s*/g, ' ').trim())
+    .map((p) => p.replace(/<[^>]+>/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s*\n\s*/g, ' ').trim())
     .filter(Boolean)
     .forEach((p, n) => add('story', `story '${n + 1}'`, p))
   for (const [key, value] of Object.entries(ui['zh-hant'])) {

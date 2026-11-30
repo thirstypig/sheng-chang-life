@@ -66,8 +66,16 @@ describe('Story', () => {
 
   it('links nowhere it must not', () => {
     for (const text of [en, zh]) {
-      expect(text).not.toMatch(/minmeychang\.com/)
       expect(text).not.toMatch(/arcadiahistory\.andornot\.net\/(?!en\/permalink\/)/)
     }
+  })
+
+  // The one outbound link to his wife's site: her name in the 1982 sentence,
+  // locale-correct, and nowhere else.
+  it('story links minmeychang.com in both locales', () => {
+    expect(en).toContain('[Min Mey Chang](https://minmeychang.com/)')
+    expect(zh).toContain('[張馬敏妹](https://minmeychang.com/zh-hant/)')
+    expect(en.match(/minmeychang\.com/g)).toHaveLength(1)
+    expect(zh.match(/minmeychang\.com/g)).toHaveLength(1)
   })
 })

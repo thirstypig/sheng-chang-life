@@ -7,7 +7,7 @@ locale: zh-hant
 
 1979 年，他取得加州醫師執照。
 
-1982 年，他與夫人張馬敏妹共同創辦 Arcadia Chinese Association。
+1982 年，他與夫人[張馬敏妹](https://minmeychang.com/zh-hant/)共同創辦 Arcadia Chinese Association。
 
 1994 年，他成為 Arcadia 市議會首位華裔議員，並曾任兩屆 Arcadia 市議員（1994 至 1998 年、2000 至 2004 年）。1995 年 Arcadia 公共圖書館整修擴建動土典禮的看板上，列出他為市議員之一。
 
