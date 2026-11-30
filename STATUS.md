@@ -1,6 +1,6 @@
 # STATUS — sheng-chang-life
 Last updated: 2026-11-30
-TL;DR: Phase A is built and waiting in draft PR #1 for review. Merging it deploys six pages per locale (Home, Story, Timeline, Recognition, Videos, and a gated Family page), his seal and favicon, twelve sourced facts, and a practice link with phone on every page. Search indexing stays off. The Chinese copy has not had a fluent read, so zh-hant is marked unreviewed.
+TL;DR: Phase A is built and waiting in PR #1 for review. Merging it deploys six pages per locale (Home, Story, Timeline, Recognition, Videos, and a gated Family page), his seal and favicon, twelve sourced facts, and a practice link with phone on every page. Search indexing stays off. The Chinese copy has not had a fluent read, so zh-hant is marked unreviewed.
 
 ## What it is
 A static bilingual (English / Traditional Chinese) personal site for Sheng Chang (張勝雄), published by his family at life.shengchangmd.com. It is a sibling of the practice site shengchangmd.com and of minmeychang.com, built on the same engine.
