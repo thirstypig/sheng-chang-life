@@ -25,9 +25,12 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, readdirSync, rmSync, existsSync } from 'node:fs'
 import { join, extname, basename } from 'node:path'
 import { tmpdir } from 'node:os'
+import { BLOCKED } from './blocked-photos.mjs'
 
-const IN_DIR = 'src-photos/incoming'
-const OUT_DIR = 'public/archive'
+// The env overrides exist so tests can point the script at a temp dir; the
+// defaults are the real locations.
+const IN_DIR = process.env.INGEST_IN_DIR || 'src-photos/incoming'
+const OUT_DIR = process.env.INGEST_OUT_DIR || 'public/archive'
 const MAX_WIDTH = 1600
 
 const RASTER = new Set(['.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff'])
@@ -37,6 +40,24 @@ if (!existsSync(IN_DIR)) {
   mkdirSync(IN_DIR, { recursive: true })
   console.log(`ingest-photos: created ${IN_DIR}. Drop photographs in and re-run.`)
   process.exit(0)
+}
+
+// REFUSE BLOCKED PHOTOS FIRST, before the output dir exists or any file is
+// decoded. Matching is on the filename stem, case-insensitively, ignoring the
+// extension: a blocked HEIC re-saved as .jpg is the same photograph. The
+// cost is a harmless false positive if an unrelated file shares a stem; a
+// refusal is cheap and a leak is not. Every entry is checked, not only images.
+const stem = (name) => basename(name, extname(name)).toLowerCase()
+const blockedStems = new Map(BLOCKED.map((b) => [stem(b), b]))
+const blockedHits = readdirSync(IN_DIR).filter((f) => blockedStems.has(stem(f)))
+if (blockedHits.length > 0) {
+  console.error(
+    `ingest-photos: REFUSED. ${blockedHits.length} input(s) are on the BLOCKED list ` +
+      `(scripts/blocked-photos.mjs); nothing was processed:\n` +
+      blockedHits.map((f) => `  ${f}  (blocked as ${blockedStems.get(stem(f))})`).join('\n') +
+      `\nRemove them from ${IN_DIR}. Never delete a BLOCKED entry without a fresh privacy review.`
+  )
+  process.exit(1)
 }
 
 mkdirSync(OUT_DIR, { recursive: true })
