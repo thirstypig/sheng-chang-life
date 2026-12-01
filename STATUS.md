@@ -23,6 +23,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - Repo: https://github.com/thirstypig/sheng-chang-life
 
 ## Shipped recently
+- 2026-12-01: `main` is protected by a GitHub ruleset: a pull request with a green `check` is required, force-pushes and deletion are blocked, and no one can bypass it, admins included.
 - 2026-12-01: The browser tests now gate every deploy, not only pull requests: `deploy.yml` runs them after the build and before the site is uploaded, as the practice site's has since its PR #104.
 - 2026-11-30: Rendered-contrast browser tests: every route, both languages, both themes, at rest and on hover (48 tests, each in Chromium and WebKit). All pass on the current site. They were proven to fail by dimming a dark-mode token, by a hover-only rule, and by putting the wrong token on the theme toggle's fill. Ported from the shengchangmd testing pilot (PR #104), whose version of this check found a real dark-mode contrast bug.
 - 2026-11-30: Phase A merged (PR #1) and deployed. minmeychang.com's Story now links here (minmeychang PR #83); the practice site's About page links here and its civic history, photos and videos moved here (shengchangmd PR #103).
@@ -52,6 +53,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 2. Dr. Chang's read of the Chinese, then decide `reviewed['zh-hant']`.
 
 ## Recent decisions
+- 2026-12-01: Branch protection on `main` has no bypass, not even for admins. Why: agents act through the owner's GitHub account, so an admin bypass would let them push to `main` too. Emergency path: switch the ruleset off in Settings → Rules.
 - 2026-11-30: zh-hant is marked unreviewed. Why: the Chinese has not had a fluent read, and indexing it first would make corrections slow to reach Google.
 - 2026-11-30: The family-physician fact carries no year. Why: the practice site's 1978 certification year came from its first scaffold and was never re-supplied.
 - 2026-11-30: The family gallery is gated by one flag. Why: one constant drives every exclusion, so none can be forgotten when it flips.
