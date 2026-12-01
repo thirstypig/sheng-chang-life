@@ -109,6 +109,33 @@ export const confirmedFacts: Fact[] = [
     note: 'Yearbook quotations copied from minmeychang\'s facts.ts; the PDF was not re-read in this session. minmeychang notes a "38th Annual Gala" in Feb 2021 that would imply 1983, and goes with 1982; so does this site. Her Chinese name 張馬敏妹 is from minmeychang (family-confirmed) and the yearbook; 夫人 follows shengchangmd\'s zh-hant About page. The owner\'s bio also says he was founding president 1982–1990; that is not part of this fact.',
   },
   {
+    id: 'aca-founding-president',
+    en: "Served as the Arcadia Chinese Association's founding president from 1982 to 1990.",
+    zhHant: '1982 年至 1990 年擔任 Arcadia Chinese Association 創會會長。',
+    status: 'family',
+    source:
+      'Stated by the family: the biography text James Chang supplied to shengchangmd.com on 2026-08-06 (shengchangmd commit 0ceaf6b), live on its About page in all three locales from 2026-08-07 until 2026-11-30.',
+    note: 'No document corroborates the presidency or its end year; aca-founded-1982 rests on the yearbook, this does not. Chinese copied from shengchangmd\'s zh-hant About page ("他自 1982 年至 1990 年擔任創會會長"). Moved here when that page was slimmed (shengchangmd PR #103).',
+  },
+  {
+    id: 'library-renovation-role',
+    en: 'During his years on the council, he was influential in the renovation of the Arcadia Public Library.',
+    zhHant: '在市議會任職期間，他對 Arcadia 公共圖書館的整修扮演了重要角色。',
+    status: 'family',
+    source:
+      'Stated by the family: the biography James Chang supplied to shengchangmd.com on 2026-08-05 (shengchangmd commit 4782cb5), live on its About page from then until 2026-11-30.',
+    note: 'A characterization, not a record: the documented fact is library-groundbreaking-1995 (the sign lists him as a council member). Do not strengthen it (e.g. "led" or "secured funding"). Wording and Chinese copied from shengchangmd\'s About pages. Moved here in shengchangmd PR #103\'s follow-up.',
+  },
+  {
+    id: 'police-hq-support',
+    en: 'During his years on the council, he was a strong supporter of the new Arcadia police headquarters.',
+    zhHant: '在市議會任職期間，他大力支持新建的 Arcadia 警察總部。',
+    status: 'family',
+    source:
+      'Stated by the family: the biography James Chang supplied to shengchangmd.com on 2026-08-05 (shengchangmd commit 4782cb5), live on its About page from then until 2026-11-30.',
+    note: 'A characterization, not a record. The police HQ groundbreaking photo is in the archive, but its caption is the only text and does not state his role. Wording and Chinese copied from shengchangmd\'s About pages.',
+  },
+  {
     id: 'council-terms',
     en: 'Served two terms on the Arcadia City Council, 1994–98 and 2000–04.',
     zhHant: '曾任兩屆 Arcadia 市議員（1994 至 1998 年、2000 至 2004 年）。',

@@ -13,12 +13,14 @@ He practices family medicine in San Gabriel, California, and is board-certified
 by the American Board of Family Medicine.
 
 In 1982 he and his wife, [Min Mey Chang](https://minmeychang.com/), co-founded the Arcadia Chinese
-Association.
+Association, and he served as its founding president from 1982 to 1990.
 
 In 1994 he became the first Chinese-American to serve on the Arcadia City
 Council. He served two terms, 1994–98 and 2000–04. The sign at the 1995
 groundbreaking for the Arcadia Public Library renovation and addition lists him
-as a City Council member.
+as a City Council member. During his years on the council, he was influential
+in the renovation of the Arcadia Public Library and a strong supporter of the new
+Arcadia police headquarters.
 
 From April to July 2003, Arcadia's centennial year, he served as rotating
 mayor, and he was honored as Arcadia's first Chinese-American mayor.

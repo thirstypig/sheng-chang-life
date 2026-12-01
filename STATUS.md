@@ -1,6 +1,6 @@
 # STATUS — sheng-chang-life
 Last updated: 2026-11-30
-TL;DR: Phase A is built and waiting in PR #1 for review. Merging it deploys six pages per locale (Home, Story, Timeline, Recognition, Videos, and a gated Family page), his seal and favicon, twelve sourced facts, and a practice link with phone on every page. Search indexing stays off. The Chinese copy has not had a fluent read, so zh-hant is marked unreviewed.
+TL;DR: Phase A is live at life.shengchangmd.com (PR #1, merged 2026-11-30): six pages per locale (Home, Story, Timeline, Recognition, Videos, and a gated Family page), his seal and favicon, fifteen facts (twelve documented, three from the family's biography), and a practice link with phone on every page. Search indexing stays off. The Chinese copy has not had a fluent read, so zh-hant is marked unreviewed.
 
 ## What it is
 A static bilingual (English / Traditional Chinese) personal site for Sheng Chang (張勝雄), published by his family at life.shengchangmd.com. It is a sibling of the practice site shengchangmd.com and of minmeychang.com, built on the same engine.
@@ -8,7 +8,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - Home shows three headline figures (1982, 1994, 2003) labeled with their facts' own text. Story is short per-locale Markdown built only from the facts. Timeline lists ten entries that point at fact ids and render the fact's own text.
 - Recognition shows 22 photographs in a lightbox. The three Arcadia History Collection photographs carry the library's credit. Videos shows the two 2026 gala videos as thumbnail links.
 - Family holds 83 numbered, uncaptioned photos, gated by `FAMILY_PUBLIC = false` in `src/data/flags.ts`: noindex, not in the nav, not in the sitemap, no `/photo/<id>/` share pages.
-- `src/data/facts.ts` holds twelve confirmed facts: name, education, residency, license, family physician and board certification, the Arcadia Chinese Association, council terms, the two "first Chinese-American" records, the 2003 mayoralty, the 1995 library groundbreaking, and the 2026 Historymakers award.
+- `src/data/facts.ts` holds twelve confirmed facts and three family-tier ones (ACA founding president 1982–1990, influential in the library renovation, strong supporter of the new police headquarters). The confirmed ones: name, education, residency, license, family physician and board certification, the Arcadia Chinese Association, council terms, the two "first Chinese-American" records, the 2003 mayoralty, the 1995 library groundbreaking, and the 2026 Historymakers award.
 - Every page's footer links to the practice site and shows the practice phone as a `tel:` link. The Story links to minmeychang.com.
 
 ## Stack & hosting
@@ -19,11 +19,12 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - Search indexing OFF: `ALLOW_INDEXING: 'false'` in both workflows, and robots.txt says `Disallow: /`.
 
 ## URLs
-- Live: https://life.shengchangmd.com (still the placeholder page until PR #1 merges)
+- Live: https://life.shengchangmd.com (noindex until Task 11)
 - Repo: https://github.com/thirstypig/sheng-chang-life
-- PR: https://github.com/thirstypig/sheng-chang-life/pull/1 (ready for review)
 
 ## Shipped recently
+- 2026-11-30: Phase A merged (PR #1) and deployed. minmeychang.com's Story now links here (minmeychang PR #83); the practice site's About page links here and its civic history, photos and videos moved here (shengchangmd PR #103).
+- 2026-11-30: Three claims from the family's biography moved here from the practice site's About page (slimmed in shengchangmd PR #103): ACA founding president 1982–1990, influential in the library renovation, strong supporter of the new police headquarters. They are 'family' tier, not 'confirmed', because no document corroborates them. Chinese copied verbatim from the practice site; font subset rebuilt for the new characters.
 - 2026-11-30: The practice site now carries the same Arcadia library credit (shengchangmd PR #102, merged).
 - 2026-11-30: Final review fixes on PR #1. Added a test that fails on any lat/lon pair in a tracked text file. Added the family-physician fact to the Story. Marked zh-hant unreviewed and kept unreviewed pages out of the sitemap. Widened the wording guards to every rendered string. Removed dead code carried from minmeychang. The admin editor now answers a malformed save with 400.
 - 2026-11-30: Task 8, site-wide guards. Every page links to shengchangmd.com and shows the practice phone. Built-output tests cover the practice link, Arcadia search links, the family gate and the seal label. Playwright covers the language round trip, theme, lightbox, share URL, and overflow at 320/390px at 1.6x.
@@ -36,7 +37,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - 2026-11-30: Repo created as a stripped copy of minmeychang (source commit cce254f).
 
 ## In progress
-- PR #1 (`feat/build-site`, Phase A) is waiting for Jimmy's review and merge.
+- Nothing in flight beyond this PR.
 
 ## Open issues / blockers
 - The zh-hant copy has not had a fluent read. Several Chinese sentence frames were written new.
@@ -46,8 +47,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 
 ## Next up
 1. Task 11: privacy review of the family gallery, then flip `FAMILY_PUBLIC`, decide `reviewed['zh-hant']`, and turn indexing on.
-2. Task 12: a reciprocal link from minmeychang.com, and re-point its citation to this site.
-3. Task 13: slim the practice site's About page so the civic history lives here.
+2. Dr. Chang's read of the Chinese, then decide `reviewed['zh-hant']`.
 
 ## Recent decisions
 - 2026-11-30: zh-hant is marked unreviewed. Why: the Chinese has not had a fluent read, and indexing it first would make corrections slow to reach Google.
@@ -58,7 +58,6 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - 2026-11-30: The Ph.D. is omitted from this site. Why: nothing corroborates it.
 
 ## Needs Jimmy
-- Review and merge PR #1.
 - Arrange Dr. Chang's read of the Chinese written for this site:
   - the `zhHant` fields in `src/data/facts.ts` (the new frames are noted in `alabama-residency`, `license-1979`, `first-chinese-american-mayor`, `library-groundbreaking-1995` and `family-physician`)
   - `src/content/story/zh-hant.md`
