@@ -1,5 +1,5 @@
 # STATUS — sheng-chang-life
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 TL;DR: Phase A is live at life.shengchangmd.com (PR #1, merged 2026-11-30): six pages per locale (Home, Story, Timeline, Recognition, Videos, and a gated Family page), his seal and favicon, fifteen facts (twelve documented, three from the family's biography), and a practice link with phone on every page. Search indexing stays off. The Chinese copy has not had a fluent read, so zh-hant is marked unreviewed.
 
 ## What it is
@@ -15,7 +15,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - Astro 7 + Tailwind v4, `@astrojs/sitemap`, TypeScript, Vitest, Playwright (Chromium and WebKit).
 - Postbuild guards: `verify-css.mjs` and `verify-no-notes.mjs`. Tests that read the built HTML run again after the build with `REQUIRE_DIST=1`.
 - Photo ingest strips metadata and refuses the practice site's BLOCKED files. The local archive editor (`npm run admin`) has CSRF/DNS-rebinding guards and validates input before writing.
-- GitHub Pages via `deploy.yml` on push to `main`. `ci.yml` runs typecheck, tests, build, build-output tests and Playwright on pull requests.
+- GitHub Pages via `deploy.yml` on push to `main`. Both `deploy.yml` and `ci.yml` (on pull requests) run typecheck, tests, build, build-output tests and Playwright; a red test stops the deploy.
 - Search indexing OFF: `ALLOW_INDEXING: 'false'` in both workflows, and robots.txt says `Disallow: /`.
 
 ## URLs
@@ -23,6 +23,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - Repo: https://github.com/thirstypig/sheng-chang-life
 
 ## Shipped recently
+- 2026-12-01: The browser tests now gate every deploy, not only pull requests: `deploy.yml` runs them after the build and before the site is uploaded, as the practice site's has since its PR #104.
 - 2026-11-30: Rendered-contrast browser tests: every route, both languages, both themes, at rest and on hover (48 tests, each in Chromium and WebKit). All pass on the current site. They were proven to fail by dimming a dark-mode token, by a hover-only rule, and by putting the wrong token on the theme toggle's fill. Ported from the shengchangmd testing pilot (PR #104), whose version of this check found a real dark-mode contrast bug.
 - 2026-11-30: Phase A merged (PR #1) and deployed. minmeychang.com's Story now links here (minmeychang PR #83); the practice site's About page links here and its civic history, photos and videos moved here (shengchangmd PR #103).
 - 2026-11-30: Three claims from the family's biography moved here from the practice site's About page (slimmed in shengchangmd PR #103): ACA founding president 1982–1990, influential in the library renovation, strong supporter of the new police headquarters. They are 'family' tier, not 'confirmed', because no document corroborates them. Chinese copied verbatim from the practice site; font subset rebuilt for the new characters.

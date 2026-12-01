@@ -42,7 +42,7 @@ This is the personal site for Sheng Chang (張勝雄), published by his family. 
 
 ## Project
 
-- **Stack:** Astro 7 static site, Tailwind v4, TypeScript, Vitest. Bilingual (English and Traditional Chinese, `/zh-hant/…`). Hosted on GitHub Pages at https://life.shengchangmd.com; `deploy.yml` deploys on push to `main`, and `ci.yml` runs typecheck, tests, build and Playwright on every PR.
+- **Stack:** Astro 7 static site, Tailwind v4, TypeScript, Vitest. Bilingual (English and Traditional Chinese, `/zh-hant/…`). Hosted on GitHub Pages at https://life.shengchangmd.com; `deploy.yml` deploys on push to `main` after typecheck, tests, build, build-output tests and Playwright pass, and `ci.yml` runs the same checks on every PR.
 - **Run the app:** `npm run dev` (port 3180). Built preview: `npm run build && npm run preview`.
 - **Run the tests:** `npx vitest run`. Typecheck: `npm run typecheck`. The build runs the postbuild guards (`verify-css`, `verify-no-notes`).
 - **Browser tests:** `npm run build && npm run test:e2e` (Playwright, Chromium and WebKit, `tests/e2e/*.spec.ts`, config in `playwright.config.ts`). It starts the preview server itself. Known traps: `docs/solutions/test-failures/playwright-e2e-traps.md`.
