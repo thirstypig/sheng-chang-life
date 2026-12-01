@@ -1,0 +1,12 @@
+---
+import PhotoForward from '../../components/PhotoForward.astro'
+import { sharePathParams } from '../../data/photo-links'
+
+export function getStaticPaths() {
+  return sharePathParams()
+}
+
+const { item } = Astro.props
+---
+
+<PhotoForward locale="en" item={item} />

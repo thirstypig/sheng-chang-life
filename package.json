@@ -1,0 +1,35 @@
+{
+  "name": "sheng-chang-life",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --port 3180",
+    "start": "astro dev --port 3180",
+    "build": "astro build",
+    "postbuild": "node scripts/verify-css.mjs && node scripts/verify-no-notes.mjs",
+    "preview": "astro preview --port 3180",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "fonts": "node scripts/build-font.mjs",
+    "photos": "node scripts/ingest-photos.mjs",
+    "thumbs": "node scripts/build-thumbs.mjs",
+    "admin": "node scripts/admin-server.mjs",
+    "simplified-table": "node scripts/build-simplified-table.mjs",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.1.6",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@playwright/test": "^1.65.1",
+    "subset-font": "^2.5.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.10"
+  }
+}

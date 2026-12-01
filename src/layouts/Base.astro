@@ -1,0 +1,200 @@
+---
+import '../styles/global.css'
+import TopBar from '../components/TopBar.astro'
+import StructuredData from '../components/StructuredData.astro'
+import NameSeal from '../components/NameSeal.astro'
+import PracticeLink from '../components/PracticeLink.astro'
+import {
+  type Locale,
+  getTranslation,
+  bilingualSiteName,
+  htmlLang,
+  alternatePath,
+  reviewed,
+} from '../i18n/ui'
+import { type RouteId } from '../i18n/routes'
+import { isGatedRoute } from '../data/flags'
+
+// Touch icons, the web manifest and the share image are not shipped yet (no
+// source artwork); the site ships none rather than another person's.
+
+interface Props {
+  locale: Locale
+  current: RouteId
+  title?: string
+  description?: string
+}
+
+const { locale, current, title, description } = Astro.props
+
+const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(locale, key)
+
+const pageTitle = title ?? t('siteName')
+const pageDescription = description ?? t('siteTagline')
+
+const path = Astro.url.pathname
+const otherLocale: Locale = locale === 'en' ? 'zh-hant' : 'en'
+const otherPath = alternatePath(locale, path)
+
+const canonical = new URL(path, Astro.site)
+const enHref = new URL(locale === 'en' ? path : otherPath, Astro.site)
+const zhHref = new URL(locale === 'en' ? otherPath : path, Astro.site)
+
+// Crawlers are blocked unless explicitly allowed AND this locale's copy has
+// been reviewed by a fluent reader. Both conditions, not either.
+const allowIndexing = process.env.ALLOW_INDEXING === 'true'
+// A gated page (family, until FAMILY_PUBLIC in src/data/flags.ts) is noindex
+// whatever the two conditions above say.
+const gated = isGatedRoute(current)
+const indexable = allowIndexing && reviewed[locale] && !gated
+---
+
+<!doctype html>
+<html lang={htmlLang[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="en" href={enHref.href} />
+    <link rel="alternate" hreflang="zh-Hant" href={zhHref.href} />
+    <link rel="alternate" hreflang="x-default" href={enHref.href} />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    {
+      indexable && (
+        <meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1"
+        />
+      )
+    }
+    <StructuredData locale={locale} canonical={canonical.href} />
+
+    {/* The favicon cannot take a CSS variable the way the seal does, so it is
+        two exported PNGs chosen by color scheme. Light is the default. */}
+    <link rel="icon" href="/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+
+    <meta name="theme-color" content="#b02a1f" />
+
+    <meta name="apple-mobile-web-app-title" content={getTranslation('zh-hant', 'siteName')} />
+
+    {/* Share previews. Without these, sending this link in WhatsApp, WeChat or
+        iMessage shows a bare gray URL. There is no og:image yet. */}
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={bilingualSiteName()} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'zh_TW'} />
+    <meta
+      property="og:locale:alternate"
+      content={locale === 'en' ? 'zh_TW' : 'en_US'}
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+
+    {/* Must run before first paint and must NOT be deferred: without it, a
+        visitor who chose light sees a dark flash on every navigation. is:inline
+        keeps Astro from bundling and deferring it. */}
+    <script is:inline>
+      ;(function () {
+        try {
+          var theme = localStorage.getItem('theme')
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.dataset.theme = theme
+          }
+          var scale = localStorage.getItem('type-scale')
+          if (scale) {
+            document.documentElement.style.setProperty('--type-scale', scale)
+          }
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <a class="skip-link" href="#main">{t('skipToContent')}</a>
+
+    <TopBar locale={locale} current={current} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="mt-8 border-t" style="border-color: var(--rule)">
+      <div class="mx-auto max-w-[68ch] px-6 py-8 text-base">
+        {/* Decorative: the home hero carries the labeled seal. */}
+        <NameSeal locale={locale} size={40} class="mb-5" decorative />
+        {/* A patient who searched his name lands here; the practice and its
+            phone must be one click away on every page. */}
+        <PracticeLink locale={locale} />
+        <p class="no-print" style="color: var(--text-soft)">
+          {t('publishedBy')}
+        </p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      ;(function () {
+        // Shares the address bar as it stands, so a photo open in the archive
+        // viewer shares its own #<id> link. A cancelled share sheet throws
+        // AbortError; that is the reader's choice, not a failure, so it is
+        // not turned into a copy.
+        function copy(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text)
+          }
+          return new Promise(function (resolve, reject) {
+            var field = document.createElement('textarea')
+            field.value = text
+            field.setAttribute('readonly', '')
+            field.style.position = 'fixed'
+            field.style.opacity = '0'
+            document.body.appendChild(field)
+            field.select()
+            var ok = false
+            try { ok = document.execCommand('copy') } catch (e) {}
+            document.body.removeChild(field)
+            ok ? resolve() : reject(new Error('copy failed'))
+          })
+        }
+
+        function confirmCopied(button) {
+          var label = button.querySelector('[data-share-label]')
+          if (!label) return
+          var original = label.textContent
+          label.textContent = button.getAttribute('data-label-copied')
+          label.setAttribute('role', 'status')
+          setTimeout(function () {
+            label.textContent = original
+            label.removeAttribute('role')
+          }, 3000)
+        }
+
+        document.addEventListener('click', function (event) {
+          var button = event.target.closest && event.target.closest('[data-share]')
+          if (!button) return
+          // data-share-url: a link relative to this page (a photo's /photo/<id>);
+          // the address bar otherwise. data-share-text: message text for the
+          // share sheet only. The copy fallback copies the link alone, since a
+          // caption pasted ahead of a link reads worse than the link.
+          var target = button.getAttribute('data-share-url')
+          var url = target ? new URL(target, location.href).href : location.href
+          var data = { title: document.title, url: url }
+          var text = button.getAttribute('data-share-text')
+          if (text) data.text = text
+          if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+            navigator.share(data).catch(function (error) {
+              if (error && error.name === 'AbortError') return
+              copy(url).then(function () { confirmCopied(button) }, function () {})
+            })
+            return
+          }
+          copy(url).then(function () { confirmCopied(button) }, function () {})
+        })
+      })()
+    </script>
+  </body>
+</html>

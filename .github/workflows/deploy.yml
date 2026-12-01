@@ -1,9 +1,5 @@
 name: Deploy to GitHub Pages
 
-# Placeholder deploy: publishes site/ as-is so GitHub Pages can claim
-# life.shengchangmd.com before DNS points at it. Replaced by the Astro
-# build (npm ci / test / build / upload dist) in phase A of the plan.
-
 on:
   push:
     branches: [main]
@@ -23,9 +19,57 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # A typecheck or locale regression blocks the deploy rather than shipping.
+      #
+      # The grep is not belt-and-braces. Until @astrojs/check and typescript
+      # were added as devDependencies, this step printed "packages cannot be
+      # installed automatically in CI environments" and EXITED 0 — so every
+      # deploy reported a green typecheck while performing none. astro check
+      # only prints "Result (N files)" when it actually ran, so asserting on
+      # that line is what makes the step honest.
+      - name: Typecheck
+        run: |
+          set -o pipefail
+          npx astro check --minimumSeverity error 2>&1 | tee /tmp/astro-check.log
+          grep -q 'Result (' /tmp/astro-check.log || {
+            echo "::error::astro check did not run — see log above"
+            exit 1
+          }
+
+      # facts.pending.ts is gitignored, so CI runs with zero pending facts
+      # while a local checkout may have some. The suite must pass in both states.
+      - name: Test
+        run: npm test
+
+      - name: Build
+        env:
+          SITE_URL: https://life.shengchangmd.com
+          # Stays 'false' until Task 11 opens the site to search engines.
+          ALLOW_INDEXING: 'false'
+        run: npm run build
+
+      # Tests that read dist/ (the built HTML). `npm test` above runs before
+      # the build, so they skip there; under REQUIRE_DIST=1 a missing dist/
+      # fails instead. A new dist-reading test must be added to this list.
+      - name: Build-output tests
+        run: >
+          REQUIRE_DIST=1 npx vitest run
+          tests/routes/practice-link.test.ts
+          tests/routes/arcadia-links.test.ts
+          tests/routes/built-family-gate.test.ts
+          tests/routes/seal-a11y.test.ts
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist
 
   deploy:
     needs: build

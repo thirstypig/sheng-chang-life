@@ -1,0 +1,53 @@
+---
+import { bilingualSiteName, getTranslation, type Locale } from '../i18n/ui'
+
+interface Props {
+  locale: Locale
+  canonical: string
+}
+
+const { locale, canonical } = Astro.props
+
+// Structured data is a factual claim in machine-readable form, so it obeys the
+// same rule as the page: only confirmed and family facts from src/data/facts.ts,
+// never unverified ones. For now it states only the name, which is confirmed.
+// Anything added later (jobTitle, spouse, award) must trace to a fact entry.
+const site = Astro.site?.href ?? 'https://life.shengchangmd.com/'
+
+const person: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site}#person`,
+  name: getTranslation('en', 'siteName'),
+  alternateName: [getTranslation('zh-hant', 'siteName')],
+  url: site,
+  // No knowsLanguage: the practice site confirms English and Mandarin, but no
+  // fact here records it, and 'zh-Hant' names a script, not a language.
+}
+
+const webPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': canonical,
+  url: canonical,
+  inLanguage: locale === 'en' ? 'en-US' : 'zh-Hant',
+  about: { '@id': `${site}#person` },
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': `${site}#website`,
+    name: bilingualSiteName(),
+    url: site,
+  },
+}
+---
+
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(person)}
+/>
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(webPage)}
+/>
