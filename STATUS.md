@@ -23,6 +23,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - Repo: https://github.com/thirstypig/sheng-chang-life
 
 ## Shipped recently
+- 2026-11-30: Rendered-contrast browser tests: every route, both languages, both themes, at rest and on hover (48 tests, each in Chromium and WebKit). All pass on the current site. They were proven to fail by dimming a dark-mode token, by a hover-only rule, and by putting the wrong token on the theme toggle's fill. Ported from the shengchangmd testing pilot (PR #104), whose version of this check found a real dark-mode contrast bug.
 - 2026-11-30: Phase A merged (PR #1) and deployed. minmeychang.com's Story now links here (minmeychang PR #83); the practice site's About page links here and its civic history, photos and videos moved here (shengchangmd PR #103).
 - 2026-11-30: Three claims from the family's biography moved here from the practice site's About page (slimmed in shengchangmd PR #103): ACA founding president 1982–1990, influential in the library renovation, strong supporter of the new police headquarters. They are 'family' tier, not 'confirmed', because no document corroborates them. Chinese copied verbatim from the practice site; font subset rebuilt for the new characters.
 - 2026-11-30: The practice site now carries the same Arcadia library credit (shengchangmd PR #102, merged).
