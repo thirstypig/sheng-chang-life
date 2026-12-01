@@ -24,6 +24,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - PR: https://github.com/thirstypig/sheng-chang-life/pull/1 (ready for review)
 
 ## Shipped recently
+- 2026-11-30: The practice site now carries the same Arcadia library credit (shengchangmd PR #102, merged).
 - 2026-11-30: Final review fixes on PR #1. Added a test that fails on any lat/lon pair in a tracked text file. Added the family-physician fact to the Story. Marked zh-hant unreviewed and kept unreviewed pages out of the sitemap. Widened the wording guards to every rendered string. Removed dead code carried from minmeychang. The admin editor now answers a malformed save with 400.
 - 2026-11-30: Task 8, site-wide guards. Every page links to shengchangmd.com and shows the practice phone. Built-output tests cover the practice link, Arcadia search links, the family gate and the seal label. Playwright covers the language round trip, theme, lightbox, share URL, and overflow at 320/390px at 1.6x.
 - 2026-11-30: Task 7, the family gallery: 83 photos behind `FAMILY_PUBLIC`.
@@ -64,4 +65,3 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
   - the zh-hant block of `src/i18n/ui.ts`
   - the zh-hant photo captions in `src/data/archive.ts` (copied from the practice site, which he has not read either)
 - Do the privacy review of the family photos (Task 11).
-- Decide whether shengchangmd PR #102 (the library credit on the practice site) should merge. It is open, not merged.
