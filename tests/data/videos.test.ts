@@ -5,6 +5,7 @@ import {
   sortByReach,
   watchUrl,
   thumbnailUrl,
+  formatStart,
   type Video,
 } from '../../src/data/videos'
 import { readFileSync } from 'node:fs'
@@ -81,6 +82,10 @@ describe('the Arcadia documentary', () => {
   it('starts at 26:07, where Dr. Chang appears', () => {
     expect(doc.startSeconds).toBe(1567)
     expect(watchUrl(doc)).toBe('https://www.youtube.com/watch?v=rnd7KSYNhyY&t=1567s')
+  })
+
+  it('does not show YouTube\'s thumbnail, which prints the clickbait title', () => {
+    expect(doc.hideThumbnail).toBe(true)
   })
 
   it('credits the channel it is on', () => {
@@ -169,6 +174,22 @@ describe('sortByReach', () => {
     const input = [video('a', { views: 3 }), video('b', { views: 30 })]
     sortByReach(input)
     expect(input.map((v) => v.id)).toEqual(['a', 'b'])
+  })
+})
+
+describe('formatStart', () => {
+  it('formats m:ss and h:mm:ss', () => {
+    expect(formatStart(1567)).toBe('26:07')
+    expect(formatStart(5)).toBe('0:05')
+    expect(formatStart(3725)).toBe('1:02:05')
+  })
+})
+
+describe('plain card', () => {
+  it('the component skips the thumbnail img for hideThumbnail videos', () => {
+    const component = readFileSync('src/components/Videos.astro', 'utf8')
+    expect(component).toMatch(/video\.hideThumbnail \?/)
+    expect(component).toMatch(/t\('watchFrom'\)/)
   })
 })
 

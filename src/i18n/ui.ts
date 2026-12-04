@@ -84,6 +84,9 @@ export const ui = {
     familyPhotoLabel: 'Family photo {n}',
     viewsLabel: 'views',
     onChannelOf: 'on the channel of',
+    // Shown in place of a thumbnail when a video's own thumbnail is not used.
+    // {time} is m:ss.
+    watchFrom: 'Watch from {time}',
   },
   'zh-hant': {
     siteName: '張勝雄',
@@ -130,6 +133,7 @@ export const ui = {
     familyPhotoLabel: '家庭照片 {n}',
     viewsLabel: '次觀看',
     onChannelOf: '影片發布於',
+    watchFrom: '從 {time} 開始觀看',
   },
 } as const
 

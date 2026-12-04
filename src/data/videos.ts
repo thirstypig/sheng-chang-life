@@ -27,6 +27,11 @@
 // unreviewed, including whether it covers the 1994 election suit or the 2003
 // accusation, and chose to add it regardless. Its view count was read from the
 // public video page on the date in `viewsAsOf`.
+//
+// Its thumbnail is NOT shown (`hideThumbnail`): YouTube's thumbnail for it
+// prints "CHINESE MILLIONAIRES TOOK OVER THIS TOWN" in large type, which would
+// undo the neutral caption. Found by looking at the rendered page, not by any
+// test; the owner chose a plain card on 2026-12-04.
 
 export type Video = {
   id: string
@@ -51,6 +56,10 @@ export type Video = {
   /** Where playback starts, in seconds, when the relevant part is not at the
    *  beginning. Absent means from the start. */
   startSeconds?: number
+  /** Render a plain panel instead of YouTube's thumbnail. For a video whose
+   *  thumbnail carries framing the family does not want on the page — a
+   *  hotlinked thumbnail is chosen by the uploader, not by us. */
+  hideThumbnail?: boolean
   note?: string
 }
 
@@ -89,6 +98,7 @@ export const videos: Video[] = [
     ownChannel: false,
     hostChannel: 'Noah Ellison',
     startSeconds: 1567,
+    hideThumbnail: true,
   },
 ]
 
@@ -109,6 +119,14 @@ export const videosByReach = sortByReach(videos)
 export const watchUrl = (v: Video) =>
   `https://www.youtube.com/watch?v=${v.youtubeId}` +
   (v.startSeconds ? `&t=${v.startSeconds}s` : '')
+
+/** m:ss (or h:mm:ss) for a start offset, e.g. 1567 → "26:07". */
+export const formatStart = (seconds: number): string => {
+  const h = Math.floor(seconds / 3600)
+  const m = Math.floor((seconds % 3600) / 60)
+  const s = String(seconds % 60).padStart(2, '0')
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`
+}
 
 /** Thumbnail, served by YouTube.
  *
