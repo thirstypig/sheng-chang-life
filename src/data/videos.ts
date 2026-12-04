@@ -16,6 +16,22 @@
 // honoree video. Titles and ids are copied from shengchangmd.com, where they
 // are already live. No view count was supplied and none is invented, so
 // `views` is absent and the page shows no badge.
+//
+// The third entry is someone else's documentary about Arcadia, on Noah
+// Ellison's channel, added 2026-12-03 at the owner's request. It links to
+// 26:07, where Dr. Chang appears. What he says there has NOT been checked here
+// (YouTube refused the caption download), so the caption is deliberately
+// neutral: it says he appears and nothing more. The video's own title ("How
+// Chinese Millionaires Took Over an LA Suburb") is not shown, so the site does
+// not adopt its framing. The owner was told the rest of the 41 minutes was
+// unreviewed, including whether it covers the 1994 election suit or the 2003
+// accusation, and chose to add it regardless. Its view count was read from the
+// public video page on the date in `viewsAsOf`.
+//
+// Its thumbnail is NOT shown (`hideThumbnail`): YouTube's thumbnail for it
+// prints "CHINESE MILLIONAIRES TOOK OVER THIS TOWN" in large type, which would
+// undo the neutral caption. Found by looking at the rendered page, not by any
+// test; the owner chose a plain card on 2026-12-04.
 
 export type Video = {
   id: string
@@ -37,6 +53,13 @@ export type Video = {
    * first, or one uploaded with 1 view that would otherwise sort to the bottom.
    */
   pin?: number
+  /** Where playback starts, in seconds, when the relevant part is not at the
+   *  beginning. Absent means from the start. */
+  startSeconds?: number
+  /** Render a plain panel instead of YouTube's thumbnail. For a video whose
+   *  thumbnail carries framing the family does not want on the page — a
+   *  hotlinked thumbnail is chosen by the uploader, not by us. */
+  hideThumbnail?: boolean
   note?: string
 }
 
@@ -63,6 +86,20 @@ export const videos: Video[] = [
     hostChannel: 'Min Mey Chang',
     pin: 2,
   },
+  {
+    id: 'arcadia-documentary-noah-ellison',
+    youtubeId: 'rnd7KSYNhyY',
+    title: {
+      en: "Dr. Chang appears in this documentary about Arcadia's history",
+      zhHant: '張醫師出現在這部講述 Arcadia 歷史的紀錄片中',
+    },
+    views: 113906,
+    viewsAsOf: '2026-12-03',
+    ownChannel: false,
+    hostChannel: 'Noah Ellison',
+    startSeconds: 1567,
+    hideThumbnail: true,
+  },
 ]
 
 /** Pinned videos first (by `pin`), then the rest by reach, widest first.
@@ -79,7 +116,17 @@ export const sortByReach = (list: Video[]): Video[] =>
 
 export const videosByReach = sortByReach(videos)
 
-export const watchUrl = (v: Video) => `https://www.youtube.com/watch?v=${v.youtubeId}`
+export const watchUrl = (v: Video) =>
+  `https://www.youtube.com/watch?v=${v.youtubeId}` +
+  (v.startSeconds ? `&t=${v.startSeconds}s` : '')
+
+/** m:ss (or h:mm:ss) for a start offset, e.g. 1567 → "26:07". */
+export const formatStart = (seconds: number): string => {
+  const h = Math.floor(seconds / 3600)
+  const m = Math.floor((seconds % 3600) / 60)
+  const s = String(seconds % 60).padStart(2, '0')
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`
+}
 
 /** Thumbnail, served by YouTube.
  *
