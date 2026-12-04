@@ -1,12 +1,12 @@
 # STATUS — sheng-chang-life
-Last updated: 2026-12-01
+Last updated: 2026-12-03
 TL;DR: Phase A is live at life.shengchangmd.com (PR #1, merged 2026-11-30): six pages per locale (Home, Story, Timeline, Recognition, Videos, and a gated Family page), his seal and favicon, fifteen facts (twelve documented, three from the family's biography), and a practice link with phone on every page. Search indexing stays off. The Chinese copy has not had a fluent read, so zh-hant is marked unreviewed.
 
 ## What it is
 A static bilingual (English / Traditional Chinese) personal site for Sheng Chang (張勝雄), published by his family at life.shengchangmd.com. It is a sibling of the practice site shengchangmd.com and of minmeychang.com, built on the same engine.
 - Six routes per locale: home, story, timeline, recognition, videos, family.
 - Home shows three headline figures (1982, 1994, 2003) labeled with their facts' own text. Story is short per-locale Markdown built only from the facts. Timeline lists ten entries that point at fact ids and render the fact's own text.
-- Recognition shows 22 photographs in a lightbox. The three Arcadia History Collection photographs carry the library's credit. Videos shows the two 2026 gala videos as thumbnail links.
+- Recognition shows 22 photographs in a lightbox. The three Arcadia History Collection photographs carry the library's credit. Videos shows the two 2026 gala videos and a third-party Arcadia documentary (from 26:07) as thumbnail links.
 - Family holds 83 numbered, uncaptioned photos, gated by `FAMILY_PUBLIC = false` in `src/data/flags.ts`: noindex, not in the nav, not in the sitemap, no `/photo/<id>/` share pages.
 - `src/data/facts.ts` holds twelve confirmed facts and three family-tier ones (ACA founding president 1982–1990, influential in the library renovation, strong supporter of the new police headquarters). The confirmed ones: name, education, residency, license, family physician and board certification, the Arcadia Chinese Association, council terms, the two "first Chinese-American" records, the 2003 mayoralty, the 1995 library groundbreaking, and the 2026 Historymakers award.
 - Every page's footer links to the practice site and shows the practice phone as a `tel:` link. The Story links to minmeychang.com.
@@ -23,6 +23,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - Repo: https://github.com/thirstypig/sheng-chang-life
 
 ## Shipped recently
+- 2026-12-03: Videos gained a third entry, Noah Ellison's Arcadia documentary, linked at 26:07 where Dr. Chang appears. It has a neutral caption, not the video's own title. What he says there, and the rest of the 41 minutes, has not been reviewed; the owner added it knowing that.
 - 2026-12-01: `main` is protected by a GitHub ruleset: a pull request with a green `check` is required, force-pushes and deletion are blocked, and no one can bypass it, admins included.
 - 2026-12-01: The browser tests now gate every deploy, not only pull requests: `deploy.yml` runs them after the build and before the site is uploaded, as the practice site's has since its PR #104.
 - 2026-11-30: Rendered-contrast browser tests: every route, both languages, both themes, at rest and on hover (48 tests, each in Chromium and WebKit). All pass on the current site. They were proven to fail by dimming a dark-mode token, by a hover-only rule, and by putting the wrong token on the theme toggle's fill. Ported from the shengchangmd testing pilot (PR #104), whose version of this check found a real dark-mode contrast bug.
