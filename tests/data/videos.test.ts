@@ -185,6 +185,14 @@ describe('formatStart', () => {
   })
 })
 
+describe('channel and views line', () => {
+  it('the view count is no longer a brand-colored badge over the thumbnail', () => {
+    const component = readFileSync('src/components/Videos.astro', 'utf8')
+    expect(component).not.toMatch(/absolute bottom-2 right-2/)
+    expect(component).toMatch(/t\('viewsLabel'\)/)
+  })
+})
+
 describe('plain card', () => {
   it('the component skips the thumbnail img for hideThumbnail videos', () => {
     const component = readFileSync('src/components/Videos.astro', 'utf8')

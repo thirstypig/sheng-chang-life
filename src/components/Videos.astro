@@ -13,6 +13,10 @@ const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(locale, 
 
 const shown = limit ? videosByReach.slice(0, limit) : videosByReach
 
+// The channel template puts the name mid-sentence in Chinese and English
+// alike; split it so the name can carry its own lang attribute.
+const [channelBefore, channelAfter] = t('onChannel').split('{channel}')
+
 // Views are a snapshot, not live. Format compactly rather than implying a
 // precision the site cannot maintain.
 const fmt = (n: number) =>
@@ -64,14 +68,6 @@ const fmt = (n: number) =>
                 referrerpolicy="no-referrer"
               />
             )}
-            {video.views !== undefined && (
-              <span
-                class="absolute bottom-2 right-2 rounded px-2 py-0.5 text-xs tabular-nums"
-                style="background: var(--brand); color: var(--brand-contrast)"
-              >
-                {fmt(video.views)} {t('viewsLabel')}
-              </span>
-            )}
           </div>
 
           <p
@@ -81,9 +77,24 @@ const fmt = (n: number) =>
             {video.title[locale === 'en' ? 'en' : 'zhHant']}
           </p>
 
-          {!video.ownChannel && video.hostChannel && (
+          {/*
+            Channel and view count share one quiet line. The count used to be a
+            brand-red badge over the thumbnail; only a third-party video had
+            one, so it drew the eye to the one video that is not the family's.
+          */}
+          {((!video.ownChannel && video.hostChannel) || video.views !== undefined) && (
             <p class="mt-1 text-sm" style="color: var(--text-soft)">
-              {t('onChannelOf')} <span lang={/[\u3400-\u9fff]/.test(video.hostChannel) ? 'zh-Hant' : 'en'}>{video.hostChannel}</span>
+              {!video.ownChannel && video.hostChannel && (
+                <>
+                  {channelBefore}
+                  <span lang={/[\u3400-\u9fff]/.test(video.hostChannel) ? 'zh-Hant' : 'en'}>{video.hostChannel}</span>
+                  {channelAfter}
+                </>
+              )}
+              {!video.ownChannel && video.hostChannel && video.views !== undefined && ' · '}
+              {video.views !== undefined && (
+                <span class="tabular-nums whitespace-nowrap">{fmt(video.views)} {t('viewsLabel')}</span>
+              )}
             </p>
           )}
         </a>

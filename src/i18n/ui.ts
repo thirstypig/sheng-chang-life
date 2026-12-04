@@ -78,12 +78,14 @@ export const ui = {
     recognitionLede:
       "A selection of certificates and photographs from Dr. Chang's community involvement.",
     videosHeading: 'Videos',
+    videosLede: 'Each video opens on YouTube.',
     familyHeading: 'Family',
     // The only label a family photograph carries: no names, places or dates
     // were supplied. {n} is the photo's position, from 1.
     familyPhotoLabel: 'Family photo {n}',
     viewsLabel: 'views',
-    onChannelOf: 'on the channel of',
+    // {channel} is the uploader's channel name, rendered in its own language.
+    onChannel: "on {channel}'s YouTube channel",
     // Shown in place of a thumbnail when a video's own thumbnail is not used.
     // {time} is m:ss.
     watchFrom: 'Watch from {time}',
@@ -129,10 +131,11 @@ export const ui = {
     recognitionHeading: '榮譽與表彰',
     recognitionLede: '精選張醫師參與社區服務期間所獲頒的獎狀，以及活動照片。',
     videosHeading: '影片',
+    videosLede: '點選影片後，將在 YouTube 開啟。',
     familyHeading: '家庭',
     familyPhotoLabel: '家庭照片 {n}',
     viewsLabel: '次觀看',
-    onChannelOf: '影片發布於',
+    onChannel: '{channel} 的 YouTube 頻道',
     watchFrom: '從 {time} 開始觀看',
   },
 } as const
