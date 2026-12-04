@@ -47,7 +47,7 @@ This is the personal site for Sheng Chang (張勝雄), published by his family. 
 - **Run the app:** `npm run dev` (port 3180). Built preview: `npm run build && npm run preview`.
 - **Run the tests:** `npx vitest run`. Typecheck: `npm run typecheck`. The build runs the postbuild guards (`verify-css`, `verify-no-notes`).
 - **Browser tests:** `npm run build && npm run test:e2e` (Playwright, Chromium and WebKit, `tests/e2e/*.spec.ts`, config in `playwright.config.ts`). It starts the preview server itself. Known traps: `docs/solutions/test-failures/playwright-e2e-traps.md`.
-- **Where things live:** pages in `src/pages` (and `src/pages/zh-hant`), the page list in `src/i18n/routes.ts` (six routes: home, story, timeline, recognition, videos, family), UI strings in `src/i18n/ui.ts`, content data in `src/data/*.ts` (`facts` twelve confirmed facts, `timeline` ten entries, `figures` three, `archive` 22 recognition and 83 family photos, `videos` two; `media` is still empty), components in `src/components`, tests in `tests/`.
+- **Where things live:** pages in `src/pages` (and `src/pages/zh-hant`), the page list in `src/i18n/routes.ts` (six routes: home, story, timeline, recognition, videos, family), UI strings in `src/i18n/ui.ts`, content data in `src/data/*.ts` (`facts` twelve confirmed facts, `timeline` ten entries, `figures` three, `archive` 22 recognition and 83 family photos, `videos` three; `media` is still empty), components in `src/components`, tests in `tests/`.
 
 ## Communication rules
 
