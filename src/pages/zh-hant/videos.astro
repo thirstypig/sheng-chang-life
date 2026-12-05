@@ -7,6 +7,6 @@ const locale = 'zh-hant' as const
 const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(locale, key)
 ---
 
-<Page locale={locale} current="videos" heading={t('videosHeading')}>
+<Page locale={locale} current="videos" heading={t('videosHeading')} lede={t('videosLede')}>
   <Videos locale={locale} />
 </Page>

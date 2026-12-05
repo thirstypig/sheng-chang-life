@@ -29,6 +29,11 @@ describeBuilt('every page links to shengchangmd.com', () => {
       if (!html.includes(`href="${practiceLink.tel}"`)) problems.push(`${rel(file)}: no ${practiceLink.tel} link`)
       const label = zh ? ui['zh-hant'].practiceLink : ui.en.practiceLink
       if (!html.includes(label)) problems.push(`${rel(file)}: link text "${label}" missing`)
+      // The label and the number must not run together ("Phone(626)…"), which
+      // is how the footer shipped until 2026-12-04.
+      const phoneLabel = zh ? ui['zh-hant'].practicePhone : ui.en.practicePhone
+      if (html.includes(`${phoneLabel}<a href="${practiceLink.tel}"`))
+        problems.push(`${rel(file)}: "${phoneLabel}" runs into the number`)
     }
     expect(problems, problems.join('\n')).toEqual([])
   })
