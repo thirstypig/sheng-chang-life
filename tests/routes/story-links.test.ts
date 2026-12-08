@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { join } from 'node:path'
 import { DIST, describeBuilt, read } from './dist'
-import { acaLinks, personalLinks } from '../../src/data/links'
+import { acaGalaPost, acaLinks, personalLinks } from '../../src/data/links'
 
 // Owner, 2026-12-07: the Story ends with links to Dr. Chang's Facebook and the
 // Arcadia Chinese Association's site and channels, and his Facebook is the
@@ -16,6 +16,13 @@ describeBuilt('Story links', () => {
       const html = read(join(DIST, page))
       const missing = WANT.filter((u) => !html.includes(`href="${u}"`))
       expect(missing, missing.join('\n')).toEqual([])
+    })
+  }
+
+  for (const [page, text] of [['timeline/index.html', '44th annual gala'], ['zh-hant/timeline/index.html', '第 44 屆年度晚會']] as const) {
+    it(`${page} links the gala post on the gala's own words`, () => {
+      const html = read(join(DIST, page))
+      expect(html).toMatch(new RegExp(`<a[^>]*href="${acaGalaPost.replace(/[.?/]/g, '\\$&')}"[^>]*>${text}</a>`))
     })
   }
 

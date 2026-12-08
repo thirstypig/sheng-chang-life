@@ -17,6 +17,11 @@ export const personalLinks = {
  *  test rejects a Chinese value identical to the English one. */
 export const acaName = 'Arcadia Chinese Association'
 
+/** The Arcadia Chamber of Commerce's post for the 44th gala. Linked from the
+ *  Story (src/content/story/*.md, which cannot import this, so
+ *  tests/data/story.test.ts pins the same literal) and from the timeline. */
+export const acaGalaPost = 'https://arcadiacachamber.org/arcadia-chinese-association-44th-annual-gala-is-december-6/'
+
 export const acaLinks = {
   website: 'https://arcadiachineseassociation.org/',
   instagram: 'https://www.instagram.com/arcadia_chinese_association/',

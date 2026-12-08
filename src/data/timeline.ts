@@ -10,12 +10,17 @@
 // is imprecise, `yearDisplay` overrides what the visitor sees rather than
 // rendering a false precision.
 
+import { acaGalaPost } from './links'
+
 export type TimelineEvent = {
   id: string
   year: number
   yearDisplay?: { en: string; zhHant: string }
   /** id of the backing fact in facts.ts; its text is what renders */
   factId: string
+  /** Optional link on words the fact already says (`text` must occur in the
+   *  fact in each locale; tests/data/timeline.test.ts). Adds no copy. */
+  link?: { text: { en: string; zhHant: string }; href: string }
 }
 
 export const timeline: TimelineEvent[] = [
@@ -29,7 +34,12 @@ export const timeline: TimelineEvent[] = [
   { id: 'mayor', year: 2003, factId: 'mayor-2003' },
   { id: 'first-chinese-american-mayor', year: 2003, factId: 'first-chinese-american-mayor' },
   { id: 'historymakers', year: 2026, factId: 'historymakers-2026' },
-  { id: 'aca-honored', year: 2026, factId: 'aca-honored-2026' },
+  {
+    id: 'aca-honored',
+    year: 2026,
+    factId: 'aca-honored-2026',
+    link: { text: { en: '44th annual gala', zhHant: '第 44 屆年度晚會' }, href: acaGalaPost },
+  },
 ]
 
 export const timelineByYear = [...timeline].sort((a, b) => a.year - b.year)

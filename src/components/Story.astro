@@ -32,16 +32,17 @@ const aca = [
 
 <section class="prose-story mt-12 border-t pt-6 text-lg" style="border-color: var(--rule); color: var(--text-strong)" aria-labelledby="story-links">
   <h2 id="story-links" class="text-xl">{t('linksHeading')}</h2>
-  <ul class="mt-3 list-none space-y-2 p-0">
+  {/* One link per line, each a 44px target (design review, 2026-12-07): the
+      association's four links used to share one wrapped row joined by "·". */}
+  <ul class="links-list mt-3 list-none p-0">
     <li><a href={personalLinks.facebook}>{t('linkPersonalFacebook')}</a></li>
-    <li>
-      {acaName}{locale === 'en' ? ': ' : '：'}
-      {aca.map((l, i) => (
-        <>
-          {i > 0 && <span aria-hidden="true"> · </span>}
-          <a href={l.href}>{l.label}</a>
-        </>
-      ))}
+    <li class="mt-3">
+      <span>{acaName}</span>
+      <ul class="list-none p-0 pl-4">
+        {aca.map((l) => (
+          <li><a href={l.href}>{l.label}</a></li>
+        ))}
+      </ul>
     </li>
   </ul>
 </section>
