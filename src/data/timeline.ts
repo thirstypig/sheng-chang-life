@@ -29,6 +29,7 @@ export const timeline: TimelineEvent[] = [
   { id: 'mayor', year: 2003, factId: 'mayor-2003' },
   { id: 'first-chinese-american-mayor', year: 2003, factId: 'first-chinese-american-mayor' },
   { id: 'historymakers', year: 2026, factId: 'historymakers-2026' },
+  { id: 'aca-honored', year: 2026, factId: 'aca-honored-2026' },
 ]
 
 export const timelineByYear = [...timeline].sort((a, b) => a.year - b.year)

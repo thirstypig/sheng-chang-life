@@ -54,8 +54,12 @@ describe('Arcadia History Collection credit', () => {
 describe('the recognition archive', () => {
   const recognition = archive.filter((i) => i.category === 'recognition')
 
-  it('holds the 22 photographs, in the practice site order', () => {
-    expect(recognition.map((i) => i.asset?.split('/').pop())).toEqual([
+  // The 22 that moved from the practice site keep its order. Photographs added
+  // here later carry `added`, sit wherever the curation puts them, and are
+  // outside this list (the credit checks below still cover every item).
+  it('holds the 22 practice-site photographs, in the practice site order', () => {
+    const moved = recognition.filter((i) => !i.added)
+    expect(moved.map((i) => i.asset?.split('/').pop())).toEqual([
       'banquet-speech-1987.jpg',
       'la-county-commendation-1988.jpg',
       'speech-arcadia-new-year.jpg',
