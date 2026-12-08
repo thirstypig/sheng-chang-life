@@ -104,7 +104,7 @@ export const archive: ArchiveItem[] = [
     kind: "photo",
     category: "recognition",
     en: "County of Los Angeles Commendation to Dr. Sheng H. Chang as founding president of the Arcadia Chinese Association, 1988",
-    zhHant: "洛杉磯郡政府於1988年頒發張勝雄醫師褒揚狀，表彰其擔任 Arcadia Chinese Association 創會會長之貢獻",
+    zhHant: "洛杉磯郡政府於1988年頒發張勝雄醫師褒揚狀，表彰其擔任亞凱迪亞華人協會創會會長之貢獻",
     asset: "/archive/la-county-commendation-1988.jpg",
   },
 
@@ -114,7 +114,7 @@ export const archive: ArchiveItem[] = [
     kind: "photo",
     category: "recognition",
     en: "Dr. Chang receiving the Arcadia Chinese Association's Legacy of Leadership certificate as its founding president, 2026",
-    zhHant: "張醫師於 2026 年獲 Arcadia Chinese Association 頒贈「Legacy of Leadership」創會會長證書",
+    zhHant: "張醫師於 2026 年獲亞凱迪亞華人協會頒贈「Legacy of Leadership」創會會長證書",
     asset: "/archive/aca-44th-banquet-2026.jpg",
     caption: {
       en: "At the association's 44th annual gala, December 6, 2026. The screen behind the stage reads “Dr. Sheng Chang — Founding President 1982”.",

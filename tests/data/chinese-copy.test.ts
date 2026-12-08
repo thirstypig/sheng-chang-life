@@ -252,4 +252,17 @@ describe('Taiwan Mandarin copy', () => {
     )
     expect(found, found.join('\n  ')).toEqual([])
   })
+
+  // Owner, 2026-12-07: Chinese pages name the association 亞凱迪亞華人協會,
+  // the form its own 2026 gala flyer prints, not the English name. A photo
+  // caption that transcribes a banner keeps the banner's own words (the
+  // 1980s 華人聯誼會 banner), so the check is on the English name only.
+  it('names the Arcadia Chinese Association 亞凱迪亞華人協會 in rendered Chinese', () => {
+    const english = strings.filter(({ text }) => text.includes('Arcadia Chinese Association'))
+    expect(english.map((s) => s.where), 'English name in Chinese copy').toEqual([])
+    const named = strings.filter(({ text }) => text.includes('亞凱迪亞華人協會'))
+    // fact x3 (founded, president, gala), archive x2, story x2, ui x1
+    expect(named.length, named.map((s) => s.where).join('\n')).toBeGreaterThanOrEqual(8)
+    expect(ui['zh-hant'].acaName).toBe('亞凱迪亞華人協會')
+  })
 })

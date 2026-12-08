@@ -12,11 +12,6 @@ export const personalLinks = {
   facebook: 'https://www.facebook.com/sheng.chang.549',
 } as const
 
-/** A proper noun, kept in English on Chinese pages too, as the site does in
- *  every Chinese sentence (src/data/facts.ts header). Not in ui.ts, whose
- *  test rejects a Chinese value identical to the English one. */
-export const acaName = 'Arcadia Chinese Association'
-
 /** The Arcadia Chamber of Commerce's post for the 44th gala. Linked from the
  *  Story (src/content/story/*.md, which cannot import this, so
  *  tests/data/story.test.ts pins the same literal) and from the timeline. */

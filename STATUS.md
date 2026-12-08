@@ -23,6 +23,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - Repo: https://github.com/thirstypig/sheng-chang-life
 
 ## Shipped recently
+- 2026-12-08: Chinese pages name the association 亞凱迪亞華人協會 (the form on its own 2026 gala flyer) instead of the English "Arcadia Chinese Association": Story, Links, timeline, two recognition captions.
 - 2026-12-08: the Story's Links section lists one link per line (each a 44px target; the association's four links had shared one wrapped row), and the timeline's 2026 gala entry links the Chamber's post on the words "44th annual gala" / 「第 44 屆年度晚會」, as the Story does.
 - 2026-12-08: every top-bar button is at least 44x44 (phone page buttons were 40px tall, the A−/A+/theme/language controls 40px wide), at every width and text size; the phone menu still shows every page on the first screen.
 - 2026-12-07: The Story links the Arcadia Chinese Association's site and the Chamber's post for its 44th gala, and ends with a Links section: Dr. Chang's Facebook and the association's website, Instagram, Facebook and YouTube (all owner-supplied, in `src/data/links.ts`). His Facebook is the Person's `sameAs` in structured data. The ACA honor now reads "gala" (the event's own name) and its date, "44th" and venue are documented by the association's flyer, no longer only the family's account.
