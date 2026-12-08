@@ -49,12 +49,12 @@ export type Fact = {
  *
  *  Chinese wording comes from existing zh-Hant copy (shengchangmd's zh-hant
  *  About page and locales.ts, minmeychang's facts) wherever one exists. "Arcadia"
- *  and "Arcadia Chinese Association" stay in English inside Chinese sentences,
- *  as on shengchangmd: the association's own site prints its Chinese name as
- *  阿卡迪亚華人协会 (mixed script, checked 2026-11-30) while minmeychang uses
- *  亞凱迪亞華人協會. The association's own 2026 gala flyer prints 亞凱迪亞華人協會
- *  (see aca-honored-2026); the English name stays in Chinese sentences here
- *  until the family decides otherwise. */
+ *  stays in English inside Chinese sentences, as on shengchangmd. The
+ *  association is 亞凱迪亞華人協會 in Chinese (owner's decision, 2026-12-07):
+ *  its own 2026 gala flyer prints that form (see aca-honored-2026) and so does
+ *  minmeychang; its website prints a mixed-script 阿卡迪亚華人协会 (checked
+ *  2026-11-30), which is not used. A caption transcribing a 1980s banner keeps
+ *  the banner's 華人聯誼會 (archive speech-arcadia-new-year). */
 export const confirmedFacts: Fact[] = [
   {
     id: 'chinese-name',
@@ -104,7 +104,7 @@ export const confirmedFacts: Fact[] = [
   {
     id: 'aca-founded-1982',
     en: 'Co-founded the Arcadia Chinese Association with his wife, Min Mey Chang, in 1982.',
-    zhHant: '1982 年與夫人張馬敏妹共同創辦 Arcadia Chinese Association。',
+    zhHant: '1982 年與夫人張馬敏妹共同創辦亞凱迪亞華人協會。',
     status: 'confirmed',
     source:
       'The association\'s own 40th-anniversary yearbook (2022) gives 1982 ("回想四十年前是1982年") and names both founders: "由張勝雄醫師及夫人張馬敏妹女士在 Baldwin Stocker 小學，由放演一些……中國影片開始" — https://arcadiachineseassociation.org/wp-content/uploads/2022/10/ACA_2022_final_LR.pdf#page=28 | Also recorded on minmeychang.com (fact aca-founded), which keeps its own copy.',
@@ -113,7 +113,7 @@ export const confirmedFacts: Fact[] = [
   {
     id: 'aca-founding-president',
     en: "Served as the Arcadia Chinese Association's founding president from 1982 to 1990.",
-    zhHant: '1982 年至 1990 年擔任 Arcadia Chinese Association 創會會長。',
+    zhHant: '1982 年至 1990 年擔任亞凱迪亞華人協會創會會長。',
     status: 'family',
     source:
       'Stated by the family: the biography text James Chang supplied to shengchangmd.com on 2026-08-06 (shengchangmd commit 0ceaf6b), live on its About page in all three locales from 2026-08-07 until 2026-11-30.',
@@ -186,7 +186,7 @@ export const confirmedFacts: Fact[] = [
     id: 'aca-honored-2026',
     en: 'On December 6, 2026, the Arcadia Chinese Association honored him as its founding president at its 44th annual gala, held at Le Méridien Pasadena Arcadia, presenting him with a Legacy of Leadership certificate.',
     zhHant:
-      '2026 年 12 月 6 日，Arcadia Chinese Association 於 Le Méridien Pasadena Arcadia 舉行第 44 屆年度晚會，表彰他為創會會長，並頒贈「Legacy of Leadership」證書。',
+      '2026 年 12 月 6 日，亞凱迪亞華人協會於 Le Méridien Pasadena Arcadia 舉行第 44 屆年度晚會，表彰他為創會會長，並頒贈「Legacy of Leadership」證書。',
     status: 'confirmed',
     source:
       'Photograph of the presentation, supplied by James Chang on 2026-12-07 (archive item aca-44th-banquet-2026): the certificate reads "Legacy of Leadership / Presented to Founding President / Dr. Sheng Chang 張勝雄博士", and the screen behind the stage reads "Dr. Sheng Chang • 張勝雄 / Founding President 1982". | The event, date and venue from the association\'s own flyer, read 2026-12-07: "44th Annual Gala", "Sunday, December 6, 2026", "Le Méridien Arcadia, 130 W Huntington Dr, Arcadia, CA 91007" — https://arcadiacachamber.org/wp-content/uploads/2026/11/ACA-Gala-2026-Flyer.pdf , linked from the Arcadia Chamber of Commerce post "Arcadia Chinese Association 44th Annual Gala is December 6" (2026-11-11) — https://arcadiacachamber.org/arcadia-chinese-association-44th-annual-gala-is-december-6/ | The hotel\'s official name, Le Méridien Pasadena Arcadia, is Marriott\'s: https://www.marriott.com/en-us/hotels/laxme-le-meridien-pasadena-arcadia/overview/',
