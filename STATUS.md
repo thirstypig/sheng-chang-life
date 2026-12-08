@@ -1,5 +1,5 @@
 # STATUS — sheng-chang-life
-Last updated: 2026-12-04
+Last updated: 2026-12-07
 TL;DR: Phase A is live at life.shengchangmd.com (PR #1, merged 2026-11-30): six pages per locale (Home, Story, Timeline, Recognition, Videos, and a gated Family page), his seal and favicon, fifteen facts (twelve documented, three from the family's biography), and a practice link with phone on every page. Search indexing stays off. The Chinese copy has not had a fluent read, so zh-hant is marked unreviewed.
 
 ## What it is
@@ -42,7 +42,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - 2026-11-30: Repo created as a stripped copy of minmeychang (source commit cce254f).
 
 ## In progress
-- Nothing in flight beyond this PR.
+- Nothing in flight. The next step is Task 11 (family photo privacy review), which needs Jimmy.
 
 ## Open issues / blockers
 - The zh-hant copy has not had a fluent read. Several Chinese sentence frames were written new.
