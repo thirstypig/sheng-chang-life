@@ -23,6 +23,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - Repo: https://github.com/thirstypig/sheng-chang-life
 
 ## Shipped recently
+- 2026-12-07: The top bar is one row on desktop (from 1024px): page buttons left; Share, A−/A+, theme and language right. Phones keep the two-row layout so every page shows without a swipe; enlarged text wraps instead of overflowing. A new browser test fails if the desktop bar splits into two rows.
 - 2026-12-04: Videos page polish, from a design review: a one-line note that videos open on YouTube; the channel credit reads "on X's YouTube channel" / 「X 的 YouTube 頻道」 (was 「影片發布於 X」, which read as a place); the view count moved from a red badge on the thumbnail into the gray credit line; and the footer no longer runs "Phone(626)…" together, guarded by a built-output test.
 - 2026-12-04: Videos gained a third entry, Noah Ellison's Arcadia documentary, linked at 26:07 where Dr. Chang appears (PR #6). It has a neutral caption instead of the video's own title, and a plain "Watch from 26:07" card instead of YouTube's thumbnail, which prints "CHINESE MILLIONAIRES TOOK OVER THIS TOWN". What he says at 26:07, and the rest of the 41 minutes, has not been reviewed; the owner added it knowing that.
 - 2026-12-01: `main` is protected by a GitHub ruleset: a pull request with a green `check` is required, force-pushes and deletion are blocked, and no one can bypass it, admins included.

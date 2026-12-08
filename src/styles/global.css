@@ -299,6 +299,59 @@ html[lang^='zh'] .prose-story blockquote {
     );
   }
 }
+/* The top bar's layout. The page list is first in the DOM (keyboard order
+ * matches the desktop row), so below 64rem the utility row is lifted above it
+ * with `order`, keeping the phone layout the 2026-11 review settled on.
+ *
+ * From 64rem it is ONE row (owner, 2026-12-07): page buttons left, Share and
+ * the controls right. The bar widens past the 72ch text column there, because
+ * ten controls do not fit 72ch in a CJK font (~490px). The page buttons size
+ * to their labels (min 6em English / 5em Chinese, the floors measured above),
+ * and the row wraps rather than overflows when the text-size control enlarges
+ * it, so A+ at 1.6x on a 1024px screen goes back to two rows instead of
+ * pushing the language button off-screen. */
+.topbar {
+  display: flex;
+  flex-direction: column;
+}
+.topbar-utility {
+  order: -1;
+}
+@media (min-width: 64rem) {
+  .topbar {
+    max-width: 64rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.5rem;
+    row-gap: 0.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .topbar-utility {
+    order: 0;
+    margin-left: auto;
+    padding-block: 0;
+    flex-wrap: nowrap;
+    column-gap: 0.75rem;
+  }
+  .topbar .nav-grid {
+    display: flex;
+    flex: 0 1 auto;
+    gap: 0.5rem;
+  }
+  .topbar .nav-grid > li {
+    flex: 0 0 auto;
+  }
+  .topbar .nav-button {
+    min-width: 6em;
+    padding-inline: 0.75rem;
+  }
+  :lang(zh-Hant) .topbar .nav-button {
+    min-width: 5em;
+  }
+}
+
 /* The top bar's text-size, theme and language controls. Bordered and at least
  * 40x44, labeled A- / A+: the 2026-11-23 design review measured the old bare
  * letters at about 20px, too small for the readers who most need them. Sized
