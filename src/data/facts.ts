@@ -52,7 +52,9 @@ export type Fact = {
  *  and "Arcadia Chinese Association" stay in English inside Chinese sentences,
  *  as on shengchangmd: the association's own site prints its Chinese name as
  *  阿卡迪亚華人协会 (mixed script, checked 2026-11-30) while minmeychang uses
- *  亞凱迪亞華人協會, so there is no single settled rendering to copy. */
+ *  亞凱迪亞華人協會. The association's own 2026 gala flyer prints 亞凱迪亞華人協會
+ *  (see aca-honored-2026); the English name stays in Chinese sentences here
+ *  until the family decides otherwise. */
 export const confirmedFacts: Fact[] = [
   {
     id: 'chinese-name',
@@ -115,7 +117,7 @@ export const confirmedFacts: Fact[] = [
     status: 'family',
     source:
       'Stated by the family: the biography text James Chang supplied to shengchangmd.com on 2026-08-06 (shengchangmd commit 0ceaf6b), live on its About page in all three locales from 2026-08-07 until 2026-11-30.',
-    note: 'The founding presidency itself is now documented twice: the 1988 County of Los Angeles commendation in the archive (la-county-commendation-1988) and the association\'s own 2026 banquet materials (aca-honored-2026: certificate and screen, "Founding President 1982"). The 1990 end year is still not, which is why this stays family-tier. aca-founded-1982 rests on the yearbook. Chinese copied from shengchangmd\'s zh-hant About page ("他自 1982 年至 1990 年擔任創會會長"). Moved here when that page was slimmed (shengchangmd PR #103).',
+    note: 'The founding presidency itself is now documented twice: the 1988 County of Los Angeles commendation in the archive (la-county-commendation-1988) and the association\'s own 2026 gala materials (aca-honored-2026: certificate and screen, "Founding President 1982"). The 1990 end year is still not, which is why this stays family-tier. aca-founded-1982 rests on the yearbook. Chinese copied from shengchangmd\'s zh-hant About page ("他自 1982 年至 1990 年擔任創會會長"). Moved here when that page was slimmed (shengchangmd PR #103).',
   },
   {
     id: 'library-renovation-role',
@@ -182,13 +184,13 @@ export const confirmedFacts: Fact[] = [
   },
   {
     id: 'aca-honored-2026',
-    en: 'On December 6, 2026, the Arcadia Chinese Association honored him as its founding president at its 44th annual banquet, held at Le Méridien Pasadena Arcadia, presenting him with a Legacy of Leadership certificate.',
+    en: 'On December 6, 2026, the Arcadia Chinese Association honored him as its founding president at its 44th annual gala, held at Le Méridien Pasadena Arcadia, presenting him with a Legacy of Leadership certificate.',
     zhHant:
-      '2026 年 12 月 6 日，Arcadia Chinese Association 於 Le Méridien Pasadena Arcadia 舉行第 44 屆年度晚宴，表彰他為創會會長，並頒贈「Legacy of Leadership」證書。',
+      '2026 年 12 月 6 日，Arcadia Chinese Association 於 Le Méridien Pasadena Arcadia 舉行第 44 屆年度晚會，表彰他為創會會長，並頒贈「Legacy of Leadership」證書。',
     status: 'confirmed',
     source:
-      'Photograph of the presentation, supplied by James Chang on 2026-12-07 (archive item aca-44th-banquet-2026): the certificate reads "Legacy of Leadership / Presented to Founding President / Dr. Sheng Chang 張勝雄博士", and the screen behind the stage reads "Dr. Sheng Chang • 張勝雄 / Founding President 1982". | The date, "44th annual" and the venue are James Chang\'s account, 2026-12-07; none is legible in the photograph. The venue\'s official name is from Marriott: https://www.marriott.com/en-us/hotels/laxme-le-meridien-pasadena-arcadia/overview/',
-    note: '44th in 2026 is consistent with the 1982 founding in aca-founded-1982. The certificate\'s 博士 is the community\'s honorific for a physician and is not evidence of a doctorate; do not cite it for the Ph.D. The certificate\'s smaller Chinese text is not legible in the photograph, so the award name stays in English here rather than inventing a Chinese title.',
+      'Photograph of the presentation, supplied by James Chang on 2026-12-07 (archive item aca-44th-banquet-2026): the certificate reads "Legacy of Leadership / Presented to Founding President / Dr. Sheng Chang 張勝雄博士", and the screen behind the stage reads "Dr. Sheng Chang • 張勝雄 / Founding President 1982". | The event, date and venue from the association\'s own flyer, read 2026-12-07: "44th Annual Gala", "Sunday, December 6, 2026", "Le Méridien Arcadia, 130 W Huntington Dr, Arcadia, CA 91007" — https://arcadiacachamber.org/wp-content/uploads/2026/11/ACA-Gala-2026-Flyer.pdf , linked from the Arcadia Chamber of Commerce post "Arcadia Chinese Association 44th Annual Gala is December 6" (2026-11-11) — https://arcadiacachamber.org/arcadia-chinese-association-44th-annual-gala-is-december-6/ | The hotel\'s official name, Le Méridien Pasadena Arcadia, is Marriott\'s: https://www.marriott.com/en-us/hotels/laxme-le-meridien-pasadena-arcadia/overview/',
+    note: '44th in 2026 is consistent with the 1982 founding in aca-founded-1982. The certificate\'s 博士 is the community\'s honorific for a physician and is not evidence of a doctorate; do not cite it for the Ph.D. The flyer prints the association\'s Chinese name as 亞凱迪亞華人協會; this site keeps the English name inside Chinese sentences, as everywhere else. The certificate\'s smaller Chinese text is not legible in the photograph, so the award name stays in English here rather than inventing a Chinese title.',
   },
   {
     id: 'historymakers-2026',

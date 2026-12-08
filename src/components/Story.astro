@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content'
-import { type Locale } from '../i18n/ui'
+import { getTranslation, type Locale } from '../i18n/ui'
+import { acaLinks, acaName, personalLinks } from '../data/links'
 
 interface Props {
   locale: Locale
@@ -11,6 +12,15 @@ const { locale } = Astro.props
 const entry = await getEntry('story', locale)
 if (!entry) throw new Error(`Missing story content: src/content/story/${locale}.md`)
 const { Content } = await render(entry)
+const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(locale, key)
+
+// Platform names are proper nouns and stay as written in both languages.
+const aca = [
+  { href: acaLinks.website, label: t('linkWebsite') },
+  { href: acaLinks.instagram, label: 'Instagram' },
+  { href: acaLinks.facebook, label: 'Facebook' },
+  { href: acaLinks.youtube, label: 'YouTube' },
+]
 ---
 
 <div
@@ -19,3 +29,19 @@ const { Content } = await render(entry)
 >
   <Content />
 </div>
+
+<section class="prose-story mt-12 border-t pt-6 text-lg" style="border-color: var(--rule); color: var(--text-strong)" aria-labelledby="story-links">
+  <h2 id="story-links" class="text-xl">{t('linksHeading')}</h2>
+  <ul class="mt-3 list-none space-y-2 p-0">
+    <li><a href={personalLinks.facebook}>{t('linkPersonalFacebook')}</a></li>
+    <li>
+      {acaName}{locale === 'en' ? ': ' : '：'}
+      {aca.map((l, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true"> · </span>}
+          <a href={l.href}>{l.label}</a>
+        </>
+      ))}
+    </li>
+  </ul>
+</section>

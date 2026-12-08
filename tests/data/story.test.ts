@@ -72,12 +72,16 @@ describe('Story', () => {
 
   // The one outbound link to his wife's site: her name in the 1982 sentence,
   // locale-correct, and nowhere else.
-  it('story links minmeychang.com in both locales', () => {
+  // An exact allowlist, in reading order: a link nobody chose fails here.
+  // 2026-12-07: the association's site and the Chamber's post for the 44th
+  // gala (owner-supplied; the gala's flyer is cited in facts.ts).
+  it('story links minmeychang.com in both locales, and only the chosen links', () => {
     expect(en).toContain('[Min Mey Chang](https://minmeychang.com/)')
     expect(zh).toContain('[張馬敏妹](https://minmeychang.com/zh-hant/)')
     const urls = (t: string) => [...t.matchAll(/\]\((https?:[^)]+)\)/g)].map((m) => m[1])
-    expect(urls(en)).toEqual(['https://minmeychang.com/'])
-    expect(urls(zh)).toEqual(['https://minmeychang.com/zh-hant/'])
+    const gala = 'https://arcadiacachamber.org/arcadia-chinese-association-44th-annual-gala-is-december-6/'
+    expect(urls(en)).toEqual(['https://minmeychang.com/', 'https://arcadiachineseassociation.org/', gala])
+    expect(urls(zh)).toEqual(['https://minmeychang.com/zh-hant/', 'https://arcadiachineseassociation.org/', gala])
   })
 
   // Tailwind preflight makes anchors inherit color and drop the underline, so

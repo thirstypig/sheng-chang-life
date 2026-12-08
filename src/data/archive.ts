@@ -117,8 +117,8 @@ export const archive: ArchiveItem[] = [
     zhHant: "張醫師於 2026 年獲 Arcadia Chinese Association 頒贈「Legacy of Leadership」創會會長證書",
     asset: "/archive/aca-44th-banquet-2026.jpg",
     caption: {
-      en: "At the association's 44th annual banquet, December 6, 2026. The screen behind the stage reads “Dr. Sheng Chang — Founding President 1982”.",
-      zhHant: "攝於該會第 44 屆年度晚宴，2026 年 12 月 6 日。台上螢幕寫著「Dr. Sheng Chang • 張勝雄 — Founding President 1982」。",
+      en: "At the association's 44th annual gala, December 6, 2026. The screen behind the stage reads “Dr. Sheng Chang — Founding President 1982”.",
+      zhHant: "攝於該會第 44 屆年度晚會，2026 年 12 月 6 日。台上螢幕寫著「Dr. Sheng Chang • 張勝雄 — Founding President 1982」。",
     },
     added: "2026-12-07",
   },

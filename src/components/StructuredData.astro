@@ -1,5 +1,6 @@
 ---
 import { bilingualSiteName, getTranslation, type Locale } from '../i18n/ui'
+import { personalLinks } from '../data/links'
 
 interface Props {
   locale: Locale
@@ -21,6 +22,9 @@ const person: Record<string, unknown> = {
   name: getTranslation('en', 'siteName'),
   alternateName: [getTranslation('zh-hant', 'siteName')],
   url: site,
+  // His own profile, supplied by the family (src/data/links.ts). An identity
+  // link, not a factual claim about him.
+  sameAs: [personalLinks.facebook],
   // No knowsLanguage: the practice site confirms English and Mandarin, but no
   // fact here records it, and 'zh-Hant' names a script, not a language.
 }
