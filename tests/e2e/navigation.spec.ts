@@ -78,3 +78,20 @@ test('the top row fits at every width and text size', async ({ page }) => {
   }
   expect(failures, failures.join('\n')).toEqual([])
 })
+
+// Owner, 2026-12-07: one row of buttons on desktop. Every page button and
+// every control (Share, A−, A+, theme, language) shares a single line from
+// 1024px; phones keep two rows so every page shows without a swipe.
+for (const locale of locales) {
+  for (const width of [1024, 1440]) {
+    test(`${locale} ${width}px: the top bar is one row`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto(pagePath(locale, routes[0]!.id))
+      const tops = await page.locator('nav .nav-button, nav .share-button, nav .control-button').evaluateAll((els) =>
+        els.map((el) => Math.round(el.getBoundingClientRect().top)),
+      )
+      expect(tops.length).toBeGreaterThanOrEqual(routes.length + 5)
+      expect(Math.max(...tops) - Math.min(...tops), `tops: ${tops.join(', ')}`).toBeLessThanOrEqual(4)
+    })
+  }
+}
