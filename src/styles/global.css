@@ -262,7 +262,8 @@ html[lang^='zh'] .prose-story blockquote {
 /* Phones: a smaller menu (design review, 2026-11-23). At enlarged text the
  * nine buttons once stacked into one column and filled the first screen, so
  * a friend opening a shared link saw only buttons. The menu's text is capped
- * at 16px (0.875em at normal size), and the buttons are 40px tall, so it stays
+ * at 16px (0.875em at normal size), and the buttons are 44px tall (40px
+ * until 2026-12-07; 44px is WCAG 2.5.5 AAA, owner's choice), so it stays
  * 3 + 3 + 3 at any text size from 360px up. A 320px phone at 1.6x gets 2
  * columns (5 rows, down from 9). Measured: at 390px and 2x text the content
  * now starts at y=324, down from y=880. Everything else on the page still
@@ -273,7 +274,7 @@ html[lang^='zh'] .prose-story blockquote {
     font-size: min(0.875em, 16px);
   }
   .nav-grid .nav-button {
-    min-height: 40px;
+    min-height: 44px;
   }
 }
 /* From 40rem the longest label, "Recognition", sits whole in its cell with a
@@ -353,7 +354,7 @@ html[lang^='zh'] .prose-story blockquote {
 }
 
 /* The top bar's text-size, theme and language controls. Bordered and at least
- * 40x44, labeled A- / A+: the 2026-11-23 design review measured the old bare
+ * 44x44 (40px wide until 2026-12-07), labeled A- / A+: the 2026-11-23 design review measured the old bare
  * letters at about 20px, too small for the readers who most need them. Sized
  * in px and capped at 16px text, like the phone menu: grown with the text-size
  * control, the four of them no longer fit a 320px phone at 1.6x and pushed the
@@ -362,7 +363,7 @@ html[lang^='zh'] .prose-story blockquote {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 40px;
+  min-width: 44px;
   min-height: 44px;
   padding: 0 8px;
   border: 1px solid var(--rule);

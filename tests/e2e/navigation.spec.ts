@@ -95,3 +95,38 @@ for (const locale of locales) {
     })
   }
 }
+
+// Owner, 2026-12-07 (from the design review): every top-bar button is at least
+// 44x44 CSS px and on screen, at every phone and desktop width and text size.
+// The phone menu's page buttons were 40px tall and the controls 40px wide.
+// Every rendered button counts, and each must lie inside the viewport:
+// on the sibling site a first draft skipped controls that failed a hit test
+// and so missed a button pushed off the left edge.
+test('every top-bar button is at least 44x44 and on screen', async ({ page }) => {
+  const failures: string[] = []
+  let checked = 0
+  for (const width of [320, 390, 1024, 1440]) {
+    for (const path of ['/story/', '/zh-hant/story/']) {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto(path)
+      for (const scale of [1, 1.6]) {
+        await setTextScale(page, scale)
+        const boxes = await page.evaluate(() =>
+          [...document.querySelectorAll('nav .nav-button, nav .control-button, nav [data-share], nav a[hreflang]')]
+            .filter((el) => el.getBoundingClientRect().width > 0 && (el as HTMLElement).checkVisibility({ visibilityProperty: true }))
+            .map((el) => {
+              const r = el.getBoundingClientRect()
+              return { name: el.getAttribute('aria-label') || el.textContent?.trim() || '', w: r.width, h: r.height, l: r.left, r: r.right }
+            }),
+        )
+        checked += boxes.length
+        for (const b of boxes) {
+          if (b.w < 44 - 0.5 || b.h < 44 - 0.5) failures.push(`${width}px ${scale}x ${path} "${b.name}" ${Math.round(b.w)}x${Math.round(b.h)}`)
+          if (b.l < 0 || b.r > width) failures.push(`${width}px ${scale}x ${path} "${b.name}" off screen ${Math.round(b.l)}..${Math.round(b.r)}`)
+        }
+      }
+    }
+  }
+  expect(checked, 'buttons found').toBeGreaterThan(50)
+  expect(failures, failures.join('\n')).toEqual([])
+})
