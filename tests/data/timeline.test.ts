@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { timeline, timelineByYear, yearDisplayProblems, type TimelineEvent } from '../../src/data/timeline'
 import { confirmedFacts, renderableFacts } from '../../src/data/facts'
+import { acaGalaPost } from '../../src/data/links'
 
 // Task 4: timeline entries reference fact ids and never restate fact text.
 // The visible sentence is the fact's own `en` / `zhHant`, so the timeline
@@ -58,12 +59,33 @@ describe('timeline', () => {
     expect(new Set(factIds).size).toBe(factIds.length)
   })
 
+  // `link` is allowed because it adds no words: it marks a phrase the fact
+  // already says (next test), the way the Story links "44th annual gala".
   it('never restates fact text: entries carry no copy of their own', () => {
     for (const event of timeline) {
       expect(Object.keys(event).sort(), event.id).toEqual(
-        Object.keys(event).filter((k) => ['id', 'year', 'factId', 'yearDisplay'].includes(k)).sort()
+        Object.keys(event).filter((k) => ['id', 'year', 'factId', 'yearDisplay', 'link'].includes(k)).sort()
       )
     }
+  })
+
+  it("a linked phrase is words its fact already says, in both locales", () => {
+    for (const event of timeline) {
+      if (!event.link) continue
+      const f = fact(event.factId)!
+      expect(f.en, `event '${event.id}' link text`).toContain(event.link.text.en)
+      expect(f.zhHant, `event '${event.id}' link text`).toContain(event.link.text.zhHant)
+      expect(event.link.href, event.id).toMatch(/^https:\/\//)
+    }
+  })
+
+  // Owner, 2026-12-07 (design review): the timeline entry for the 44th gala
+  // links the same Chamber post the Story does.
+  it('the 2026 ACA gala entry links the Chamber post', () => {
+    // Pinned as a literal too: comparing two undefineds passed this test
+    // before links.ts or the entry had anything in them.
+    expect(acaGalaPost).toBe('https://arcadiacachamber.org/arcadia-chinese-association-44th-annual-gala-is-december-6/')
+    expect(timeline.find((e) => e.id === 'aca-honored')?.link?.href).toBe(acaGalaPost)
   })
 
   it('provides both locales whenever a display year overrides the real one', () => {

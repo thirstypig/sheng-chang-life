@@ -40,7 +40,19 @@ const entries = timelineByYear.flatMap((event) => {
             {year}
           </span>
           <span style="color: var(--text-strong)">
-            {locale === 'en' ? fact.en : fact.zhHant}
+            {(() => {
+              const text = locale === 'en' ? fact.en : fact.zhHant
+              const phrase = event.link && (locale === 'en' ? event.link.text.en : event.link.text.zhHant)
+              const at = phrase ? text.indexOf(phrase) : -1
+              if (!event.link || !phrase || at < 0) return text
+              return (
+                <>
+                  {text.slice(0, at)}
+                  <a class="timeline-link" href={event.link.href}>{phrase}</a>
+                  {text.slice(at + phrase.length)}
+                </>
+              )
+            })()}
           </span>
         </li>
       )

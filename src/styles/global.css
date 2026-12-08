@@ -165,6 +165,25 @@ html[lang^='zh'] {
   text-decoration-thickness: 2px;
 }
 
+/* The Story's Links section: one link per line, each at least 44px tall. */
+.links-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* A timeline entry's link sits on words its fact already says; styled like
+   the Story's links, which it mirrors. */
+.timeline-link {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.timeline-link:hover,
+.timeline-link:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
 html[lang^='zh'] .prose-story blockquote {
   line-height: 1.7;
 }
