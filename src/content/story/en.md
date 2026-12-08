@@ -28,3 +28,6 @@ mayor, and he was honored as Arcadia's first Chinese-American mayor.
 In 2026 he and Min Mey Chang received the Dr. Dan S. Louie Jr. Lifetime
 Achievement Award from the Chinese American Museum in Los Angeles, at its 30th
 Annual Historymakers Awards Gala.
+
+On December 6, 2026, the Arcadia Chinese Association honored him as its
+founding president at its 44th annual banquet.

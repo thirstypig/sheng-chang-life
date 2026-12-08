@@ -108,6 +108,21 @@ export const archive: ArchiveItem[] = [
     asset: "/archive/la-county-commendation-1988.jpg",
   },
 
+  // Supplied by James Chang, 2026-12-07; facts.ts aca-honored-2026
+  {
+    id: "aca-44th-banquet-2026",
+    kind: "photo",
+    category: "recognition",
+    en: "Dr. Chang receiving the Arcadia Chinese Association's Legacy of Leadership certificate as its founding president, 2026",
+    zhHant: "張醫師於 2026 年獲 Arcadia Chinese Association 頒贈「Legacy of Leadership」創會會長證書",
+    asset: "/archive/aca-44th-banquet-2026.jpg",
+    caption: {
+      en: "At the association's 44th annual banquet, December 6, 2026. The screen behind the stage reads “Dr. Sheng Chang — Founding President 1982”.",
+      zhHant: "攝於該會第 44 屆年度晚宴，2026 年 12 月 6 日。台上螢幕寫著「Dr. Sheng Chang • 張勝雄 — Founding President 1982」。",
+    },
+    added: "2026-12-07",
+  },
+
   // communityPhotos.photo14 on shengchangmd.com
   {
     id: "speech-arcadia-new-year",

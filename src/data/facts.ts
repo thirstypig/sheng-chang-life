@@ -115,7 +115,7 @@ export const confirmedFacts: Fact[] = [
     status: 'family',
     source:
       'Stated by the family: the biography text James Chang supplied to shengchangmd.com on 2026-08-06 (shengchangmd commit 0ceaf6b), live on its About page in all three locales from 2026-08-07 until 2026-11-30.',
-    note: 'No document corroborates the presidency or its end year; aca-founded-1982 rests on the yearbook, this does not. Chinese copied from shengchangmd\'s zh-hant About page ("他自 1982 年至 1990 年擔任創會會長"). Moved here when that page was slimmed (shengchangmd PR #103).',
+    note: 'The founding presidency itself is now documented twice: the 1988 County of Los Angeles commendation in the archive (la-county-commendation-1988) and the association\'s own 2026 banquet materials (aca-honored-2026: certificate and screen, "Founding President 1982"). The 1990 end year is still not, which is why this stays family-tier. aca-founded-1982 rests on the yearbook. Chinese copied from shengchangmd\'s zh-hant About page ("他自 1982 年至 1990 年擔任創會會長"). Moved here when that page was slimmed (shengchangmd PR #103).',
   },
   {
     id: 'library-renovation-role',
@@ -179,6 +179,16 @@ export const confirmedFacts: Fact[] = [
     source:
       'https://arcadiahistory.andornot.net/en/permalink/photographs1491 — Arcadia History Collection photograph of the groundbreaking, record date "June, 1995" (re-read 2026-11-30). The sign reads "City of Arcadia / Library Renovation & Addition … Dr. Sheng Chang, Council Member" (read from the image, shengchangmd public/images/recognition/library-groundbreaking.jpg, 2026-11-30).',
     note: 'The year 1995 is not on the sign; it comes from the collection\'s record, re-read in a real browser on 2026-11-30 (the Task 4 controller), which gives "Date: June, 1995" and the title "Groundbreaking ceremonies for the remodel/expansion project at Arcadia Public Library … L-R: Sheng Chang, Mary Young, Dennis Lojeski, Barbara Kuhn." Wording follows the photo caption communityPhotos.photo10 in shengchangmd locales.ts. The caption\'s zh-hant says 擴建 only; 整修 is added from shengchangmd\'s zh-hant About page so the Chinese matches "renovation and addition". Flagged for Dr. Chang\'s read. The photo may be used only with the credit in the global constraints.',
+  },
+  {
+    id: 'aca-honored-2026',
+    en: 'On December 6, 2026, the Arcadia Chinese Association honored him as its founding president at its 44th annual banquet, held at Le Méridien Pasadena Arcadia, presenting him with a Legacy of Leadership certificate.',
+    zhHant:
+      '2026 年 12 月 6 日，Arcadia Chinese Association 於 Le Méridien Pasadena Arcadia 舉行第 44 屆年度晚宴，表彰他為創會會長，並頒贈「Legacy of Leadership」證書。',
+    status: 'confirmed',
+    source:
+      'Photograph of the presentation, supplied by James Chang on 2026-12-07 (archive item aca-44th-banquet-2026): the certificate reads "Legacy of Leadership / Presented to Founding President / Dr. Sheng Chang 張勝雄博士", and the screen behind the stage reads "Dr. Sheng Chang • 張勝雄 / Founding President 1982". | The date, "44th annual" and the venue are James Chang\'s account, 2026-12-07; none is legible in the photograph. The venue\'s official name is from Marriott: https://www.marriott.com/en-us/hotels/laxme-le-meridien-pasadena-arcadia/overview/',
+    note: '44th in 2026 is consistent with the 1982 founding in aca-founded-1982. The certificate\'s 博士 is the community\'s honorific for a physician and is not evidence of a doctorate; do not cite it for the Ph.D. The certificate\'s smaller Chinese text is not legible in the photograph, so the award name stays in English here rather than inventing a Chinese title.',
   },
   {
     id: 'historymakers-2026',
