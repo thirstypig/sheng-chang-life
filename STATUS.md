@@ -1,5 +1,5 @@
 # STATUS — sheng-chang-life
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 TL;DR: Phase A is live at life.shengchangmd.com (PR #1, merged 2026-11-30): six pages per locale (Home, Story, Timeline, Recognition, Videos, and a gated Family page), his seal and favicon, sixteen facts (thirteen documented, three from the family's biography), and a practice link with phone on every page. Search indexing stays off. The Chinese copy has not had a fluent read, so zh-hant is marked unreviewed.
 
 ## What it is
@@ -23,6 +23,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - Repo: https://github.com/thirstypig/sheng-chang-life
 
 ## Shipped recently
+- 2026-12-08: every top-bar button is at least 44x44 (phone page buttons were 40px tall, the A−/A+/theme/language controls 40px wide), at every width and text size; the phone menu still shows every page on the first screen.
 - 2026-12-07: The Story links the Arcadia Chinese Association's site and the Chamber's post for its 44th gala, and ends with a Links section: Dr. Chang's Facebook and the association's website, Instagram, Facebook and YouTube (all owner-supplied, in `src/data/links.ts`). His Facebook is the Person's `sameAs` in structured data. The ACA honor now reads "gala" (the event's own name) and its date, "44th" and venue are documented by the association's flyer, no longer only the family's account.
 - 2026-12-07: The Arcadia Chinese Association honored Dr. Chang as its founding president at its 44th annual banquet, December 6, 2026, at Le Méridien Pasadena Arcadia (Legacy of Leadership certificate). New confirmed fact `aca-honored-2026`, a timeline entry, a Story sentence in both languages, and the presentation photo on Recognition (metadata stripped on ingest). The photo shows the certificate and a screen reading "Founding President 1982"; the date, "44th" and venue are James Chang's account. `aca-founding-president` stays family-tier because its 1990 end year is still undocumented.
 - 2026-12-07: The top bar is one row on desktop (from 1024px): page buttons left; Share, A−/A+, theme and language right. Phones keep the two-row layout so every page shows without a swipe; enlarged text wraps instead of overflowing. A new browser test fails if the desktop bar splits into two rows.
