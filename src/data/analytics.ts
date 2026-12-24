@@ -9,7 +9,7 @@
 
 export const GA4_PLACEHOLDER = 'G-XXXXXXXXXX'
 
-export const GA4_MEASUREMENT_ID: string = GA4_PLACEHOLDER
+export const GA4_MEASUREMENT_ID: string = 'G-6CRCE38KBL'
 
 /** The ID if it is a real GA4 Measurement ID, otherwise null (tag off). */
 export function measurementIdOrNull(id: string): string | null {

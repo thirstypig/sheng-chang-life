@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   GA4_PLACEHOLDER,
+  GA4_MEASUREMENT_ID,
+  analyticsId,
   measurementIdOrNull,
   gtagScriptSrc,
 } from '../../src/data/analytics'
@@ -10,6 +12,11 @@ import { getTranslation } from '../../src/i18n/ui'
 // replaces the placeholder, so the branch can merge before the property exists
 // without sending anything anywhere.
 describe('GA4 measurement ID', () => {
+  it('is the life.shengchangmd.com property, and it is on', () => {
+    expect(GA4_MEASUREMENT_ID).toBe('G-6CRCE38KBL')
+    expect(analyticsId).toBe('G-6CRCE38KBL')
+  })
+
   it('the placeholder turns the tag off', () => {
     expect(measurementIdOrNull(GA4_PLACEHOLDER)).toBeNull()
   })
