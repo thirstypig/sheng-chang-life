@@ -4,6 +4,8 @@ import TopBar from '../components/TopBar.astro'
 import StructuredData from '../components/StructuredData.astro'
 import NameSeal from '../components/NameSeal.astro'
 import PracticeLink from '../components/PracticeLink.astro'
+import Analytics from '../components/Analytics.astro'
+import { analyticsId } from '../data/analytics'
 import {
   type Locale,
   getTranslation,
@@ -70,6 +72,7 @@ const indexable = allowIndexing && reviewed[locale] && !gated
       )
     }
     <StructuredData locale={locale} canonical={canonical.href} />
+    <Analytics />
 
     {/* The favicon cannot take a CSS variable the way the seal does, so it is
         two exported PNGs chosen by color scheme. Light is the default. */}
@@ -133,6 +136,16 @@ const indexable = allowIndexing && reviewed[locale] && !gated
         <p class="no-print" style="color: var(--text-soft)">
           {t('publishedBy')}
         </p>
+        {/* Shown only while GA4 is on (src/data/analytics.ts). Google signals
+            is on, and Google's policy then expects the site to say it uses
+            Google Analytics (Jimmy, 2026-12-23). */}
+        {
+          analyticsId && (
+            <p class="mt-2 text-sm" style="color: var(--text-soft)" data-analytics-note>
+              {t('analyticsNote')}
+            </p>
+          )
+        }
       </div>
     </footer>
 

@@ -1,6 +1,6 @@
 # STATUS — sheng-chang-life
-Last updated: 2026-12-08
-TL;DR: Phase A is live at life.shengchangmd.com (PR #1, merged 2026-11-30): six pages per locale (Home, Story, Timeline, Recognition, Videos, and a gated Family page), his seal and favicon, sixteen facts (thirteen documented, three from the family's biography), and a practice link with phone on every page. Search indexing stays off. The Chinese copy has not had a fluent read, so zh-hant is marked unreviewed.
+Last updated: 2026-12-24
+TL;DR: Phase A is live at life.shengchangmd.com (PR #1, merged 2026-11-30): six pages per locale (Home, Story, Timeline, Recognition, Videos, and a gated Family page), his seal and favicon, sixteen facts (thirteen documented, three from the family's biography), and a practice link with phone on every page. Google Analytics 4 counts visits (PR #18). Search indexing stays off. The Chinese copy has not had a fluent read, so zh-hant is marked unreviewed.
 
 ## What it is
 A static bilingual (English / Traditional Chinese) personal site for Sheng Chang (張勝雄), published by his family at life.shengchangmd.com. It is a sibling of the practice site shengchangmd.com and of minmeychang.com, built on the same engine.
@@ -23,6 +23,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - Repo: https://github.com/thirstypig/sheng-chang-life
 
 ## Shipped recently
+- 2026-12-24: Google Analytics 4 (PR #18), property G-6CRCE38KBL, with a bilingual footer notice. Loads only on life.shengchangmd.com, never in previews or CI.
 - 2026-12-08: Chinese pages name the association 亞凱迪亞華人協會 (the form on its own 2026 gala flyer) instead of the English "Arcadia Chinese Association": Story, Links, timeline, two recognition captions.
 - 2026-12-08: the Story's Links section lists one link per line (each a 44px target; the association's four links had shared one wrapped row), and the timeline's 2026 gala entry links the Chamber's post on the words "44th annual gala" / 「第 44 屆年度晚會」, as the Story does.
 - 2026-12-08: every top-bar button is at least 44x44 (phone page buttons were 40px tall, the A−/A+/theme/language controls 40px wide), at every width and text size; the phone menu still shows every page on the first screen.
@@ -61,6 +62,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 2. Dr. Chang's read of the Chinese, then decide `reviewed['zh-hant']`.
 
 ## Recent decisions
+- 2026-12-23: The site will count visits with Google Analytics 4, Google signals on, with a footer notice saying so. Why: Jimmy wants analytics across all the family sites.
 - 2026-12-01: Branch protection on `main` has no bypass, not even for admins. Why: agents act through the owner's GitHub account, so an admin bypass would let them push to `main` too. Emergency path: switch the ruleset off in Settings → Rules.
 - 2026-11-30: zh-hant is marked unreviewed. Why: the Chinese has not had a fluent read, and indexing it first would make corrections slow to reach Google.
 - 2026-11-30: The family-physician fact carries no year. Why: the practice site's 1978 certification year came from its first scaffold and was never re-supplied.
