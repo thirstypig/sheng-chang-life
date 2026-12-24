@@ -1,5 +1,5 @@
 # STATUS — sheng-chang-life
-Last updated: 2026-12-08
+Last updated: 2026-12-23
 TL;DR: Phase A is live at life.shengchangmd.com (PR #1, merged 2026-11-30): six pages per locale (Home, Story, Timeline, Recognition, Videos, and a gated Family page), his seal and favicon, sixteen facts (thirteen documented, three from the family's biography), and a practice link with phone on every page. Search indexing stays off. The Chinese copy has not had a fluent read, so zh-hant is marked unreviewed.
 
 ## What it is
@@ -48,6 +48,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - 2026-11-30: Repo created as a stripped copy of minmeychang (source commit cce254f).
 
 ## In progress
+- Google Analytics 4 (branch `feat/ga4-tag`, PR open): tag and a bilingual footer notice, built and tested, off until the property's Measurement ID replaces the placeholder in `src/data/analytics.ts`. Loads only on life.shengchangmd.com, never in previews or CI.
 - Nothing in flight. The next step is Task 11 (family photo privacy review), which needs Jimmy.
 
 ## Open issues / blockers
@@ -61,6 +62,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 2. Dr. Chang's read of the Chinese, then decide `reviewed['zh-hant']`.
 
 ## Recent decisions
+- 2026-12-23: The site will count visits with Google Analytics 4, Google signals on, with a footer notice saying so. Why: Jimmy wants analytics across all the family sites.
 - 2026-12-01: Branch protection on `main` has no bypass, not even for admins. Why: agents act through the owner's GitHub account, so an admin bypass would let them push to `main` too. Emergency path: switch the ruleset off in Settings → Rules.
 - 2026-11-30: zh-hant is marked unreviewed. Why: the Chinese has not had a fluent read, and indexing it first would make corrections slow to reach Google.
 - 2026-11-30: The family-physician fact carries no year. Why: the practice site's 1978 certification year came from its first scaffold and was never re-supplied.
@@ -70,6 +72,7 @@ A static bilingual (English / Traditional Chinese) personal site for Sheng Chang
 - 2026-11-30: The Ph.D. is omitted from this site. Why: nothing corroborates it.
 
 ## Needs Jimmy
+- Create the GA4 property and web stream for life.shengchangmd.com and send its Measurement ID (G-…).
 - Arrange Dr. Chang's read of the Chinese written for this site:
   - the `zhHant` fields in `src/data/facts.ts` (the new frames are noted in `alabama-residency`, `license-1979`, `first-chinese-american-mayor`, `library-groundbreaking-1995` and `family-physician`)
   - `src/content/story/zh-hant.md`
